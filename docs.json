@@ -11,7 +11,7 @@
   "background": {
     "color": { "dark": "#1c1c1c" }
   },
-  "logo": "/logo/paysum.svg",
+  "logo": "/logo/paysum.png",
   "favicon": "/logo/favicon.png",
   "contextual": {
     "display": "header",
