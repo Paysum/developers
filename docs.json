@@ -126,6 +126,20 @@
         ]
       },
       {
+        "tab": "Resellers",
+        "icon": "/images/sidebar/Users.svg",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": ["reselling", "reseller-program", "source-products"]
+          },
+          {
+            "group": "Operate",
+            "pages": ["reseller-balances", "reseller-delivery"]
+          }
+        ]
+      },
+      {
         "tab": "Developers",
         "icon": "/images/sidebar/Code2.svg",
         "groups": [
@@ -142,6 +156,7 @@
           {
             "group": "Checkout",
             "pages": [
+              "checkout-links",
               "hosted-checkout",
               "embed",
               "elements",

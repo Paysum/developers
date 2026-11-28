@@ -4,7 +4,7 @@ description: "Create a checkout session on your server and send the buyer to Pay
 icon: "/images/sidebar/Card.svg"
 ---
 
-Create a [checkout session](/api/checkout/create-session) from your server with the `checkout_api` permission. Redirect the buyer to the `url` in the response. Use the [API quickstart](/quickstart) for a complete request.
+Create a [checkout session](/api/checkout/create-session) from your server with the `checkout_api` permission. Redirect the buyer to the `url` in the response. Use the [API quickstart](/quickstart) for a complete request. For a reusable URL with no API key, use [Checkout links](/checkout-links).
 
 ## Choose what to sell
 
@@ -19,6 +19,22 @@ Send `line_items` instead for custom goods or services. Set the prices yourself.
 ```json
 { "line_items": [{ "name": "Consulting hour", "price": 80, "quantity": 2 }] }
 ```
+
+Use one item type per session. The API uses the store currency. Custom items do not support catalog delivery, attached add-ons, or per-line dynamic delivery. The buyer selects a payment method on the hosted page.
+
+## Retry a request safely
+
+Set the `Idempotency-Key` header to a stable ID for the checkout attempt. Keep it with your local order, and reuse it with the same body if the response times out.
+
+```bash
+curl -X POST https://paysum.io/api/checkout-api/sessions \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: order-4821-attempt-1" \
+  -d '{"line_items":[{"name":"Consulting hour","price":80,"quantity":2}],"client_reference_id":"4821"}'
+```
+
+The first request returns `201 Created`. A retry with the same API key and body returns `200 OK`, the same session ID and URL, and `Idempotency-Replayed: true`. A changed body with the same key returns `409 idempotency_conflict`. Use a new key when the order changes or when the buyer starts a new attempt after expiry. This header prevents duplicate session creation; it is not a payment confirmation.
 
 ## Session lifecycle
 

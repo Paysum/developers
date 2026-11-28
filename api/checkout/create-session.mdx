@@ -10,6 +10,8 @@ Creates a hosted checkout session and returns the URL to redirect your customer 
 
 Permission: `checkout_api`
 
+Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse the same key and body after a timeout. PaySum returns `200` with `Idempotency-Replayed: true` when it returns an existing session, or `409` if the body changed. The key is scoped to the API key.
+
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `line_items` | body | object[] | no | Custom items with their own name and price. Required unless `product_ids` is set. |

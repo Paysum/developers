@@ -47,3 +47,7 @@ Return `2xx` within 15 seconds. Return one item per unit. For example:
 Paysum also accepts an array of strings, `{ "item": "EXAMPLE-KEY" }`, `{ "content": "EXAMPLE-KEY" }`, or a plain text item. The response limit is 64 KB, with up to 100 items and up to 4,000 characters per item. Paysum does not follow redirects.
 
 An invalid, empty, or non-`2xx` response causes **Delivery failed**. Paysum can try again when the delivery is next requested. It stops calling your server for the delivery after it saves a valid response.
+
+## Replace a delivery manually
+
+Open a paid order in the dashboard. Under **Delivered**, select **Replace manually** beside the dynamic product, edit the items, and select **Save replacement**. The buyer sees the replacement on the order page. PaySum does not call your endpoint or send a new email.
