@@ -9,21 +9,55 @@
     "dark": "#1d4ed8"
   },
   "background": {
-    "color": { "dark": "#1c1c1c" }
+    "color": {
+      "dark": "#1c1c1c"
+    }
   },
   "logo": "/logo/paysum.png",
   "favicon": "/logo/favicon.png",
   "contextual": {
     "display": "header",
-    "options": ["copy", "view", "claude", "chatgpt", "perplexity", "grok", "aistudio"]
+    "options": [
+      "copy",
+      "view",
+      "claude",
+      "chatgpt",
+      "perplexity",
+      "grok",
+      "aistudio"
+    ]
   },
   "redirects": [
-    { "source": "/openapi.json", "destination": "https://paysum.io/openapi.json", "permanent": false },
-    { "source": "/embed.js", "destination": "https://paysum.io/embed.js", "permanent": false },
-    { "source": "/elements.js", "destination": "https://paysum.io/elements.js", "permanent": false },
-    { "source": "/paysum.min.js", "destination": "https://paysum.io/paysum.min.js", "permanent": false },
-    { "source": "/onboarding", "destination": "https://paysum.io/onboarding", "permanent": false },
-    { "source": "/docs-assets/:path*", "destination": "https://paysum.io/docs-assets/:path*", "permanent": false }
+    {
+      "source": "/openapi.json",
+      "destination": "https://paysum.io/openapi.json",
+      "permanent": false
+    },
+    {
+      "source": "/embed.js",
+      "destination": "https://paysum.io/embed.js",
+      "permanent": false
+    },
+    {
+      "source": "/elements.js",
+      "destination": "https://paysum.io/elements.js",
+      "permanent": false
+    },
+    {
+      "source": "/paysum.min.js",
+      "destination": "https://paysum.io/paysum.min.js",
+      "permanent": false
+    },
+    {
+      "source": "/onboarding",
+      "destination": "https://paysum.io/onboarding",
+      "permanent": false
+    },
+    {
+      "source": "/docs-assets/:path*",
+      "destination": "https://paysum.io/docs-assets/:path*",
+      "permanent": false
+    }
   ],
   "navigation": {
     "tabs": [
@@ -131,11 +165,18 @@
         "groups": [
           {
             "group": "Get started",
-            "pages": ["reselling", "reseller-program", "source-products"]
+            "pages": [
+              "reselling",
+              "reseller-program",
+              "source-products"
+            ]
           },
           {
             "group": "Operate",
-            "pages": ["reseller-balances", "reseller-delivery"]
+            "pages": [
+              "reseller-balances",
+              "reseller-delivery"
+            ]
           }
         ]
       },
@@ -310,8 +351,9 @@
   },
   "footer": {
     "socials": {
-      "discord": "https://discord.gg/paysum",
-      "github": "https://github.com/Paysum/developers"
+      "discord": "https://discord.gg/9qWgjNYF7n",
+      "github": "https://github.com/Paysum/developers",
+      "x": "https://x.com/paysumhq"
     }
   }
 }
