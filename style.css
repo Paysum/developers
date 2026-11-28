@@ -80,6 +80,37 @@
   filter: grayscale(1) brightness(2.65);
 }
 
+footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
+  display: none;
+}
+
+.chat-assistant-floating-input {
+  display: none;
+}
+
+[data-layout-item="assistant-entry"] {
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+[data-layout-item="assistant-entry"]:hover {
+  background: rgb(127 127 127 / 10%);
+}
+
+[data-layout-item="assistant-entry"]:focus-visible {
+  outline: 2px solid var(--dashboard-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+[data-layout-item="assistant-entry"] > svg,
+.chat-assistant-sheet-header > div:first-child > svg {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
 /* Mintlify uses the first option for both the main button and the menu. */
 [role="menu"]:has([role="menuitem"] svg[viewBox="0 0 256 257"]) [role="menuitem"]:has(> div:first-child use[href$="-Copy"]) {
   display: none;
@@ -120,24 +151,22 @@
   --action-tile: #8a388e;
 }
 
-:is(#chat-assistant-sheet, .chat-assistant-floating-input) {
+#chat-assistant-sheet {
   --ask-surface: #fff;
   --ask-raised: #f7f9fc;
   --ask-line: #dce3ee;
   --ask-accent: #2563eb;
   --ask-tile: #e8efff;
   --ask-muted: #526079;
-  --ask-shadow: rgb(20 38 70 / 12%);
 }
 
-.dark :is(#chat-assistant-sheet, .chat-assistant-floating-input) {
+.dark #chat-assistant-sheet {
   --ask-surface: var(--dashboard-surface);
   --ask-raised: var(--dashboard-raised);
   --ask-line: var(--dashboard-line);
   --ask-accent: var(--dashboard-accent);
   --ask-tile: #1a2945;
   --ask-muted: var(--dashboard-muted);
-  --ask-shadow: rgb(0 0 0 / 38%);
 }
 
 #chat-assistant-sheet {
@@ -157,14 +186,6 @@
   background-color: var(--ask-raised);
 }
 
-.chat-assistant-sheet-header > div:first-child > svg {
-  box-sizing: content-box;
-  padding: 7px;
-  border-radius: 8px;
-  color: var(--ask-accent);
-  background-color: var(--ask-tile);
-}
-
 #chat-assistant-sheet .chat-assistant-sheet-header button {
   display: grid;
   width: 44px;
@@ -178,29 +199,19 @@
 }
 
 #chat-assistant-sheet .chat-assistant-disclaimer-text {
-  max-width: 32ch;
-  margin-inline: 12px;
-  padding: 10px 14px;
-  border: 1px solid var(--ask-line);
-  border-radius: 10px;
+  max-width: 42ch;
   color: var(--ask-muted);
-  background-color: var(--ask-raised);
   line-height: 1.5;
   text-wrap: pretty;
 }
 
-:is(#chat-assistant-sheet, .chat-assistant-floating-input) div:has(> div > .chat-assistant-input) {
+#chat-assistant-sheet div:has(> div > .chat-assistant-input) {
   border-color: var(--ask-line);
   border-radius: 14px;
   background-color: var(--ask-raised);
 }
 
-.chat-assistant-floating-input div:has(> div > .chat-assistant-input) {
-  background-color: var(--ask-surface);
-  box-shadow: 0 4px 16px var(--ask-shadow);
-}
-
-:is(#chat-assistant-sheet, .chat-assistant-floating-input) div:has(> div > .chat-assistant-input):focus-within {
+#chat-assistant-sheet div:has(> div > .chat-assistant-input):focus-within {
   border-color: var(--ask-accent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--ask-accent) 22%, transparent);
 }
@@ -210,36 +221,23 @@
   opacity: 1;
 }
 
-:is(#chat-assistant-sheet, .chat-assistant-floating-input) .chat-assistant-send-button {
+#chat-assistant-sheet .chat-assistant-send-button {
   width: 32px;
   height: 32px;
   border-radius: 8px;
   background-color: #2563eb;
 }
 
-:is(#chat-assistant-sheet, .chat-assistant-floating-input) .chat-assistant-send-button:disabled {
+#chat-assistant-sheet .chat-assistant-send-button:disabled {
   background-color: var(--ask-tile);
 }
 
-:is(#chat-assistant-sheet, .chat-assistant-floating-input) .chat-assistant-send-button:disabled svg {
+#chat-assistant-sheet .chat-assistant-send-button:disabled svg {
   color: var(--ask-muted);
 }
 
-.chat-assistant-floating-input .chat-assistant-input {
-  padding-right: 88px;
-}
-
-.chat-assistant-floating-input .chat-assistant-send-button {
-  right: 8px;
-}
-
-.chat-assistant-floating-input .chat-assistant-input + span {
-  right: 48px;
-}
-
 @media (max-width: 1023px) {
-  #chat-assistant-sheet[role="dialog"],
-  .chat-assistant-floating-input {
+  #chat-assistant-sheet[role="dialog"] {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
