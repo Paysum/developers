@@ -43,24 +43,24 @@
 }
 
 .sidebar-group > li > a > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
-  width: 14px;
-  height: 14px;
-  filter: grayscale(1);
+  width: 17px;
+  height: 17px;
+  filter: brightness(0) invert(.35);
 }
 
 .dark .sidebar-group > li > a > div:first-child:has(> img[src*="/images/sidebar/"][src*=".svg"]) {
   background: var(--dashboard-raised);
 }
 
-.dark .sidebar-group > li > a img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: grayscale(1) brightness(2.65);
+.dark .sidebar-group > li > a > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
+  filter: brightness(0) invert(.76);
 }
 
 .sidebar-group > li > a[aria-current="page"] > div:first-child:has(> img[src*="/images/sidebar/"][src*=".svg"]) {
   background: #e8efff;
 }
 
-.sidebar-group > li > a[aria-current="page"] img[src*="/images/sidebar/"][src*=".svg"] {
+.sidebar-group > li > a[aria-current="page"] > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
   filter: none;
 }
 
@@ -68,16 +68,19 @@
   background: #1a2945;
 }
 
-.dark .sidebar-group > li > a[aria-current="page"] img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: brightness(1.85) saturate(.8);
+.dark .sidebar-group > li > a[aria-current="page"] > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
+  filter: brightness(0) saturate(100%) invert(70%) sepia(27%) saturate(1378%) hue-rotate(181deg) brightness(100%);
 }
 
 .nav-tabs-item img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: grayscale(1);
+  width: 17px;
+  height: 17px;
+  flex: none;
+  filter: brightness(0) invert(.35);
 }
 
 .dark .nav-tabs-item img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: grayscale(1) brightness(2.65);
+  filter: brightness(0) invert(.8);
 }
 
 footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {

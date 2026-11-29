@@ -1,0 +1,35 @@
+---
+title: "Paysum Store MCP"
+description: "Connect an assistant to your store and edit theme drafts with a scoped API key."
+icon: "/images/sidebar/Plug.svg"
+---
+
+The [Model Context Protocol](https://modelcontextprotocol.io) (MCP) lets an assistant read catalog or order data, manage products and coupons, or edit theme files. A Paysum API key grants access to one store. The server lists only the [tools](/mcp/tools) that the key can call.
+
+## Connect
+
+```text
+https://paysum.io/api/mcp
+```
+
+Use Streamable HTTP with an `Authorization: Bearer sk_…` header. This is the **Store MCP** endpoint. The [docs search MCP](https://docs.paysum.io/mcp) is a separate, public endpoint that cannot read or change your store. Never send your store API key to the docs search endpoint.
+
+<CardGroup cols={2}>
+  <Card title="Connect a client" href="/mcp/clients" icon="/images/sidebar/Plug2.svg">
+    Set up Cursor, Claude Code, or another Streamable HTTP client.
+  </Card>
+  <Card title="Tools and scopes" href="/mcp/tools" icon="/images/sidebar/CodeFile.svg">
+    See which tools each key permission enables.
+  </Card>
+</CardGroup>
+
+## Edit a theme draft
+
+1. Create a store API key with `themes:read` and `themes:write`. Review [Security](/mcp/security) before you grant write access.
+2. Call `list_theme_files` with `{"content": false}` to see the file paths. Call `get_theme_file` with the path you want to edit.
+3. Send the complete updated file to `write_theme_files` in `files: [{ "path": "...", "content": "..." }]`. Files you do not include stay unchanged.
+4. Call `preview_theme` to get a temporary preview link. Review the result before you approve `publish_theme`, which changes your live storefront.
+
+<Warning>
+  Use this flow for Liquid theme files, such as `sections/hero.liquid`. Do not use the legacy `src/styles.css` or `src/hosted-overrides.css` paths for a draft-only edit. Those paths can update live store styles directly.
+</Warning>

@@ -161,7 +161,7 @@
       },
       {
         "tab": "Resellers",
-        "icon": "/images/sidebar/Users.svg",
+        "icon": "/images/sidebar/Shop2.svg",
         "groups": [
           {
             "group": "Get started",
@@ -182,7 +182,7 @@
       },
       {
         "tab": "Developers",
-        "icon": "/images/sidebar/Code2.svg",
+        "icon": "/images/sidebar/Code.svg",
         "groups": [
           {
             "group": "Get started",
@@ -308,12 +308,12 @@
       },
       {
         "tab": "MCP",
-        "icon": "/images/sidebar/Plug.svg",
+        "icon": "/images/sidebar/Plug2.svg",
         "groups": [
           {
             "group": "Get started",
             "pages": [
-              "mcp",
+              "mcp/overview",
               "mcp/clients"
             ]
           },
