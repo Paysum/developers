@@ -103,28 +103,37 @@
             "pages": [
               "payments",
               "checkout-flow",
-              "stripe",
-              "square",
-              "shopify",
-              "nmi",
-              "authorize-net",
-              "mollie",
-              "sumup",
-              "pandabase",
-              "paddle",
-              "lemonsqueezy",
-              "whop",
-              "custom-processor",
-              "paypal",
-              "cash-app-and-venmo",
-              "skinloop",
-              "ovgc",
-              "customer-balance",
-              "crypto-payments",
-              "nowpayments",
-              "heleket",
-              "cryptomus",
-              "coinbase"
+              {
+                "group": "Card payments",
+                "pages": [
+                  "stripe",
+                  "square",
+                  "shopify",
+                  "nmi",
+                  "authorize-net",
+                  "mollie",
+                  "sumup",
+                  "pandabase",
+                  "paddle",
+                  "lemonsqueezy",
+                  "whop"
+                ]
+              },
+              {
+                "group": "Crypto",
+                "pages": ["crypto-payments", "nowpayments", "heleket", "cryptomus", "coinbase"]
+              },
+              {
+                "group": "Other methods",
+                "pages": [
+                  "paypal",
+                  "cash-app-and-venmo",
+                  "skinloop",
+                  "ovgc",
+                  "customer-balance",
+                  "custom-processor"
+                ]
+              }
             ]
           },
           {
