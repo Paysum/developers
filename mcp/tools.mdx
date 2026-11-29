@@ -24,6 +24,7 @@ Each tool uses the inputs and limits from its [Store API](/api) endpoint. `tools
 | [`create_coupon`](/api/coupons/create-coupon) | `coupons:write` |
 | [`update_coupon`](/api/coupons/update-coupon) | `coupons:write` |
 | [`delete_coupon`](/api/coupons/delete-coupon) | `coupons:write` |
+| [`port_sellauth_theme`](#convert-a-sellauth-theme) | `themes:read` |
 | [`list_theme_files`](/api/theme/list-files) | `themes:read` |
 | [`get_theme_file`](/api/theme/get-file) | `themes:read` |
 | [`write_theme_files`](/api/theme/write-files) | `themes:write` |
@@ -32,3 +33,7 @@ Each tool uses the inputs and limits from its [Store API](/api) endpoint. `tools
 | [`list_theme_versions`](/api/theme/list-versions) | `themes:read` |
 
 A failed tool call can return `isError: true` with an error such as `permission_denied`. Review the operation and the key's scope before you grant more access. Keep approval on for destructive operations. See [Security](/mcp/security).
+
+## Convert a SellAuth theme
+
+Pass a SellAuth ZIP as `archive_base64` (up to 1.5 MiB before encoding). Set `include_archive` to `true` to return the converted Liquid ZIP with the report. This tool does not install or publish the theme.
