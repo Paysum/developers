@@ -13,16 +13,16 @@ icon: "/images/sidebar/brand-skinloop.png"
 
 <Steps>
   <Step title="Create an API key">
-    In the Skinloop dashboard, create an API key with the checkout:create and checkout:read scopes and the games you accept.
+    In the Skinloop dashboard, create an API key with `checkout:create` and `checkout:read`. Give the key access to the games you accept.
   </Step>
   <Step title="Approve your store as a return address">
-    Under Checkout Configuration → Checkout Redirect Origins, add your storefront’s address so buyers can be sent back after paying.
+    Under **Checkout Configuration → Checkout Redirect Origins**, add the HTTPS origin buyers use, for example `https://your-store.mypaysum.io`. If you use a custom domain too, add that origin as well.
   </Step>
   <Step title="Add the webhook">
     In the dashboard, open Payments → Payment setup. Choose Skinloop and copy the webhook endpoint. In Skinloop, add it as an endpoint for payment.completed and payment.reverted and copy its whsec_ secret.
   </Step>
   <Step title="Connect in the dashboard">
-    Paste the API key and webhook secret and select Connect. If you are using test keys, also paste the test API URL shown in your Skinloop dashboard.
+    Paste the API key and webhook secret. Under **Games**, select only the games your key allows. If you use a test key, paste the test **API URL** shown in Skinloop. Select **Connect**.
   </Step>
 </Steps>
 
@@ -37,7 +37,7 @@ CS2 trades can be held for up to 8 days. An order is fulfilled only when Skinloo
 ## If something does not work
 
 <Note title="What to check">
-  A “disallowed origin” error means your storefront’s address is not in the Checkout Redirect Origins list. If orders stay pending, check that the webhook endpoint subscribes to payment.completed.
+  If checkout will not start, check the key's `checkout:create` scope, the **Games** selection, and the exact origin in **Checkout Redirect Origins**. A successful **Test connection** checks account access, not checkout creation. If orders stay pending, check the key's `checkout:read` scope and the `payment.completed` webhook.
 </Note>
 
 Still stuck? [Contact support](https://docs.paysum.io/support) with the store, the page, and any order or request reference.
