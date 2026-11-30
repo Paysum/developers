@@ -1,0 +1,58 @@
+---
+title: "Connect Rewarble"
+description: "Let buyers pay with Rewarble prepaid vouchers."
+icon: "/images/sidebar/brand-rewarble.png"
+---
+
+Rewarble is a prepaid voucher. Buyers enter one or more codes at checkout, and Paysum redeems each code in full through your Rewarble account. These codes are separate from [gift cards](/gift-cards) you issue in Paysum.
+
+## Before you connect
+
+You need a Rewarble merchant account with at least 500 EUR in lifetime deposits. Rewarble issues a Client API key only after the account reaches that amount.
+
+## Set it up
+
+<Steps>
+  <Step title="Create a Client API key">
+    On the Rewarble Client API page, create a key. If Rewarble will not issue one, the account has not reached 500 EUR in lifetime deposits.
+  </Step>
+  <Step title="Copy Paysum’s outbound IP">
+    In the dashboard, open Payments → Payment methods and choose Rewarble. If a static outbound IP is shown on that screen, copy it. If the screen does not show an address, Paysum has not published one yet; do not guess an IP.
+  </Step>
+  <Step title="Whitelist the IP in Rewarble">
+    In the Rewarble dashboard, add the copied address to the Client API IP whitelist. The whitelist accepts IPv4 addresses. Leave the field empty only when you want to allow every address.
+  </Step>
+  <Step title="Connect in the dashboard">
+    Paste the Client API key into the same setup screen and select Connect. Test connection checks the key and does not redeem a real voucher.
+  </Step>
+</Steps>
+
+## How buyers pay
+
+The buyer can enter one or more codes. Spaces and dashes are ignored. Paysum redeems each code for its full face value. When the voucher uses another currency, Paysum converts it to your store currency at a live rate, then compares that amount with what is still due. If no live rate is available, the voucher is still redeemed and the order stays pending until a rate exists.
+
+An exact amount pays the order and delivers it. An overpayment pays and delivers the order, and the extra is credited to the buyer’s [store balance](/customer-balance) in your store currency when the order has a customer email. Without an email, the extra is not added to a balance. An underpayment stays pending as a partial payment. The buyer can enter more codes until they cover the total.
+
+A redeemed voucher cannot be reversed through Rewarble. Refunds are handled by you.
+
+## If something does not work
+
+<Note title="What to check">
+  An invalid, used, expired, inactive, or empty code is rejected and does not pay the order. A 403 means Paysum’s outbound IP is not on the Rewarble whitelist. Copy the IP shown on the Payment methods screen, if one is shown, and add it there. “Rewarble rejected the API key” means the key is wrong or the account is not eligible for a Client API key yet (Rewarble requires 500 EUR in lifetime deposits).
+</Note>
+
+Still stuck? [Contact support](https://docs.paysum.io/support) with the store, the page, and any order or request reference.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Payment methods" href="https://docs.paysum.io/payments" icon="CreditCard">
+    Connect the accounts and wallets buyers use to pay your store.
+  </Card>
+  <Card title="Customer balance" href="https://docs.paysum.io/customer-balance" icon="Wallet">
+    Let customers pay instantly from store credit you manage.
+  </Card>
+  <Card title="Gift cards" href="https://docs.paysum.io/gift-cards" icon="Gift">
+    Manage gift cards and understand the difference between a gift code and a customer balance.
+  </Card>
+</CardGroup>
