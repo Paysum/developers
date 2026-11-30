@@ -46,15 +46,15 @@ The report lists what converted and what needs work. Findings show the source fi
 1. Select **Install theme** after you review the report. If the report says **Some parts cannot be converted**, the button says **Install anyway, with the gaps above**. Use a test store to review an incomplete conversion.
 2. Open the selected store's public URL on desktop and mobile. Check images, navigation, the home page, product pages, and other pages your theme uses.
 3. Check product variants, **Add to cart**, checkout, and the customer account entry. Test payments with a test method before you send buyers to the store.
-4. Open **Store → Code builder** to fix any Liquid files. Use the [Liquid theme reference](/liquid-themes) and [storefront runtime](/storefront-runtime) to replace unsupported parts.
+4. On **Store → Themes**, select **Open Store Builder** to fix any Liquid files. Use the [Liquid theme reference](/liquid-themes) and [storefront runtime](/storefront-runtime) to replace unsupported parts.
 
-Installation replaces the selected store's current theme files. It does not import products, coupons, orders, or payment settings. Use [Import a store](/import-store) for catalog and order data and [Payments](/payments) to connect providers.
+Installation replaces the selected store's current theme files, including unpublished builder drafts. It does not import products, coupons, orders, or payment settings. Use [Import a store](/import-store) for catalog and order data and [Payments](/payments) to connect providers.
 
 ## Fix a failed import
 
-- **Paysum does not recognize the theme:** Check for `layouts/*.njk` and `templates/shop.njk`. If the dialog offers **Port theme with AI**, check the ZIP before you continue. That is a different workflow.
-- **The ZIP is too large:** Remove unused files and reduce large images or fonts. The converter limits the converted bundle to 3 MiB.
-- **Images or other content are missing:** Check the report and asset paths. Upload missing assets or replace SellAuth-only references in the code builder.
-- **You need to restore the previous theme:** Open **Store → Themes → Import** and upload your Paysum export in the first picker. If the export contains theme files, open **Store → Code builder** to preview the imported draft and select **Publish** to restore it.
+- **Paysum does not recognize the theme:** Check for `.njk` files in both `layouts/` and `templates/`. If the dialog offers **Port theme with AI**, check the ZIP before you continue. That is a different workflow.
+- **The ZIP is too large:** The dashboard accepts ZIP uploads up to 8 MiB. The converted bundle cannot exceed 3 MiB. Remove unused files and reduce large images or fonts.
+- **Images or other content are missing:** Check the report and asset paths. Upload missing assets or replace SellAuth-only references in the Store Builder.
+- **You need to restore the previous theme:** Open **Store → Themes → Import** and upload your Paysum export in the first picker. This deactivates the current published theme. Open the Store Builder, check the restored draft, and select **Publish** to make it live.
 
-For a conversion without installation, use the [MCP conversion tool](/mcp/tools#convert-a-sellauth-theme).
+To get a converted ZIP without installing it, use the [MCP conversion tool](/mcp/tools#convert-a-sellauth-theme). Its source ZIP limit is 1.5 MiB.
