@@ -1,0 +1,32 @@
+---
+title: "Connect Lava.top"
+description: "Accept one-time payments in RUB, USD and EUR through your Lava.top account."
+icon: "wallet"
+---
+
+Buyers pay on Lava.top. Paysum verifies the payment with Lava.top before it marks the order paid. You cannot use Lava.top to pay for subscriptions.
+
+## Set up Lava.top
+
+1. Publish a digital product in Lava.top. Set its price to **Price on request via API**. Buyers can see its name on Lava.top, so use a name such as "Order payment."
+2. In **Integrations > API**, create an API key.
+3. In Paysum, open **Payments > Payment methods**. Search for **Lava.top** and select a payment option.
+4. Enter the **API key** and a random **Webhook API key** of 24 to 80 characters. Leave **Product ID** empty to find the product automatically. If more than one product matches, enter the ID of the product to use.
+5. Copy the **Webhook endpoint**. In Lava.top, add a webhook for `payment.success` and `payment.failed`. Select API key authentication and enter the same **Webhook API key**.
+6. Click **Connect**.
+
+## Choose payment options
+
+| Charge currency | Payment options |
+| --- | --- |
+| RUB | Card, SBP |
+| USD | Card, PayPal, Apple Pay, PIX |
+| EUR | Card, PayPal, Apple Pay, PIX, iDEAL, SEPA Transfer, MB WAY |
+
+Connect each option separately. You can use the same Lava.top API key, product, and webhook API key. Add the webhook endpoint shown for each option.
+
+Lava.top must enable the option on your account. **Test connection** checks the API key and product. It does not check whether Lava.top can process a payment with that option.
+
+If the store currency differs from the charge currency, Paysum converts the total at checkout. Lava.top shows the final amount before the buyer pays. Lava.top sets the charge limits for each currency.
+
+Manage refunds and chargebacks in Lava.top. Paysum does not sync those events or reverse delivery automatically.
