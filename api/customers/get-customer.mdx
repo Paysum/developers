@@ -13,3 +13,7 @@ Permission: `customers:read`
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `customer_id` | path | string | yes | Customer ID. |
+
+The response includes `affiliate_codes`. Each entry has `code`, `commission_percent`, `is_active`, and `expires_at`. Customers without assigned codes get an empty array. Only codes from the API key's store are returned.
+
+To use a code on your own website, share a link such as `https://your-site.example/shop?ref=PARTNER`. The Paysum embed passes the code to checkout. After payment, Paysum credits the affiliate's store balance based on the paid total after discounts. Keep the Store API key on your server.

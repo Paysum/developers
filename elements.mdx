@@ -18,6 +18,10 @@ Use Elements to put checkout on your page instead of in a [modal](/embed). One g
 </script>
 ```
 
+## Affiliate links
+
+Add `?ref=PARTNER` to a link to your site. Load `elements.js` on both the landing page and the checkout page. Elements keeps the referral for the current browser tab and sends it to checkout. The code must belong to your store.
+
 ## Compose your checkout
 
 Mount `checkout` for the full form (pass `{ showSummary: false }` to hide the summary). To make your own layout, mount `summary`, `email`, `payment`, `coupon`, `consent`, and `pay` separately. Create each type once per group. Each element supports `mount(target)`, `unmount()`, `update(options)`, `focus()`, and `on(event, handler)`.
