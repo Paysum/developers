@@ -63,7 +63,7 @@
     "tabs": [
       {
         "tab": "Guides",
-        "icon": "https://docs.paysum.io/images/sidebar/Book.svg",
+        "icon": "https://paysum.io/docs-icons/sidebar/Book.svg",
         "groups": [
           {
             "group": "Getting Started",
@@ -164,7 +164,7 @@
       },
       {
         "tab": "Resellers",
-        "icon": "https://docs.paysum.io/images/sidebar/Shop2.svg",
+        "icon": "https://paysum.io/docs-icons/sidebar/Shop2.svg",
         "groups": [
           {
             "group": "Get started",
@@ -185,7 +185,7 @@
       },
       {
         "tab": "Developers",
-        "icon": "https://docs.paysum.io/images/sidebar/Code.svg",
+        "icon": "https://paysum.io/docs-icons/sidebar/Code.svg",
         "groups": [
           {
             "group": "Get started",
@@ -225,7 +225,7 @@
       },
       {
         "tab": "API Reference",
-        "icon": "https://docs.paysum.io/images/sidebar/CodeFile.svg",
+        "icon": "https://paysum.io/docs-icons/sidebar/CodeFile.svg",
         "groups": [
           {
             "group": "Introduction",
@@ -284,7 +284,7 @@
       },
       {
         "tab": "CLI",
-        "icon": "https://docs.paysum.io/images/sidebar/TerminalSquare.svg",
+        "icon": "https://paysum.io/docs-icons/sidebar/TerminalSquare.svg",
         "groups": [
           {
             "group": "Get started",
@@ -311,7 +311,7 @@
       },
       {
         "tab": "MCP",
-        "icon": "https://docs.paysum.io/images/sidebar/Plug2.svg",
+        "icon": "https://paysum.io/docs-icons/sidebar/Plug2.svg",
         "groups": [
           {
             "group": "Get started",
@@ -331,7 +331,7 @@
       },
       {
         "tab": "Resources",
-        "icon": "https://docs.paysum.io/images/sidebar/Lifebuoy.svg",
+        "icon": "https://paysum.io/docs-icons/sidebar/Lifebuoy.svg",
         "groups": [
           {
             "group": "Help",
