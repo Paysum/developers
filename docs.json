@@ -80,6 +80,7 @@
               "stores",
               "branding",
               "themes",
+              "import-sellauth-theme",
               "custom-domain",
               "custom-pages",
               "status-page",
@@ -123,6 +124,7 @@
               "cash-app-and-venmo",
               "skinloop",
               "ovgc",
+              "rewarble",
               "customer-balance",
               "custom-processor"
             ]
