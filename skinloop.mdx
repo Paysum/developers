@@ -15,10 +15,8 @@ icon: "/images/sidebar/brand-skinloop.png"
   <Step title="Create an API key">
     In the Skinloop dashboard, create an API key with `checkout:create` and `checkout:read`. Give the key access to the games you accept.
   </Step>
-  <Step title="Approve your checkout domains (required)">
-    In Skinloop, go to **Checkout Configuration → Checkout Redirect Origins**. Add your full Paysum subdomain, for example `https://your-store.mypaysum.io`, if buyers check out there. Skinloop requires approval even for a Paysum subdomain.
-
-    Add each custom domain where buyers check out as a separate entry, for example `https://shop.example.com`. Use `https://` and the exact hostname. Do not enter `mypaysum.io` by itself or include a path such as `/checkout`.
+  <Step title="Approve your store as a return address">
+    Under **Checkout Configuration → Checkout Redirect Origins**, add the HTTPS origin buyers use, for example `https://your-store.mypaysum.io`. If you use a custom domain too, add that origin as well.
   </Step>
   <Step title="Add the webhook">
     In the dashboard, open Payments → Payment setup. Choose Skinloop and copy the webhook endpoint. In Skinloop, add it as an endpoint for payment.completed and payment.reverted and copy its whsec_ secret.

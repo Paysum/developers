@@ -16,6 +16,8 @@ icon: "/images/sidebar/Discord.svg"
 
 Each webhook posts to one channel. Add a separate webhook for each channel. Keep the Discord webhook URL private.
 
+**New order**, **Order completed**, and **Order refunded** messages list the variant ID next to each item that has one. In the JSON for these store events, use `items[].variant_id`. The value is `null` for items without a variant.
+
 ## Check delivery
 
 For example, select **New review** for a webhook that posts to your `#store-reviews` channel. Post a test review from your storefront, then check that the message appears in that channel. If it does not, check the selected event and confirm that the webhook still exists in Discord.
