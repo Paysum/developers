@@ -51,12 +51,14 @@ The report lists what converted and what needs work. Findings show the source fi
 
 Installation replaces the selected store's current theme files, including unpublished builder drafts. It does not import products, coupons, orders, or payment settings. Use [Import a store](/import-store) for catalog and order data and [Payments](/payments) to connect providers.
 
+Old `/cart` links open the Paysum cart on the storefront. Old customer dashboard, balance, invoices, subscriptions, and tickets links open their corresponding sections in the Paysum account. In **Subscriptions**, buyers can change auto-renew or open an outstanding Stripe invoice.
+
 ## Fix a failed import
 
 - **Paysum does not recognize the theme:** Check for `.njk` files in both `layouts/` and `templates/`. If the dialog offers **Port theme with AI**, check the ZIP before you continue. That is a different workflow.
 - **The ZIP is too large:** The dashboard accepts ZIP uploads up to 8 MiB. The converted bundle cannot exceed 3 MiB. Remove unused files and reduce large images or fonts.
 - **Images or other content are missing:** Check the report and asset paths. The importer can use image files under `assets/` or public image URLs. If the ZIP contains only a SellAuth media ID, upload the original image or replace the ID with its public URL in the Store Builder.
-- **Image zoom is missing from an older import:** Import the original ZIP as a draft and preview the product gallery before applying it. New imports support opening, navigating and zooming gallery images when the theme uses the supported lightbox.
+- **Image zoom is missing from an older import:** Import the original ZIP into a test store and check its product gallery before replacing the live theme. New imports support opening, navigating and zooming gallery images when the theme uses the supported lightbox.
 - **You need to restore the previous theme:** Open **Store → Themes → Import** and upload your Paysum export in the first picker. This deactivates the current published theme. Open the Store Builder, check the restored draft, and select **Publish** to make it live.
 
 To get a converted ZIP without installing it, use the [MCP conversion tool](/mcp/tools#convert-a-sellauth-theme). Its source ZIP limit is 1.5 MiB.
