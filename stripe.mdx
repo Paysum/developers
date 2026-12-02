@@ -34,6 +34,12 @@ An enabled toggle does not override an invalid key, a restricted provider accoun
 
 Use the environment supported by your configured integration. The onboarding and embed documentation demos are demonstrations and do not validate your Stripe credentials or send a charge.
 
+## Charge in the buyer’s currency
+
+Eligible one-time storefront orders offer a charge currency at Stripe checkout. Supported options include Mexican peso, Singapore dollar, Hong Kong dollar, Brazilian real, and United Arab Emirates dirham. Stripe shows the final amount before payment. Eligible digital orders with inclusive Stripe Tax can also use this picker. Exclusive Stripe Tax uses the store currency. [Stripe’s supported currencies](https://docs.stripe.com/currencies)
+
+**Orders → Export → Stripe Tax CSV** lists tax amounts in the original charge currency. Use the currency-specific export to reconcile that currency separately.
+
 ## If something does not work
 
 <Note title="What to check">
