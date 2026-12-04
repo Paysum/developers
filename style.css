@@ -257,3 +257,37 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
     place-items: center;
   }
 }
+
+.paysum-search {
+  position: fixed;
+  inset: var(--search-top, 4rem) auto auto var(--search-left, 12px);
+  margin: 0;
+  width: min(520px, calc(100vw - 24px));
+  max-height: min(60dvh, 550px);
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid #dcdfe4;
+  border-radius: 12px;
+  background: #fff;
+  color: #20232a;
+  box-shadow: 0 12px 36px #0002;
+}
+.dark .paysum-search { background: #202020; color: #eee; border-color: #444; }
+.paysum-search::backdrop { background: #0002; }
+.paysum-search input {
+  position: sticky;
+  top: -8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #8886;
+  border-radius: 7px;
+  color: inherit;
+  background: #fff;
+}
+.dark .paysum-search input { background: #202020; }
+.paysum-search-status:not(:empty) { padding: 12px; font-size: .875rem; }
+.paysum-search [role="option"] { padding: 10px 12px; border-radius: 7px; cursor: pointer; }
+.paysum-search [role="option"]:hover,
+.paysum-search [aria-selected="true"] { background: #548bfa20; }
+.paysum-search [role="option"] span { display: block; margin-top: 3px; font-size: .875rem; opacity: .85; }
+.paysum-search mark { color: inherit; background: #548bfa4d; border-radius: 2px; }

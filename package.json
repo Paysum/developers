@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "minisearch": "^7.2.0"
+  },
+  "private": true,
+  "scripts": {
+    "build:search": "esbuild scripts/docs-search.mjs --bundle --minify --target=es2021 --legal-comments=inline --outfile=docs-search.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
