@@ -1,7 +1,6 @@
 import MiniSearch from 'minisearch';
 
 (() => {
-  const selector = '#search-bar-entry, #search-bar-entry-mobile';
   let indexPromise;
   let trigger;
   let results = [];
@@ -116,19 +115,16 @@ import MiniSearch from 'minisearch';
     }
   }
 
-  function openSearch(event, button) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (dialog.open) {
-      input.focus();
-      input.select();
-      return;
-    }
-    trigger = button ?? [...document.querySelectorAll(selector)].find(node => node.getClientRects().length);
+  function openSearch(button) {
+    if (dialog.open) return;
+    trigger = button;
     if (!dialog.isConnected) document.body.append(dialog);
-    const rect = trigger?.getBoundingClientRect();
-    dialog.style.setProperty('--search-top', `${Math.min((rect?.bottom ?? 55) + 8, innerHeight / 3)}px`);
-    dialog.style.setProperty('--search-left', `${Math.min(rect?.left ?? 12, Math.max(12, innerWidth - 532))}px`);
+    const rect = button.getBoundingClientRect();
+    dialog.style.setProperty('--search-top', `${rect.bottom + 8}px`);
+    dialog.style.setProperty('--search-right', `${Math.min(
+      Math.max(12, innerWidth - rect.right),
+      Math.max(12, innerWidth - 532),
+    )}px`);
     dialog.showModal();
     input.focus();
     input.select();
@@ -159,12 +155,32 @@ import MiniSearch from 'minisearch';
     revision++;
     trigger?.focus();
   });
-  window.addEventListener('click', event => {
-    const button = event.target instanceof Element && event.target.closest(selector);
-    if (button) openSearch(event, button);
-  }, true);
-  window.addEventListener('keydown', event => {
-    if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey) &&
-        !event.altKey && !event.shiftKey && !event.isComposing && !event.repeat) openSearch(event);
-  }, true);
+  function createSearchButton() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'paysum-search-trigger';
+    button.setAttribute('aria-label', 'Full-text search');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
+      </svg><span>Full-text search</span>`;
+    button.addEventListener('click', () => openSearch(button));
+    return button;
+  }
+
+  function mountSearch() {
+    const desktop = document.getElementById('navbar-transition-maple');
+    if (desktop && !desktop.querySelector('.paysum-search-trigger')) {
+      desktop.append(createSearchButton());
+    }
+    const mobile = document.getElementById('search-bar-entry-mobile');
+    if (mobile && !mobile.parentElement.querySelector('.paysum-search-trigger')) {
+      mobile.before(createSearchButton());
+    }
+  }
+
+  mountSearch();
+  window.addEventListener('mintlify:navigate', mountSearch);
 })();
