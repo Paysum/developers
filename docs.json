@@ -69,6 +69,7 @@
             "group": "Getting Started",
             "pages": [
               "index",
+              "full-text-search",
               "store-quickstart",
               "import-store",
               "plans-and-limits"
