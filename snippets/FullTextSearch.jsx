@@ -22,7 +22,7 @@ export function FullTextSearch({ index }) {
 
   return <section>
     <label htmlFor="paysum-docs-query">Search all published guides</label>
-    <input id="paysum-docs-query" type="search" value={query} onChange={event => setQuery(event.target.value)}
+    <input id="paysum-docs-query" type="search" autoFocus value={query} onChange={event => setQuery(event.target.value)}
       placeholder="Search for a feature, error, or phrase"
       className="mt-2 mb-4 w-full rounded-lg border border-gray-300 bg-transparent px-3 py-2 dark:border-gray-600" />
     <div role="status">{terms.length > 0 && !results.length ? 'No matching documentation.' : ''}</div>
