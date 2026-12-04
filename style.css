@@ -322,3 +322,65 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 .paysum-search [aria-selected="true"] { background: #548bfa20; }
 .paysum-search [role="option"] span { display: block; margin-top: 3px; font-size: .875rem; opacity: .85; }
 .paysum-search mark { color: inherit; background: #548bfa4d; border-radius: 2px; }
+
+#navbar-transition-maple > .paysum-search-trigger {
+  flex: 1 1 0;
+  min-width: 36px;
+  height: 34px;
+  padding-inline: 10px;
+}
+.paysum-search-trigger svg { flex: none; }
+.paysum-search-trigger span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.paysum-search[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--search-width, 420px), calc(100vw - var(--search-right, 12px) - 12px));
+  max-height: min(74dvh, calc(100dvh - var(--search-top, 4rem) - 12px));
+  overflow: hidden;
+  padding: 0;
+}
+.paysum-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  border-bottom: 1px solid #8884;
+}
+.paysum-search input {
+  position: static;
+  min-width: 0;
+  padding-block: 8px;
+}
+.paysum-search-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.paysum-search-close:hover { background: #8882; }
+#paysum-search-results {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#paysum-search-results:not(:empty) { padding: 5px; }
+.paysum-search [role="option"] { padding: 8px 10px; overflow-wrap: anywhere; }
+.paysum-search [role="option"] strong { font-size: .875rem; }
+.paysum-search [role="option"] span { font-size: .8125rem; line-height: 1.45; }
+.paysum-search footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 10px;
+  border-top: 1px solid #8884;
+  font-size: .75rem;
+}
+.paysum-search kbd { border: 1px solid #8885; border-radius: 4px; padding: 1px 3px; }
+@media (max-width: 640px) {
+  .paysum-search[open] { inset-inline: 12px; width: auto; }
+}
+@media (pointer: coarse) {
+  .paysum-search footer { display: none; }
+}

@@ -11,10 +11,14 @@ import MiniSearch from 'minisearch';
   dialog.className = 'paysum-search';
   dialog.setAttribute('aria-label', 'Search documentation');
   dialog.innerHTML = `
-    <input type="search" placeholder="Search documentation…" aria-label="Search documentation"
-      role="combobox" aria-controls="paysum-search-results" aria-expanded="false" autocomplete="off">
+    <div class="paysum-search-field">
+      <input type="search" placeholder="Search in the docs…" aria-label="Full-text search"
+        role="combobox" aria-controls="paysum-search-results" aria-expanded="false" autocomplete="off">
+      <button type="button" class="paysum-search-close" aria-label="Close search">×</button>
+    </div>
     <div role="status" class="paysum-search-status"></div>
-    <div id="paysum-search-results" role="listbox" aria-label="Search results"></div>`;
+    <div id="paysum-search-results" role="listbox" aria-label="Search results"></div>
+    <footer><span><kbd>↑</kbd> <kbd>↓</kbd> Select</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></footer>`;
   const input = dialog.querySelector('input');
   const status = dialog.querySelector('[role=status]');
   const list = dialog.querySelector('[role=listbox]');
@@ -31,7 +35,11 @@ import MiniSearch from 'minisearch';
         const href = url.pathname + url.hash;
         const body = markdown.slice(heading.index + heading[0].length, headings[i + 1]?.index)
           .replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
-          .replace(/(^|\s)[#>*]+\s*/g, '$1').replace(/\s+/g, ' ').trim();
+          .replace(/^\s*```[^\n]*$/gm, '')
+          .replace(/(\*\*|__)(.+?)\1/g, '$2')
+          .replace(/`([^`\n]+)`/g, '$1')
+          .replace(/^\s*(?:#{1,6}|>|[-*])\s+/gm, '')
+          .replace(/\s+/g, ' ').trim();
         return [{ id: i, href, title: heading[1], body }];
       });
       if (!pages.length) throw new Error('Documentation index is empty');
@@ -102,14 +110,17 @@ import MiniSearch from 'minisearch';
         const heading = document.createElement('strong');
         const snippet = document.createElement('span');
         const positions = terms.map(term => body.toLowerCase().indexOf(term)).filter(position => position >= 0);
-        const start = positions.length ? Math.max(0, Math.min(...positions) - 48) : 0;
-        const end = start + 185;
+        const offset = positions.length ? Math.max(0, Math.min(...positions) - 48) : 0;
+        const start = offset ? body.lastIndexOf(' ', offset) + 1 : 0;
+        const limit = start + 185;
+        const end = limit < body.length ? Math.max(start + 1, body.lastIndexOf(' ', limit)) : body.length;
         highlighted(heading, title, terms);
         highlighted(snippet, (start ? '…' : '') + body.slice(start, end) + (end < body.length ? '…' : ''), terms);
         option.append(heading, snippet);
         list.append(option);
       });
       input.setAttribute('aria-expanded', String(Boolean(results.length)));
+      if (results.length) select(0);
     } catch {
       if (current === revision) status.textContent = 'Search is unavailable. Edit your query to retry.';
     }
@@ -121,16 +132,15 @@ import MiniSearch from 'minisearch';
     if (!dialog.isConnected) document.body.append(dialog);
     const rect = button.getBoundingClientRect();
     dialog.style.setProperty('--search-top', `${rect.bottom + 8}px`);
-    dialog.style.setProperty('--search-right', `${Math.min(
-      Math.max(12, innerWidth - rect.right),
-      Math.max(12, innerWidth - 532),
-    )}px`);
+    dialog.style.setProperty('--search-right', `${Math.max(12, innerWidth - rect.right)}px`);
+    dialog.style.setProperty('--search-width', `${Math.max(420, rect.width)}px`);
     dialog.showModal();
     input.focus();
     input.select();
     void search();
   }
 
+  dialog.querySelector('.paysum-search-close').addEventListener('click', () => dialog.close());
   input.addEventListener('input', search);
   input.addEventListener('keydown', event => {
     if (!results.length || event.isComposing) return;
@@ -165,7 +175,7 @@ import MiniSearch from 'minisearch';
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
         <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
-      </svg><span>Full-text search</span>`;
+      </svg><span>Search full documentation…</span>`;
     button.addEventListener('click', () => openSearch(button));
     return button;
   }
