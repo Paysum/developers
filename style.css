@@ -33,6 +33,10 @@
   flex: none;
 }
 
+.sidebar-group > li > a > div:first-child > img[src*="brand-lavatop.png"] {
+  border-radius: 14%;
+}
+
 .sidebar-group > li > a > div:first-child:has(> img[src*="/images/sidebar/"][src*=".svg"]) {
   width: 20px;
   height: 20px;
