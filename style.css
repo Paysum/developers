@@ -384,17 +384,3 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 @media (pointer: coarse) {
   .paysum-search footer { display: none; }
 }
-
-#paysum-support-chat {
-  position: fixed;
-  inset-inline-end: max(1rem, env(safe-area-inset-right));
-  inset-block-end: max(1rem, env(safe-area-inset-bottom));
-  z-index: 45;
-  border-radius: .6rem;
-  padding: .6rem .85rem;
-  background: #185bd1;
-  color: #fff;
-  font-size: .875rem;
-  font-weight: 600;
-  cursor: pointer;
-}
