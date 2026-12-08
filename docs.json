@@ -111,6 +111,7 @@
               "nmi",
               "authorize-net",
               "mollie",
+              "payop",
               "sumup",
               "pandabase",
               "paddle",

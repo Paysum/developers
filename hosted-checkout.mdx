@@ -48,11 +48,4 @@ Set `hide_navbar` and `hide_footer` to hide parts of the page. Set `disable_coup
 
 ## Payop
 
-Payop handles one-time payments on its hosted checkout. Connect a verified Payop project to make it available in your store.
-
-1. Open **Payments → Add available → Payop** in Paysum.
-2. Enter the project public key and secret key from your Payop merchant panel. Paysum stores both in the credential vault.
-3. Copy the webhook URL from the connection dialog. In the Payop merchant panel, add it as a Checkout IPN endpoint for the same project.
-4. Test checkout with a store currency your project accepts before offering it to buyers.
-
-Paysum verifies the invoice reference, order, amount, and currency with Payop before marking the order paid. See the [Payop merchant panel guide](https://payop.zendesk.com/hc/en-us/articles/17165720194845-Merchant-Panel-User-Guide) for project keys and IPN setup.
+See [Connect Payop](/payop) for project keys, payment notifications, and checkout testing.

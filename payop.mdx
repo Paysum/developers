@@ -1,0 +1,24 @@
+---
+title: "Connect Payop"
+description: "Accept one-time payments through Payop’s hosted checkout."
+icon: "/images/brands/payop.png"
+---
+
+You’ll need a verified Payop project that accepts your store’s currency. Customers choose Payop in your store and finish payment on Payop’s checkout.
+
+## Connect your project
+
+1. Copy the project public key and secret key from your [Payop merchant panel](https://account.payop.com).
+2. In your Paysum dashboard, open **Payments → Add available → Payop**. Enter both keys in the connection dialog.
+3. Copy the webhook URL shown in Paysum. In Payop, add that URL under **IPN for Checkout** for the same project.
+4. Save the connection and place a test order using a currency the project accepts.
+
+See [Payop’s Merchant Panel User Guide](https://payop.zendesk.com/hc/en-us/articles/17165720194845-Merchant-Panel-User-Guide) for help finding your project keys and IPN settings.
+
+## Confirm payment and delivery
+
+Complete the payment on Payop’s checkout, then open the order in Paysum and confirm it is marked paid. For a digital product, also check that the buyer can access their items. Paysum verifies the invoice reference, order, amount, and currency with Payop before marking the order paid.
+
+## Troubleshoot a pending order
+
+Check that the project keys and Checkout IPN URL are configured for the same Payop project. Compare the payment status in Payop with the order status in Paysum. If the order stays pending after Payop confirms the payment, [contact Paysum support](/support) with the order ID and Payop invoice reference.
