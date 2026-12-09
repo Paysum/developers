@@ -14,6 +14,10 @@ Pass a publicly reachable HTTPS `webhook_url` when you [create a checkout sessio
 | `withdrawal.completed` | The payout was broadcast. The data includes `tx_hash`. |
 | `withdrawal.failed` | The payout could not be sent. |
 
+## Review and replay deliveries
+
+Open **Developers → Webhook logs** to see each delivery's result, HTTP status, and attempt count. Use **Replay** to send the same event to the webhook's current endpoint and signing secret. The replay appears as a separate log entry. JSON endpoints can use the `X-Webhook-Delivery` header to recognize retries and replays of the same original delivery.
+
 ## Payload
 
 The body contains `event`, `data`, and `created`. The `data` object describes the session or withdrawal that changed. Checkout events include `data.line_items[].variant_id`. This is the ID of the selected product variant, or `null` for items without a variant, including custom checkout items.
