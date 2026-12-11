@@ -149,10 +149,16 @@
               "gift-cards",
               "referral-codes",
               "cart-recovery",
-              "discord-roles",
-              "discord-webhooks",
-              "storefront-integrations",
               "automations"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "storefront-integrations",
+              "ticketcord",
+              "discord-roles",
+              "discord-webhooks"
             ]
           },
           {
