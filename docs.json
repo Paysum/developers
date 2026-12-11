@@ -156,40 +156,76 @@
             "group": "Integrations",
             "pages": [
               "storefront-integrations",
-              "apps/crisp",
-              "ticketcord",
-              "apps/tawk-to",
-              "apps/intercom",
-              "apps/google-analytics",
-              "apps/google-tag-manager",
-              "apps/microsoft-clarity",
-              "apps/meta-pixel",
-              "apps/hotjar",
-              "apps/trustpilot",
-              "apps/plausible",
-              "apps/fathom",
-              "apps/umami",
-              "apps/cloudflare-web-analytics",
-              "apps/matomo",
-              "apps/livechat",
-              "apps/chatwoot",
-              "apps/zendesk",
-              "apps/tidio",
-              "apps/hubspot",
-              "apps/whatsapp-button",
-              "apps/telegram-button",
-              "apps/tiktok-pixel",
-              "apps/google-ads",
-              "apps/pinterest-tag",
-              "apps/snap-pixel",
-              "apps/reddit-pixel",
-              "apps/x-pixel",
-              "apps/linkedin-insight-tag",
-              "apps/microsoft-advertising",
-              "apps/klaviyo",
-              "apps/custom-script",
-              "discord-roles",
-              "discord-webhooks"
+              {
+                "group": "Chat and support",
+                "expanded": false,
+                "pages": [
+                  "apps/crisp",
+                  "ticketcord",
+                  "apps/tawk-to",
+                  "apps/intercom",
+                  "apps/livechat",
+                  "apps/chatwoot",
+                  "apps/zendesk",
+                  "apps/tidio",
+                  "apps/hubspot",
+                  "apps/whatsapp-button",
+                  "apps/telegram-button",
+                  "discord-roles",
+                  "discord-webhooks"
+                ]
+              },
+              {
+                "group": "Analytics",
+                "expanded": false,
+                "pages": [
+                  "apps/google-analytics",
+                  "apps/google-tag-manager",
+                  "apps/microsoft-clarity",
+                  "apps/hotjar",
+                  "apps/plausible",
+                  "apps/fathom",
+                  "apps/umami",
+                  "apps/cloudflare-web-analytics",
+                  "apps/matomo"
+                ]
+              },
+              {
+                "group": "Ads and pixels",
+                "expanded": false,
+                "pages": [
+                  "apps/meta-pixel",
+                  "apps/tiktok-pixel",
+                  "apps/google-ads",
+                  "apps/pinterest-tag",
+                  "apps/snap-pixel",
+                  "apps/reddit-pixel",
+                  "apps/x-pixel",
+                  "apps/linkedin-insight-tag",
+                  "apps/microsoft-advertising"
+                ]
+              },
+              {
+                "group": "Marketing",
+                "expanded": false,
+                "pages": [
+                  "apps/klaviyo"
+                ]
+              },
+              {
+                "group": "Reviews",
+                "expanded": false,
+                "pages": [
+                  "apps/trustpilot"
+                ]
+              },
+              {
+                "group": "Other",
+                "expanded": false,
+                "pages": [
+                  "apps/custom-script"
+                ]
+              }
             ]
           },
           {
