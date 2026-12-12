@@ -237,3 +237,32 @@ Add `data-section="<id>"` to each section's root element so the builder can sele
 - [Storefront runtime](/storefront-runtime)
 - [Theme CLI](/cli)
 - [Theme API](/api/theme/list-files)
+
+## Merchant-editable settings
+
+Declare fields in the `settings.merchant_fields` array in `config/theme.json`. Merchants can edit these under **Visual Editor → Site → Theme settings** and publish the values with the rest of the theme.
+
+```json
+{
+  "settings": {
+    "merchant_fields": [
+      {
+        "key": "warehouse_postal_code",
+        "label": "Warehouse postal code",
+        "description": "Postal code shown on product pages."
+      }
+    ]
+  }
+}
+```
+
+Read the saved value in Liquid and escape it before inserting it into HTML.
+
+```liquid
+{% assign fields = settings.theme_config.merchant_values[theme.slug] %}
+{% if fields.warehouse_postal_code != blank %}
+  <p>Ships from {{ fields.warehouse_postal_code | escape }}</p>
+{% endif %}
+```
+
+Values are stored per theme. Use these fields for public storefront configuration. Put integration credentials in their dedicated settings.
