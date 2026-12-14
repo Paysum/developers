@@ -1,6 +1,9 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "maple",
+  "appearance": {
+    "default": "light"
+  },
   "name": "Paysum",
   "description": "Guides and API reference for Paysum stores.",
   "colors": {
