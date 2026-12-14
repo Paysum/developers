@@ -40,6 +40,7 @@
     ]
   },
   "redirects": [
+    { "source": "/mcp", "destination": "/mcp/overview" },
     { "source": "/apps/crisp", "destination": "/apps/monolith" },
     { "source": "/full-text-search", "destination": "/", "permanent": false },
     {
@@ -117,6 +118,8 @@
             "group": "Payments",
             "pages": [
               "payments",
+              "paypal-friends-and-family",
+              "manual-payment-methods",
               "checkout-flow",
               "stripe",
               "square",
@@ -131,6 +134,7 @@
               "lemonsqueezy",
               "whop",
               "crypto-payments",
+              "crypto-wallet-coins",
               "nowpayments",
               "heleket",
               "cryptomus",
@@ -149,6 +153,7 @@
             "group": "Store Operations",
             "pages": [
               "orders",
+              "sale-alerts",
               "customers",
               "reviews",
               "analytics",
@@ -159,7 +164,9 @@
             "group": "Growth",
             "pages": [
               "coupons",
+              "popups",
               "gift-cards",
+              "email-campaigns",
               "referral-codes",
               "cart-recovery",
               "automations"
@@ -260,6 +267,7 @@
             "pages": [
               "reselling",
               "reseller-program",
+              "resellers",
               "source-products"
             ]
           },
@@ -345,6 +353,7 @@
               "api/coupons/create-coupon",
               "api/coupons/update-coupon",
               "api/coupons/delete-coupon",
+              "api/theme/port",
               "api/theme/list-files",
               "api/theme/get-file",
               "api/theme/write-files",

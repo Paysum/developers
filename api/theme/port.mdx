@@ -1,0 +1,10 @@
+---
+title: "Port a SellAuth theme"
+description: "Convert a SellAuth Nunjucks ZIP into a Liquid theme for review."
+---
+
+Send a `POST` request to `https://api.paysum.io/api/store-api/theme/port` with a store key that has `themes:read` access.
+
+Set `archive_base64` in the JSON body to the Base64 encoding of a ZIP up to 1.5 MiB. The limit is 20 conversions per hour per key.
+
+The conversion leaves your live store unchanged. Review the report and preview the theme before publishing. See [Import a SellAuth theme](/import-sellauth-theme) for the dashboard workflow.

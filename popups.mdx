@@ -1,0 +1,34 @@
+---
+title: "Store popups"
+description: "Show announcements, coupon offers and spin-to-win wheels to storefront visitors."
+---
+
+Popups show on your storefront to visitors. Open **Marketing** → **Popups**.
+
+![The Store popups page](https://paysum.io/docs-assets/growth/popups.webp)
+
+## Create a popup
+
+1. Click **New popup**.
+2. Choose the **Kind**:
+   - **Announcement**: a message, for example a launch or a sale.
+   - **Coupon**: shows a public coupon code that visitors can copy. Select **First visit only** to show it on the first page a browser opens for this store. The coupon's normal checkout rules still apply.
+   - **Spin wheel**: visitors spin a wheel for a discount.
+   - **Recent purchase**: shows a recent purchase in a bottom corner. It shows at most once per tab session and closes after eight seconds.
+3. Choose the **Display**: **Modal**, **Corner** or **Top banner**. Corner popups can sit at the top or bottom, left, center or right.
+4. Set a **Delay**: how long after the page loads the popup opens.
+5. Save, and turn it **Active**.
+
+Use the switch on each popup to turn it on or off.
+
+## Public sales feed
+
+When you activate **Recent purchase**, you also publish a data feed at `/api/store-popups/store/{store_id}/sales`. Use your store ID and your storefront domain. The feed includes only active product names and sale times rounded to the hour. It does not include buyer details, amounts, order IDs or payment methods.
+
+The feed shows up to 12 entries from the past 24 hours. It uses live Stripe card payments verified after release and confirmed Paysum Crypto orders. It does not include bundle-only orders, free orders, refunded orders, test payments, or imported sales. Turn off all **Recent purchase** popups to stop sharing the feed. This does not post to Discord.
+
+## Tips
+
+- Create the coupon first under [Coupons](https://docs.paysum.io/coupons) if the popup hands one out.
+- A code in a popup is public. VIP coupons cannot be used. First-visit detection uses browser storage, so it does not limit who can redeem the code.
+- One popup at a time is enough. Several popups in a row annoy visitors.
