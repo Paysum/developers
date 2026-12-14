@@ -280,6 +280,8 @@
             "group": "Get started",
             "pages": [
               "developers",
+              "worker-addons",
+              "stripe-sandbox",
               "sdks",
               "authentication",
               "oauth-apps",

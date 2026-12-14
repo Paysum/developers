@@ -1,0 +1,62 @@
+---
+title: "Stripe sandbox"
+description: "Test a Stripe payment Worker and check order fulfillment."
+icon: "https://paysum.io/docs-icons/sidebar/Code2.svg"
+---
+
+<p>Use a dedicated test store. A successful sandbox transaction can trigger real fulfillment in Paysum. Use a disposable product without valuable delivery content.</p>
+
+
+## Deploy the sandbox Worker
+
+<p>Download the <a href="https://paysum.io/payment-plugins/stripe-test-worker.mjs">Stripe test module</a>. It accepts test keys only. Keep it separate from the live Worker.</p>
+
+
+```bash
+npx wrangler login
+npx wrangler deploy stripe-test-worker.mjs --name my-stripe-sandbox --compatibility-date 2026-01-01
+```
+
+
+## Configure Cloudflare and Stripe
+
+<p>In Stripe sandbox, add <code>https://YOUR_WORKER/webhook/stripe</code> as an endpoint for <code>checkout.session.completed</code> and <code>checkout.session.async_payment_succeeded</code>.</p>
+
+<p>In Cloudflare, set these bindings. Store keys and signing values as encrypted secrets.</p>
+
+<ul>
+<li><code>STRIPE_TEST_KEY</code> — Stripe sandbox secret key.</li>
+<li><code>STRIPE_WEBHOOK_SECRET</code> — signing secret for the sandbox endpoint.</li>
+<li><code>PAYSUM_BRIDGE_KEY</code> — generate a random 32-byte key.</li>
+<li><code>PAYSUM_WEBHOOK_SECRET</code> — generate a separate random 32-byte key.</li>
+<li><code>PAYSUM_STORE_ID</code> and <code>PAYSUM_WEBHOOK_URL</code> — copy the test store ID and payment notification URL from <a href="https://dashboard.paysum.io/payment-plugins">Worker add-ons</a>.</li>
+</ul>
+
+## Connect the test store
+
+<p>Open Payments → Custom processor. Replace YOUR_WORKER with the deployed hostname. Enter the actual bridge and webhook secrets in the corresponding fields. Keep the double braces in the templates.</p>
+
+
+```text
+Display name: Stripe sandbox
+  Create URL: https://YOUR_WORKER/checkout
+  Status URL: https://YOUR_WORKER/status?ref={{ref}}&order_id={{order_id}}
+  Headers: Authorization: Bearer {{api_key}}
+  API key: PAYSUM_BRIDGE_KEY
+  Webhook secret: PAYSUM_WEBHOOK_SECRET
+  Signature header: x-signature
+  Reference field: id
+  Checkout URL field: url
+  Paid status: paid
+  Amount field: amount (minor units)
+  Currency field: currency
+  Request body:
+    {"store_id":"{{store_id}}","order_id":"{{order_id}}","amount_minor":"{{amount_minor}}","currency":"{{currency}}","description":"{{description}}","return_url":"{{return_url}}","cancel_url":"{{cancel_url}}"}
+```
+
+
+## Check fulfillment
+
+<p>Enable the processor on your test store. Buy the disposable product using a Stripe test card. Confirm that Paysum marks the order paid. Replay the Stripe event and verify the order is fulfilled only once. Disable the processor after testing.</p>
+
+<p><a href="https://docs.paysum.io/worker-addons">Configure a live Worker</a></p>
