@@ -18,3 +18,15 @@ Permission: `orders:read`
 | `email` | query | string | no | Exact customer email. |
 | `created_after` | query | string | no | ISO 8601 time, inclusive. |
 | `created_before` | query | string | no | ISO 8601 time, exclusive. |
+| `updated_after` | query | string | no | Last update, inclusive. |
+| `updated_before` | query | string | no | Last update, exclusive. |
+| `created_at` | query | string | no | Earliest line creation time. |
+| `updated_at` | query | string | no | Latest line update, falling back to creation time. |
+
+Use `gt`, `gte`, `lt`, `lte`, `eq` or `neq` with either timestamp. Combine bounds to fetch whole orders for a custom range. Dates use midnight UTC. Include a timezone for timestamps.
+
+```http
+GET /api/store-api/orders?updated_at[gte]=2026-01-01&updated_at[lt]=2026-02-01
+```
+
+A single filter also accepts `created_at=gte.2026-01-01`. A bare timestamp means equality.
