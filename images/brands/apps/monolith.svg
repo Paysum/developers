@@ -1,0 +1,4 @@
+<svg viewBox="-4 -4 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monolith">
+  <rect x="-4" y="-4" width="40" height="40" rx="8" fill="#141414"/>
+  <path d="M1 8 9 3v22l-8 5zM11 3l5 6 5-6v13l-5 6-5-6zM23 3l8 5v22l-8-5z" fill="#fafafa"/>
+</svg>

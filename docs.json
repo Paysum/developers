@@ -37,6 +37,7 @@
     ]
   },
   "redirects": [
+    { "source": "/apps/crisp", "destination": "/apps/monolith" },
     { "source": "/full-text-search", "destination": "/", "permanent": false },
     {
       "source": "/openapi.json",
@@ -164,12 +165,13 @@
           {
             "group": "Integrations",
             "pages": [
+              "apps",
               "storefront-integrations",
               {
                 "group": "Chat and support",
                 "expanded": false,
                 "pages": [
-                  "apps/crisp",
+                  "apps/monolith",
                   "ticketcord",
                   "apps/tawk-to",
                   "apps/intercom",

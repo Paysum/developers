@@ -1,10 +1,11 @@
 (() => {
-  if (document.getElementById('paysum-crisp')) return
-  window.$crisp ||= []
-  window.CRISP_WEBSITE_ID = 'e4e4a31b-1d51-41d9-b06f-7281dfe1c392'
+  if (document.getElementById('paysum-monolith')) return
   const script = document.createElement('script')
-  script.id = 'paysum-crisp'
-  script.src = 'https://client.crisp.chat/l.js'
+  script.id = 'paysum-monolith'
+  script.src = 'https://monolithlabs.tech/api/v1/widget.js'
+  script.dataset.workspace = 'paysum'
+  script.dataset.mode = 'support'
+  script.dataset.accent = '#2563eb'
   script.async = true
   script.onerror = () => script.remove()
   document.head.append(script)
