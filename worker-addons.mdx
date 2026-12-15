@@ -4,23 +4,19 @@ description: "Use Lua or JavaScript for payment gateways, checkout rules and bac
 icon: "https://paysum.io/docs-icons/sidebar/Code2.svg"
 ---
 
-<p>Open <a href="https://dashboard.paysum.io/payment-plugins">Developers → Worker add-ons</a> as the store owner. Choose Stripe live or Event hooks under Worker source.</p>
+<p>Open <a href="https://dashboard.paysum.io/payment-plugins">Developers → Worker add-ons</a> as the store owner. Open Editor and choose Stripe or Event hooks. Stripe starts in Sandbox. Use a dedicated test store because test payments can trigger fulfillment.</p>
 
+## Edit a Worker
 
-## Write a Lua rule
-
-<p>Choose Lua and replace the example in the Lua rule editor. Choose Download Worker. The .mjs file includes the Lua interpreter and your rule. Deploy it in your own Cloudflare account. Editing or saving gateway credentials does not publish code. Download your changes before leaving the page.</p>
-
+<p>Choose Lua to edit the plugin, then download the Worker. Markdown downloads a separate README. The .mjs file includes the Lua interpreter and your rule. Deploy it in your own Cloudflare account. Editing or saving gateway credentials does not publish code. Download your changes before leaving the page.</p>
 
 ```bash
 npx wrangler login
 npx wrangler deploy hooks-worker.mjs --name my-store-hooks --compatibility-date 2026-01-01
 ```
 
-<p>For a payment Worker use stripe-worker.mjs and a different Worker name. Configure secrets in Cloudflare, then connect the deployed URL in Paysum. Repeat the download and deploy steps after changing a rule.</p>
-
+<p>For Stripe, deploy stripe-test-worker.mjs using the <a href="/stripe-sandbox">sandbox instructions</a>. When ready, choose Live and deploy stripe-worker.mjs under a separate name. Configure secrets in Cloudflare, then connect the deployed URL in Paysum. Repeat the download and deploy steps after changing a rule.</p>
 <p>For Event hooks, <code>event</code> contains the verified payload. Return a boolean. With checkout rejection enabled, this example caps each cart at five items.</p>
-
 
 ```lua
 if event.hook == "onCheckout" then
@@ -33,33 +29,31 @@ end
 return true
 ```
 
-<p>For Stripe live, <code>event</code> is the checkout request. Return a Stripe method ID such as <code>card</code>. Use <code>return event.method</code> to pass the selected ID through unchanged.</p>
 
+## Stripe Checkout
+
+<p>The Stripe starter returns a Lua table with two functions. In <code>createPayment(order)</code>, return a Stripe method ID in <code>method</code>, an optional <code>product</code> name and <code>billing</code> set to <code>auto</code> or <code>required</code>. The Worker supplies totals, currency, order references and return URLs from the order. The default method is <code>card</code>.</p>
+<p>The Worker checks the Stripe signature, store, payment status and environment before calling <code>handleWebhook(payment)</code>. Return true to forward a signed notification or false to skip it. The payload includes type, status, session_id, order_id, amount_minor, currency and method. Filtering notifications does not disable status polling.</p>
+<p>Both versions pin Stripe Checkout requests to <code>2025-03-31.basil</code> for the explicit payment method list. Keep keys in Cloudflare secrets. Existing Lua rules that return a method ID still work. JavaScript edits apply only to the selected environment. Lua is shared across Sandbox and Live.</p>
 <p>Lua runs with base, math, string and table functions. For network requests, an entirely different processor or custom webhook verification, select JavaScript to edit the full module. The two editors produce independent downloads. Sellhub Lua plugins require adaptation.</p>
-
 
 ## Set a cart limit
 
 <p>Choose Backend add-ons → Install add-on. Enter a maximum quantity from 1 to 9999 and select Review limit. Install paused, select Done and enable the rule. Test a cart below and above the limit. Uninstall and reinstall to change the limit.</p>
 
-
 ## Subscribe to store events
 
 <ol><li>Download the <a href="https://paysum.io/payment-plugins/hooks-worker.mjs">hook starter</a>. Use Cloudflare Workers → Create Worker and deploy the module in your own account. Set PAYSUM_STORE_ID and optionally MAX_ITEMS.</li>
-<li>Under Backend add-ons, enter a name and your HTTPS endpoint. Select events and review permissions, or paste a developer manifest. Install paused.</li>
+<li>Under Hooks → Backend add-ons, enter a name and your HTTPS endpoint. Select events and review permissions, or paste a developer manifest. Install paused.</li>
 <li>Save the one-time signing value as the Worker secret PAYSUM_SIGNING_SECRET. Enable the installation, check the last response after a real event and pause or uninstall to stop delivery.</li></ol>
 <p>Events include onCheckout, onOrderCreate, onOrderPaid, onOrderRefund, onOrderShip and onProductCreate. Test and simulated events are excluded. The JSON body contains eventId, hook, storeId, installationId and data. A manifest can request customer.email or shipping.address for additional personal data. Only grant access to trusted developers.</p>
-
 <p>Verify the hex HMAC-SHA256 signature in X-Paysum-Signature over X-Paysum-Timestamp, a period and the raw body with the secret as UTF-8. Reject stale timestamps and deduplicate by installationId and eventId. Background delivery makes up to two attempts. With checkout.validate, reply HTTP 422 within 1.5 seconds to block checkout. Timeouts allow checkout to continue. Avoid using this for mandatory access controls.</p>
-
 
 ## Connect a payment Worker
 
 <p>One custom processor per store supports up to eight method IDs. Use only methods supported by your provider and currency. The <a href="https://paysum.io/payment-plugins/stripe-worker.mjs">Stripe starter</a> takes live payments. For isolated testing use the <a href="https://docs.paysum.io/stripe-sandbox">separate sandbox instructions</a> and a test store.</p>
-
 <ol><li>Deploy the live module on your own Worker. Configure PAYSUM_STORE_ID and PAYSUM_WEBHOOK_URL from the dashboard. Create two distinct random 32-byte secrets for PAYSUM_BRIDGE_KEY and PAYSUM_WEBHOOK_SECRET. Enter matching values in the dashboard. Never paste secrets into source code.</li>
 <li>Set STRIPE_SECRET_KEY in Worker secrets. In Stripe, register your Worker’s /webhook/stripe endpoint for checkout.session.completed and checkout.session.async_payment_succeeded. Store the signing value as STRIPE_WEBHOOK_SECRET.</li>
 <li>Enter your Worker origin, logo and methods such as card. Verify and save while hidden. Readiness checks Worker configuration and store identity only. Confirm provider setup and callback delivery separately before showing the gateway. Pause or remove through Payment methods.</li></ol>
 <p>Custom implementations must require the bridge bearer key. GET /status?ref=paysum_connection_test&amp;order_id=ord_test returns <code>&#123;"status":"ready","store_id":"YOUR_STORE_ID"&#125;</code>. POST /checkout receives store_id, order_id, method, amount_minor, currency, description, return_url and cancel_url. Create a hosted payment idempotently and return id and url.</p>
-
 <p>For GET /status with a real ref and order_id, check the provider’s settlement and order metadata before returning status paid or pending, amount in minor units and currency. After a verified provider webhook, POST the JSON body <code>&#123;"id":"REFERENCE"&#125;</code> to the Paysum notification URL with X-Signature set to the hex HMAC-SHA256 of the body using PAYSUM_WEBHOOK_SECRET. Paysum rechecks status before fulfillment.</p>
