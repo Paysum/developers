@@ -20,6 +20,21 @@ my-theme/
 
 Only files in these six folders belong to the theme. Text files can be `.liquid`, `.css`, `.json`, `.js`, `.svg` or `.html`.
 
+## Public environment variables
+
+Add an optional `.env` file beside the `config` folder. Use a public prefix for each value that shoppers can see.
+
+```dotenv
+PUBLIC_WELCOME_CODE=WELCOME5
+VITE_SUPPORT_API_URL=https://support.example.com
+```
+
+Use `{{ env.PUBLIC_WELCOME_CODE }}` or `{{ theme.env.PUBLIC_WELCOME_CODE }}` in Liquid. Theme scripts loaded from the manifest can read `window.PaysumEnv.VITE_SUPPORT_API_URL`. Existing Vite code needs to use this runtime object when ported to Liquid.
+
+ZIP import and the CLI merge these values into the `env` object in `config/theme.json`. The root `.env` takes precedence. Edit that object to change a saved theme or remove a value that was previously imported. The CLI reads changes during `paysum watch` and requires Node 20.12 or later for this feature.
+
+The file limit is 64 KB. Only string values with `PUBLIC_` or `VITE_` keys are available. Values are literal and do not expand shell variables. **Every public value is visible in the storefront and in exports.** Keep secrets on your backend and out of theme archives.
+
 ## The manifest
 
 `config/theme.json` describes the theme:
