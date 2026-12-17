@@ -389,3 +389,12 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 @media (pointer: coarse) {
   .paysum-search footer { display: none; }
 }
+
+:is(.sidebar-group, .nav-tabs-item) img[src*="/images/navigation/"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.dark :is(.sidebar-group, .nav-tabs-item) img[src*="/images/navigation/"] {
+  filter: brightness(1.55) saturate(.8);
+}
