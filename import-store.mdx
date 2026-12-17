@@ -31,7 +31,31 @@ To move the storefront design from SellAuth, follow [Import a SellAuth theme](/i
 1. Click **New import** (or **Start import** in the empty state), choose the **Platform**, and paste the **API key**.
 2. If the form offers a source filter, fill it in to import one source store. Leave it blank to include all stores the key can access.
 3. Select **Import order history** if you want past orders. The key also needs order or invoice read access. A store slug or ID does not replace the key.
-4. Click **Start import**. Check the result and **Import history**. If you run the import again, Paysum updates records it already imported.
+4. Leave **Replace catalog data on Paysum** off to keep unrelated listings. Click **Start import**. Check the result and **Import history**. If you run the import again, Paysum updates records it already imported.
+
+## Replace items in a Paysum store
+
+Only the store owner can replace catalog data. This option affects **the destination store on Paysum only**. The import never deletes or edits products, keys or coupons in Komerza or any other source store.
+
+1. Back up your Paysum catalog and check the destination store name.
+2. Select **Replace catalog data on Paysum**. Products are preselected. Select **Coupons** separately if needed. Shopify imports only support product replacement.
+3. Choose **Start import**. Check the store name and selected groups, then choose **Import and replace** or **Go back**.
+
+<Frame caption="Replace catalog data on Paysum with only Products selected">
+  <img className="block dark:hidden" src="/images/guides/settings/import-replace.webp" alt="Replace catalog data on Paysum with only Products selected" loading="lazy" />
+  <img className="hidden dark:block" src="/images/guides/settings/import-replace.dark.webp" alt="Replace catalog data on Paysum with only Products selected" loading="lazy" />
+</Frame>
+
+After a successful import, Paysum permanently deletes unmatched items from the selected groups. Orders and customers stay. If the import is incomplete or a selected group is empty, Paysum skips deletion. Check the result before retrying.
+
+## Shopify sync
+
+For scheduled updates, open **Shopify sync** in **Settings → Import store**. Enter your Shopify domain and connect with the installed app’s client credentials or an offline Admin API token. Only the Paysum store owner can manage this connection.
+
+<Frame caption="Enter your myshopify.com domain in Shopify sync.">
+  <img className="block dark:hidden" src="/images/guides/settings/shopify-sync.webp" alt="Enter your myshopify.com domain in Shopify sync." loading="lazy" />
+  <img className="hidden dark:block" src="/images/guides/settings/shopify-sync.dark.webp" alt="Enter your myshopify.com domain in Shopify sync." loading="lazy" />
+</Frame>
 
 ## Check the destination
 
