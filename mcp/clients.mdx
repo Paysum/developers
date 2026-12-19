@@ -4,7 +4,16 @@ description: "Set up a Paysum connection in an assistant or other Streamable HTT
 icon: "/images/navigation/Plug2.svg"
 ---
 
-Create a separate key under **Integrations** → **API keys**. Start with the read scopes you need. Keep the key out of shared configuration and Git.
+## ChatGPT and Claude
+
+1. Add a custom MCP server using `https://paysum.io/api/mcp` and choose OAuth.
+2. Select a user-defined client. Enter `pca_paysum_chatgpt` for ChatGPT or `pca_paysum_claude` for Claude. Leave the client secret empty and select `none` for token endpoint authentication.
+3. Start with `store:read` and add `analytics:read` for sales charts. Review the requested permissions on Paysum, choose the correct store and decline anything you do not need.
+4. Ask the assistant to show the connected store name before making changes. If a tool is missing, check the [required permission](/mcp/tools) and reconnect to authorize it.
+
+## API key clients
+
+Create a separate key under **Developers** → **API keys**. Start with the read scopes you need. Keep the key out of shared configuration and Git.
 
 ## Cursor
 

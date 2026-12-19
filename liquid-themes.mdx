@@ -15,7 +15,7 @@ my-theme/
 ├── templates/             index, product, page, account
 ├── sections/              Blocks of the home page and of other pages
 ├── snippets/              Small reusable parts
-└── assets/                CSS, fonts, images
+└── assets/                CSS, fonts, images and JavaScript modules
 ```
 
 Only files in these six folders belong to the theme. Text files can be `.liquid`, `.css`, `.json`, `.js`, `.svg` or `.html`.
@@ -65,8 +65,15 @@ The file limit is 64 KB. Only string values with `PUBLIC_` or `VITE_` keys are a
 | `sections` | The home page sections, in order. Each one needs a file in `sections/`. Merchants reorder and hide them in the visual builder. |
 | `homeClass` | A CSS class for the home page wrapper, available as `page.home_class`. |
 | `stylesheets` | CSS files in `assets/` to load on every page. |
+| `scripts` | JavaScript modules relative to `assets/`, for example `["script.js"]`. The editor updates this list when you toggle **Load on storefront**. |
 | `preload` | Assets in `assets/` to preload, such as fonts. |
 | `defaults` | Text the theme shows. Merchants can edit each value in the visual builder. Read them through `copy`. |
+
+## Test storefront scripts
+
+Select a JavaScript file in the code editor and choose **Test script**. **Run test** runs that file in isolation against a copy of the current draft markup and local styles. The test shows console output and errors. It blocks other scripts, network requests and external assets. It cannot verify integrations or imports that depend on the network.
+
+Custom modules run on the published store after all optional cookies are allowed. The ordinary editor preview keeps them disabled. Never put secrets in public assets. For a [Discord visit alert](/discord-webhooks#send-a-storefront-visit-alert), subscribe to `store.visited` under Webhooks and use `await window.Paysum?.notifyVisit()`. The test simulates that call locally.
 
 ## Templates
 

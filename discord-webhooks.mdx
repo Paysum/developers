@@ -10,16 +10,30 @@ icon: "/images/navigation/Discord.svg"
 </Frame>
 
 1. In Discord, open the channel settings. Under **Integrations** → **Webhooks**, create a webhook and copy its URL.
-2. In Paysum, open **Integrations** → **Webhooks**. Add a webhook and paste the **Webhook URL**.
-3. Choose the **Events** to post: **New order**, **Order completed**, **Order refunded**, **Order shipped**, **New product**, **New customer**, or **New review**.
+2. In Paysum, open **Developers** → **Webhooks**. Add a webhook and paste the **Webhook URL**.
+3. Choose the events to post. For confirmed sales, use **Order paid**. **Order created** includes checkouts that are still awaiting payment.
 4. Save the webhook.
 
 Each webhook posts to one channel. Add a separate webhook for each channel. Keep the Discord webhook URL private.
 
-**New order**, **Order completed**, and **Order refunded** messages list the variant ID next to each item that has one. In the JSON for these store events, use `items[].variant_id`. The value is `null` for items without a variant.
+**Order created**, **Order paid**, and **Order refunded** messages list the variant ID next to each item that has one. In the JSON for these store events, use `items[].variant_id`. The value is `null` for items without a variant.
+
+## Send a storefront visit alert
+
+1. In [Webhooks](https://dashboard.paysum.io/webhooks), choose **Discord**, then **New webhook**. Enter the URL, select **Storefront visit** and clear **Order paid** if you only want visit alerts.
+2. In the [code editor](https://dashboard.paysum.io/builder), choose **Add storefront script** or **Open script.js**. Enable **Load on storefront**.
+3. Add this line to `assets/script.js`. Keep your Discord URL in the webhook settings. Anyone can read a published script.
+
+```js
+await window.Paysum?.notifyVisit()
+```
+
+4. Choose **Test script** and **Run test** to simulate the event. To receive a real message, save and publish the theme, then open the live store in a top-level tab and allow all optional cookie categories.
+
+The message contains the store name and visit time. The server verifies the view and limits alerts to one per visitor every 30 minutes and 30 per store per minute. Reloading the page can therefore produce no new message. Use **Delivery logs** to check the destination's response. A successful script call alone does not confirm Discord delivery.
 
 ## Check delivery
 
-For example, select **New review** for a webhook that posts to your `#store-reviews` channel. Post a test review from your storefront, then check that the message appears in that channel. If it does not, check the selected event and confirm that the webhook still exists in Discord.
+For example, select **Review submitted** for a webhook that posts to your `#store-reviews` channel. Post a test review from your storefront, then check that the message appears in that channel. If it does not, check the selected event and confirm that the webhook still exists in Discord.
 
 To receive signed checkout and withdrawal events on your own server instead, see [Webhooks](/webhooks).

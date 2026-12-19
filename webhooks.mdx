@@ -47,7 +47,7 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
 
 ## Verifying signatures
 
-Find your store's **Webhook signing secret** under **Integrations** → **API keys**. Keep it on your server. The `x-webhook-signature` header uses `t=<unix seconds>,v1=<hex>`. Paysum computes `v1` with HMAC-SHA256 over the timestamp, a dot, and the exact raw body bytes. During the 24-hour period after rotation, the header can have two `v1` values. Accept a match against either value.
+Find your store's **Webhook signing secret** under **Developers** → **API keys**. Keep it on your server. The `x-webhook-signature` header uses `t=<unix seconds>,v1=<hex>`. Paysum computes `v1` with HMAC-SHA256 over the timestamp, a dot, and the exact raw body bytes. During the 24-hour period after rotation, the header can have two `v1` values. Accept a match against either value.
 
 ```js
 import { createHmac, timingSafeEqual } from 'node:crypto'

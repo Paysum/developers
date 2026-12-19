@@ -5,6 +5,12 @@ icon: "/images/navigation/ShieldCheck.svg"
 ---
 
 
+## Limit access by task
+
+Use [OAuth](/mcp/clients) to select a store and review permissions before connecting. For API keys, open **More** in the permission picker for individual dashboard actions. Full access includes withdrawals but excludes permissions that require an explicit grant.
+
+The owner’s display name and mobile alert sound apply across stores. Domain checks refresh existing records. Importing a supplier product publishes it for sale. Confirm the destination, item and price before approving any publication. A dashboard link only opens a page and never completes an action.
+
 ## Give assistants their own key
 
 <p>
@@ -64,6 +70,6 @@ icon: "/images/navigation/ShieldCheck.svg"
 ## Revoke
 
 <p>
-	Delete the key in <strong>Integrations → API keys</strong>. Requests fail immediately with
+	Delete the key in <strong>Developers → API keys</strong>. Requests fail immediately with
 	<code>invalid_api_key</code>.
 </p>
