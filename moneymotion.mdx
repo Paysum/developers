@@ -8,7 +8,7 @@ Customers choose **MoneyMotion** at checkout and complete payment on MoneyMotion
 
 ## Connect a store
 
-1. Open **Payments → Add available → MoneyMotion** in the Paysum dashboard.
+1. Open **Payments → Add method → Card payments → [MoneyMotion](https://dashboard.paysum.io/payments?modal=payment-moneymotion)** in the Paysum dashboard.
 2. Select the environment. Use **Sandbox** on a separate test store with sample products. A successful sandbox payment can trigger real delivery actions.
 3. In the corresponding MoneyMotion dashboard, open **Development → API Keys**. Create a key with access to list, create and read checkout sessions. Paste the key into Paysum without a Bearer prefix.
 4. Copy the webhook URL displayed in Paysum. In MoneyMotion, open **Webhooks**, create an endpoint with that URL and select `checkout_session:complete` and `checkout_session:expired`.
