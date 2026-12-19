@@ -127,6 +127,7 @@
               "nmi",
               "authorize-net",
               "mollie",
+              "moneymotion",
               "payop",
               "sumup",
               "pandabase",

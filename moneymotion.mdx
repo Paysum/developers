@@ -1,0 +1,27 @@
+---
+title: "Connect MoneyMotion"
+description: "Accept one-time card payments with MoneyMotion and confirm delivery with a signed webhook."
+icon: "/images/brands/moneymotion.png"
+---
+
+Customers choose **MoneyMotion** at checkout and complete payment on MoneyMotion’s site. Paysum keeps the order pending until it confirms payment with MoneyMotion.
+
+## Connect a store
+
+1. Open **Payments → Add available → MoneyMotion** in the Paysum dashboard.
+2. Select the environment. Use **Sandbox** on a separate test store with sample products. A successful sandbox payment can trigger real delivery actions.
+3. In the corresponding MoneyMotion dashboard, open **Development → API Keys**. Create a key with access to list, create and read checkout sessions. Paste the key into Paysum without a Bearer prefix.
+4. Copy the webhook URL displayed in Paysum. In MoneyMotion, open **Webhooks**, create an endpoint with that URL and select `checkout_session:complete` and `checkout_session:expired`.
+5. Paste the webhook signing secret into Paysum, save and enable the method.
+
+## Test checkout
+
+Use the [MoneyMotion sandbox test cards](https://docs.moneymotion.io/sandbox) to try a successful payment and a decline. Check **Sales → Orders** in Paysum. Only the successful payment should release the product. For custom delivery, point your product at a test receiver and verify the answers belong to that product.
+
+Before taking real payments, select **Production**, create the webhook in the live MoneyMotion account and enter both live credentials. Keep sandbox and live orders in separate stores.
+
+## If an order stays pending
+
+Check the delivery log under **Checkouts → Webhook logs** in MoneyMotion. Confirm that the URL and signing secret belong to the same store and environment as the API key. Paysum checks the session status and original total with MoneyMotion. Returning to the store alone cannot mark an order paid.
+
+See [API key setup](https://docs.moneymotion.io/authentication) and [webhook events](https://docs.moneymotion.io/webhooks).
