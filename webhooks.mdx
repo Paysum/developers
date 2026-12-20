@@ -4,7 +4,7 @@ description: "Receive and verify signed checkout and withdrawal events."
 icon: "/images/navigation/Bolt.svg"
 ---
 
-Pass a publicly reachable HTTPS `webhook_url` when you [create a checkout session](/api/checkout/create-session) or [request a withdrawal](/api/withdrawals/create-withdrawal). Paysum sends a JSON `POST` when the resource changes state. Return a `2xx` response within 10 seconds.
+Pass a publicly reachable HTTPS `webhook_url` when you [create a checkout session](/api/checkout/create-session) or [request a withdrawal](/api/withdrawals/create-withdrawal). Paysum delivers webhooks through [Svix](https://www.svix.com), which follows the [Standard Webhooks](https://www.standardwebhooks.com) specification. Each event arrives as a JSON `POST` when the resource changes state.
 
 | Event | When Paysum sends it |
 | --- | --- |
@@ -14,9 +14,15 @@ Pass a publicly reachable HTTPS `webhook_url` when you [create a checkout sessio
 | `withdrawal.completed` | The payout was broadcast. The data includes `tx_hash`. |
 | `withdrawal.failed` | The payout could not be sent. |
 
+## Responding to a webhook
+
+Return a `2xx` status (200–299) within 30 seconds to mark the delivery as successful. Any other status, or no response in time, counts as a failure and the message is retried. To avoid timeouts, verify the signature, store the event, respond, and then do slow work in the background.
+
+If your framework enables CSRF protection by default, turn it off for the webhook route.
+
 ## Review and replay deliveries
 
-Open **Developers → Webhook logs** to see each delivery's result, HTTP status, and attempt count. Use **Replay** to send the same event to the webhook's current endpoint and signing secret. The replay appears as a separate log entry. JSON endpoints can use the `X-Webhook-Delivery` header to recognize retries and replays of the same original delivery.
+Open **Developers → Webhook logs** to see each delivery's result, HTTP status, and attempt count. Use **Replay** to send the same event to the webhook's current endpoint. Retries and replays of a message keep the same `svix-id` header, so use it to recognize a delivery you have already processed.
 
 ## Payload
 
@@ -47,34 +53,129 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
 
 ## Verifying signatures
 
-Find your store's **Webhook signing secret** under **Developers** → **API keys**. Keep it on your server. The `x-webhook-signature` header uses `t=<unix seconds>,v1=<hex>`. Paysum computes `v1` with HMAC-SHA256 over the timestamp, a dot, and the exact raw body bytes. During the 24-hour period after rotation, the header can have two `v1` values. Accept a match against either value.
+Find your store's **Webhook signing secret** under **Developers** → **API keys**. It starts with `whsec_`. Keep it on your server.
+
+Every webhook includes three headers:
+
+| Header | Contents |
+| --- | --- |
+| `svix-id` | The unique message ID. It stays the same when the message is retried or replayed. |
+| `svix-timestamp` | The send time, in seconds since the Unix epoch. |
+| `svix-signature` | A space-delimited list of signatures, each in the form `v1,<base64>`. |
+
+The same values may also arrive as `webhook-id`, `webhook-timestamp`, and `webhook-signature`. The Svix libraries and any [Standard Webhooks](https://www.standardwebhooks.com) library accept either set.
+
+Always verify against the raw request body. Parsing the JSON and serializing it again changes the bytes and breaks the signature.
+
+### With the Svix library
+
+Install the library with `npm install svix` or `pip install svix`. `verify` throws if the signature or timestamp is invalid, and returns the parsed payload if it is valid.
+
+<CodeGroup>
+
+```js Node.js (Express)
+import express from 'express'
+import { Webhook } from 'svix'
+
+const app = express()
+const wh = new Webhook(process.env.PAYSUM_WEBHOOK_SECRET)
+
+// Use the raw body on this route. Do not apply express.json() to it.
+app.post('/webhooks/paysum', express.raw({ type: 'application/json' }), (req, res) => {
+  let event
+  try {
+    event = wh.verify(req.body, req.headers)
+  } catch {
+    return res.status(400).send()
+  }
+
+  // Handle event.event and event.data here.
+  res.status(204).send()
+})
+```
+
+```python Python (Flask)
+import os
+from flask import Flask, request
+from svix.webhooks import Webhook, WebhookVerificationError
+
+app = Flask(__name__)
+wh = Webhook(os.environ["PAYSUM_WEBHOOK_SECRET"])
+
+@app.post("/webhooks/paysum")
+def paysum_webhook():
+    try:
+        event = wh.verify(request.get_data(), request.headers)
+    except WebhookVerificationError:
+        return "", 400
+
+    # Handle event["event"] and event["data"] here.
+    return "", 204
+```
+
+</CodeGroup>
+
+Libraries are also available for Go, Rust, Java, Kotlin, Ruby, C#, and PHP. See [Svix's verification guide](https://docs.svix.com/receiving/verifying-payloads/how) for framework-specific examples.
+
+### Manually
+
+If you cannot use a library, verify the signature yourself:
+
+1. Build the signed content by joining `svix-id`, `svix-timestamp`, and the raw body with dots: `{svix-id}.{svix-timestamp}.{body}`.
+2. Remove the `whsec_` prefix from your secret and base64-decode the rest to get the key.
+3. Compute an HMAC-SHA256 of the signed content with that key and base64-encode the result.
+4. Split `svix-signature` on spaces, remove the `v1,` prefix from each entry, and compare each one to your result with a constant-time comparison. Accept the webhook if any entry matches.
+5. Reject the webhook if `svix-timestamp` is too far from your server's clock. This example allows 5 minutes.
 
 ```js
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
-export function verify(rawBody, header, secret) {
-  if (!secret || !header) return false
-  const fields = header.split(',').map((entry) => entry.trim().split('='))
-  const timestamp = fields.find(([key]) => key === 't')?.[1]
-  if (!timestamp || !/^\d+$/.test(timestamp)) return false
+export function verify(rawBody, headers, secret) {
+  const id = headers['svix-id']
+  const timestamp = headers['svix-timestamp']
+  const signatures = headers['svix-signature']
+  if (!id || !timestamp || !signatures || !secret) return false
+  if (!/^\d+$/.test(timestamp)) return false
   if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false
 
-  const expected = createHmac('sha256', secret)
-    .update(`${timestamp}.`)
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64')
+  const expected = createHmac('sha256', key)
+    .update(`${id}.${timestamp}.`)
     .update(rawBody)
     .digest()
 
-  return fields.some(([key, value]) =>
-    key === 'v1' && /^[0-9a-f]{64}$/i.test(value ?? '') &&
-    timingSafeEqual(Buffer.from(value, 'hex'), expected),
-  )
+  return signatures.split(' ').some((entry) => {
+    const [version, signature] = entry.split(',')
+    if (version !== 'v1' || !signature) return false
+    const received = Buffer.from(signature, 'base64')
+    return received.length === expected.length && timingSafeEqual(received, expected)
+  })
 }
 ```
 
-Pass the raw request body as a `Buffer`, before you parse the JSON. After verification, use the event name and resource ID to prevent duplicate processing.
+Pass the raw request body as a `Buffer`, before you parse the JSON. After verification, use `svix-id` to prevent duplicate processing.
 
 <Warning>
-  Do not use the legacy `X-Swiftly-Signature` header to verify a webhook. Use `x-webhook-signature`.
+  Do not use the legacy `X-Swiftly-Signature` header to verify a webhook. Use `svix-signature`.
 </Warning>
+
+## Controlling delivery from your endpoint
+
+Your endpoint can return a `webhook-delivery` response header to change how future deliveries are handled:
+
+| Value | Effect |
+| --- | --- |
+| `disable` | Disables the endpoint. Later messages are not delivered to it. |
+| `abort-message` | Stops retries of the message you just received. It has no effect if the message would not be retried anyway, for example after a successful delivery. |
+
+## Source IP addresses
+
+If your endpoint is behind a firewall or NAT, allow webhook traffic from these addresses. The current list is published at [docs.svix.com/webhook-ips.json](https://docs.svix.com/webhook-ips.json).
+
+| Region | IPv4 | IPv6 |
+| --- | --- | --- |
+| US | `44.228.126.217`, `50.112.21.217`, `52.24.126.164`, `54.148.139.208` | `2600:1f24:64:8000::/56` |
+| US East | `54.164.207.221`, `54.90.7.123` | `2600:1f28:37:4000::/56` |
+| EU | `52.215.16.239`, `54.216.8.72`, `63.33.109.123` | `2a05:d028:17:8000::/56` |
 
 For requests that must return goods to the buyer, see [Dynamic delivery](/dynamic-delivery).

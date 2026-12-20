@@ -17,7 +17,7 @@ Open the product. Under **Delivery**, select **Dynamic**. Enter your **Webhook U
 
 ## Handle the request
 
-Paysum sends a JSON `POST` with `event: "delivery.requested"`. Verify `x-webhook-signature` with your store's secret before you parse the body. See [Verifying signatures](/webhooks#verifying-signatures).
+Paysum sends a JSON `POST` with `event: "delivery.requested"`. Verify the `svix-signature` header against the raw body with your store's `whsec_` signing secret before you parse it. See [Verifying signatures](/webhooks#verifying-signatures).
 
 ```json
 {
@@ -34,7 +34,7 @@ Paysum sends a JSON `POST` with `event: "delivery.requested"`. Verify `x-webhook
 }
 ```
 
-The `Idempotency-Key` header matches `delivery_id`. Use that ID to save the goods in your database and return the same goods on a retry. If `test` is `true`, return sample goods, not real stock.
+A retried request keeps the same `svix-id` header. Use that ID to save the goods in your database and return the same goods on a retry. If `test` is `true`, return sample goods, not real stock.
 
 ## Return the goods
 
