@@ -18,7 +18,7 @@ for (const file of (await readdir('.', { recursive: true })).sort()) {
   }
 }
 for (const [path, data] of [...seen].sort()) {
-  rules.push(`img[src$="${path}"] { content:url("data:image/webp;base64,${data}"); }`)
+  rules.push(`img[src*="${path}"] { content:url("data:image/webp;base64,${data}"); }`)
 }
 await writeFile('brand-icons.css', rules.join('\n')+'\n')
 console.log('Bundled', seen.size, 'brand icons')
