@@ -121,9 +121,13 @@
             "group": "Payments",
             "pages": [
               "payments",
-              "paypal-friends-and-family",
               "manual-payment-methods",
               "checkout-flow",
+              "crypto-payments",
+              "crypto-wallet-coins",
+              "customer-balance",
+              "custom-processor",
+              "paypal-friends-and-family",
               "stripe",
               "square",
               "shopify",
@@ -137,8 +141,6 @@
               "paddle",
               "lemonsqueezy",
               "whop",
-              "crypto-payments",
-              "crypto-wallet-coins",
               "nowpayments",
               "heleket",
               "cryptomus",
@@ -148,9 +150,7 @@
               "skinloop",
               "ovgc",
               "rewarble",
-              "lavatop",
-              "customer-balance",
-              "custom-processor"
+              "lavatop"
             ]
           },
           {

@@ -2,6 +2,7 @@ import MiniSearch from 'minisearch';
 
 (() => {
   let indexPromise;
+  let indexLanguage;
   let trigger;
   let results = [];
   let active = -1;
@@ -24,6 +25,12 @@ import MiniSearch from 'minisearch';
   const list = dialog.querySelector('[role=listbox]');
 
   function loadIndex() {
+    const language = document.documentElement.lang;
+    if (language !== indexLanguage) {
+      indexLanguage = language;
+      indexPromise = undefined;
+    }
+    const label = window.paysumDocsLabel || (text => text);
     return indexPromise ??= fetch('/llms-full.txt').then(async response => {
       if (!response.ok) throw new Error('Documentation index unavailable');
       const markdown = await response.text();
@@ -40,11 +47,11 @@ import MiniSearch from 'minisearch';
           .replace(/`([^`\n]+)`/g, '$1')
           .replace(/^\s*(?:#{1,6}|>|[-*])\s+/gm, '')
           .replace(/\s+/g, ' ').trim();
-        return [{ id: i, href, title: heading[1], body }];
+        return [{ id: i, href, title: label(heading[1]), original: heading[1], body }];
       });
       if (!pages.length) throw new Error('Documentation index is empty');
       const index = new MiniSearch({
-        fields: ['title', 'body'],
+        fields: ['title', 'original', 'body'],
         storeFields: ['title', 'body', 'href'],
       });
       await index.addAllAsync(pages, { chunkSize: 20 });
@@ -100,7 +107,7 @@ import MiniSearch from 'minisearch';
     try {
       const index = await loadIndex();
       if (current !== revision || !dialog.open) return;
-      results = index.search(query, { boost: { title: 3 }, prefix: true, fuzzy: term => term.length >= 4 ? 0.2 : false, combineWith: 'AND' }).slice(0, 8);
+      results = index.search(query, { boost: { title: 3, original: 2 }, prefix: true, fuzzy: term => term.length >= 4 ? 0.2 : false, combineWith: 'AND' }).slice(0, 8);
       status.textContent = results.length ? '' : 'No matching documentation.';
       results.forEach(({ title, href, body, terms }, i) => {
         const option = document.createElement('div');
