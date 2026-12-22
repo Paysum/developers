@@ -1,7 +1,7 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
-// Mintlify places custom CSS in the HTML. Keep small logos available at first paint.
+// Give every logo a local fallback in the first render, even when the image host is slow.
 const seen = new Map()
 const rules = []
 for (const file of (await readdir('.', { recursive: true })).sort()) {
@@ -12,8 +12,8 @@ for (const file of (await readdir('.', { recursive: true })).sort()) {
     const path = '/' + directory + '/' + name
     if (seen.has(path)) continue
     const source = path.slice(1).replace(/^docs-icons\//, 'images/')
-    const data = await sharp(source, { density: 160 }).resize(36, 36, { fit:'contain', background:'#0000' })
-      .webp({quality:86}).toBuffer()
+    const data = await sharp(source, { density: 160 }).resize(28, 28, { fit:'contain', background:'#0000' })
+      .webp({quality:81, effort:6}).toBuffer()
     seen.set(path, data.toString('base64'))
   }
 }

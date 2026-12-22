@@ -24,6 +24,8 @@
   "favicon": "/logo/favicon.png",
   "seo": {
     "metatags": {
+      "google-site-verification": "wwzxoGx7oUU2KAQJ7HD2ys4OWHA2sZEEngN0BNJtfwk",
+      "msvalidate.01": "2C127B89DE3B15C48CEFA0B5152D33B9",
       "og:image": "https://paysum.io/banner-image.png",
       "twitter:image": "https://paysum.io/banner-image.png"
     }
