@@ -2067,7 +2067,7 @@
     if (row && code !== 'en') catalog.en.slice(1).forEach((value,i) => words.set(value,row[i + 1]))
     document.querySelectorAll('[data-language-button]').forEach(button => {
       button.setAttribute('lang',code)
-      const label = button.firstChild
+      const label = Array.from(button.childNodes).find(n => n.nodeType === 3 && n.data.trim())
       if (label?.nodeType === 3) label.data = code === 'en' ? 'Language' : (row?.[0] || code)
     })
     const auth = document.querySelector('.auth-page')
@@ -2096,13 +2096,25 @@
       Object.entries(catalog).forEach(([code,row]) => choice.add(new Option(row[0],code)))
       const more = document.createElement('optgroup')
       more.label = 'On this device'
+      const supported = new Set()
+      const probe = async code => {
+        try {
+          const state = await window.Translator.availability({sourceLanguage:'en',targetLanguage:code})
+          if (!['available','downloadable','downloading'].includes(state)) return
+          supported.add(code)
+          if (catalog[code]) {
+            if (choice.value === code) describe()
+          } else {
+            const name = new Intl.DisplayNames([code], {type:'language'}).of(code)
+            more.append(new Option(name,code))
+            if (!more.isConnected) choice.append(more)
+          }
+        } catch {}
+      }
       if (available) {
-        choice.append(more)
+        for (const code of Object.keys(catalog)) if (code !== 'en') void probe(code)
         for (const code of 'af am az be bg bn ca cs cy el et eu fa fil ga gl gu he hr hu hy is ka kk km kn lt lv mk ml mn mr ms mt my ne pa ro sk sl sq sr sw ta te ur uz zu'.split(' ')) {
-          try {
-            const label = new Intl.DisplayNames([code], { type:'language' }).of(code)
-            more.append(new Option(label,code))
-          } catch {}
+          void probe(code)
         }
       }
       auto = document.createElement('input')
@@ -2135,9 +2147,10 @@
         option.lastChild.data = local('Translate more text on this device')
         auto.checked = extra || (choice.value === active && !!translator)
         auto.disabled = extra
-        option.style.display = available && choice.value !== 'en' ? 'flex' : 'none'
+        const canTranslate = supported.has(choice.value)
+        option.style.display = canTranslate ? 'flex' : 'none'
         message.textContent = choice.value === 'en' ? 'Show the original page.' :
-          (extra ? '' : 'Common controls are translated. ') + (available ?
+          (extra ? '' : 'Common controls are translated. ') + (canTranslate ?
             'Optional machine translation runs locally and may download a language pack. Check important details in the original.' :
             'For remaining text, try Translate in your browser’s page menu.')
       }
