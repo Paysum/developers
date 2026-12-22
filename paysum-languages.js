@@ -83,7 +83,8 @@
     "Connect payments",
     "Make it yours",
     "Build on Paysum",
-    "API reference"
+    "API reference",
+    "Paysum documentation"
   ],
   "sv": [
     "Svenska",
@@ -164,7 +165,8 @@
     "Anslut betaltjänster",
     "Anpassa din butik",
     "Utveckla med Paysum",
-    "API-referens"
+    "API-referens",
+    "Dokumentation för Paysum"
   ],
   "es": [
     "Español",
@@ -245,7 +247,8 @@
     "Configura los pagos",
     "Personaliza tu tienda",
     "Desarrolla con Paysum",
-    "Referencia de la API"
+    "Referencia de la API",
+    "Documentación de Paysum"
   ],
   "fr": [
     "Français",
@@ -326,7 +329,8 @@
     "Configurez les paiements",
     "Personnalisez votre boutique",
     "Développer avec Paysum",
-    "Référence de l’API"
+    "Référence de l’API",
+    "Documentation de Paysum"
   ],
   "de": [
     "Deutsch",
@@ -407,7 +411,8 @@
     "Zahlungen einrichten",
     "Gestalte deinen Shop",
     "Mit Paysum entwickeln",
-    "API-Referenz"
+    "API-Referenz",
+    "Paysum-Dokumentation"
   ],
   "it": [
     "Italiano",
@@ -488,7 +493,8 @@
     "Configura i pagamenti",
     "Personalizza il negozio",
     "Sviluppa con Paysum",
-    "Riferimento API"
+    "Riferimento API",
+    "Documentazione di Paysum"
   ],
   "pt-BR": [
     "Português (Brasil)",
@@ -569,7 +575,8 @@
     "Configure os pagamentos",
     "Personalize a loja",
     "Desenvolva com o Paysum",
-    "Referência da API"
+    "Referência da API",
+    "Documentação do Paysum"
   ],
   "nl": [
     "Nederlands",
@@ -650,7 +657,8 @@
     "Stel betalingen in",
     "Maak je winkel persoonlijk",
     "Ontwikkelen met Paysum",
-    "API-naslagwerk"
+    "API-naslagwerk",
+    "Paysum-documentatie"
   ],
   "da": [
     "Dansk",
@@ -731,7 +739,8 @@
     "Opsæt betalinger",
     "Tilpas butikken",
     "Udvikl med Paysum",
-    "API-reference"
+    "API-reference",
+    "Dokumentation til Paysum"
   ],
   "nb": [
     "Norsk bokmål",
@@ -812,7 +821,8 @@
     "Sett opp betalinger",
     "Tilpass butikken",
     "Utvikle med Paysum",
-    "API-referanse"
+    "API-referanse",
+    "Dokumentasjon for Paysum"
   ],
   "fi": [
     "Suomi",
@@ -893,7 +903,8 @@
     "Määritä maksut",
     "Muokkaa kauppaasi",
     "Kehitä Paysumin avulla",
-    "API-viite"
+    "API-viite",
+    "Paysumin dokumentaatio"
   ],
   "pl": [
     "Polski",
@@ -974,7 +985,8 @@
     "Skonfiguruj płatności",
     "Dostosuj sklep",
     "Twórz z Paysum",
-    "Dokumentacja API"
+    "Dokumentacja API",
+    "Dokumentacja Paysum"
   ],
   "tr": [
     "Türkçe",
@@ -1055,7 +1067,8 @@
     "Ödemeleri ayarlayın",
     "Mağazanızı özelleştirin",
     "Paysum ile geliştirin",
-    "API başvurusu"
+    "API başvurusu",
+    "Paysum belgeleri"
   ],
   "id": [
     "Bahasa Indonesia",
@@ -1136,7 +1149,8 @@
     "Atur pembayaran",
     "Sesuaikan toko Anda",
     "Kembangkan dengan Paysum",
-    "Referensi API"
+    "Referensi API",
+    "Dokumentasi Paysum"
   ],
   "th": [
     "ไทย",
@@ -1217,7 +1231,8 @@
     "ตั้งค่าการรับชำระเงิน",
     "ปรับแต่งร้านค้า",
     "พัฒนาด้วย Paysum",
-    "คู่มืออ้างอิง API"
+    "คู่มืออ้างอิง API",
+    "เอกสารประกอบ Paysum"
   ],
   "vi": [
     "Tiếng Việt",
@@ -1298,7 +1313,8 @@
     "Thiết lập thanh toán",
     "Tùy chỉnh cửa hàng",
     "Phát triển cùng Paysum",
-    "Tài liệu tham khảo API"
+    "Tài liệu tham khảo API",
+    "Tài liệu Paysum"
   ],
   "ja": [
     "日本語",
@@ -1379,7 +1395,8 @@
     "決済を設定する",
     "ショップをカスタマイズする",
     "Paysumで開発する",
-    "APIリファレンス"
+    "APIリファレンス",
+    "Paysum ドキュメント"
   ],
   "ko": [
     "한국어",
@@ -1460,7 +1477,8 @@
     "결제 설정",
     "스토어 꾸미기",
     "Paysum으로 개발하기",
-    "API 참조"
+    "API 참조",
+    "Paysum 문서"
   ],
   "zh-Hans": [
     "简体中文",
@@ -1541,7 +1559,8 @@
     "设置收款方式",
     "个性化商店",
     "基于 Paysum 开发",
-    "API 参考"
+    "API 参考",
+    "Paysum 文档"
   ],
   "zh-Hant": [
     "繁體中文",
@@ -1622,7 +1641,8 @@
     "設定收款方式",
     "自訂商店外觀",
     "使用 Paysum 開發",
-    "API 參考"
+    "API 參考",
+    "Paysum 文件"
   ],
   "ar": [
     "العربية",
@@ -1703,7 +1723,8 @@
     "إعداد المدفوعات",
     "تخصيص المتجر",
     "التطوير باستخدام Paysum",
-    "مرجع واجهة API"
+    "مرجع واجهة API",
+    "وثائق Paysum"
   ],
   "hi": [
     "हिन्दी",
@@ -1784,7 +1805,8 @@
     "भुगतान सेट अप करें",
     "स्टोर को मनचाहा रूप दें",
     "Paysum के साथ बनाएँ",
-    "API संदर्भ"
+    "API संदर्भ",
+    "Paysum के दस्तावेज़"
   ],
   "ru": [
     "Русский",
@@ -1865,7 +1887,8 @@
     "Настройте приём платежей",
     "Оформите магазин",
     "Разработка на Paysum",
-    "Справочник API"
+    "Справочник API",
+    "Документация Paysum"
   ],
   "uk": [
     "Українська",
@@ -1946,7 +1969,8 @@
     "Налаштуйте прийом платежів",
     "Оформте магазин",
     "Розробка на Paysum",
-    "Довідник API"
+    "Довідник API",
+    "Документація Paysum"
   ]
 }
   const key = 'paysum.language.v1'
@@ -1960,9 +1984,40 @@
   function language(value) {
     return Object.keys(catalog).find(code => code.toLowerCase() === value?.toLowerCase())
   }
+  function languageRoute() {
+    const url = new URL(location.href)
+    const prefix = language(url.pathname.split('/')[1])
+    const path = prefix ? url.pathname.slice(prefix.length + 1) || '/' : url.pathname
+    const account = site === 'web' && /^\/merchant(?:\/|$)/.test(path)
+    const query = language(url.searchParams.get('lang'))
+    const code = query || prefix || (account && language(path.split('/')[2]))
+    const eligible = site !== 'web' || (
+      /^(dashboard\.)?(paysum\.io|localhost)$/.test(url.hostname) &&
+      !/^\/(?:api|admin|oauth|pay|checkout|s|cdn|store-frame|embed-demo|webhooks|\.well-known)(?:\/|$)/i.test(path) &&
+      (!path.startsWith('/auth/') || /^\/auth\/(login|register|forgot-password)\/?$/.test(path))
+    )
+    return { url, path, eligible, account, code, query }
+  }
+  function showLanguage(code) {
+    const { url, path, eligible, account, query } = languageRoute()
+    if (!eligible || !catalog[code] || path.startsWith('//')) return
+    const prefix = code === 'en' ? '' : '/' + code.toLowerCase()
+    url.pathname = account ? prefix + '/merchant' : prefix + path
+    if (query) url.searchParams.delete('lang')
+    if (url.href !== location.href) history.replaceState(history.state, '', url.href)
+    document.documentElement.lang = code
+  }
+  function syncLanguage() {
+    const route = languageRoute()
+    const code = route.code || stored()
+    if (!code) return
+    if (route.code) save(code)
+    if (active !== code) apply(code)
+    showLanguage(code)
+  }
   function stored() {
     try {
-      if (site === 'web' && /^(dashboard\.)?paysum\.io$/.test(location.hostname)) {
+      if (/^((dashboard|docs|help)\.)?paysum\.io$/.test(location.hostname)) {
         const cookie = document.cookie.match(/(?:^|; )ps_language=([a-zA-Z-]+)/)?.[1]
         if (cookie) return language(cookie)
       }
@@ -1972,7 +2027,7 @@
   function save(code) {
     try {
       localStorage.setItem(key, code)
-      if (site === 'web' && /^(dashboard\.)?paysum\.io$/.test(location.hostname))
+      if (/^((dashboard|docs|help)\.)?paysum\.io$/.test(location.hostname))
         document.cookie = 'ps_language=' + code + '; Path=/; Domain=paysum.io; Max-Age=31536000; SameSite=Lax; Secure'
     } catch {}
   }
@@ -2179,11 +2234,7 @@
         apply(code,engine)
         if (catalog[code]) {
           save(code)
-          const url = new URL(location.href)
-          if (url.searchParams.has('lang') && site === 'web') {
-            url.searchParams.set('lang',code)
-            history.replaceState(history.state,'',url)
-          }
+          showLanguage(code)
         }
         dialog.close()
       }
@@ -2196,9 +2247,6 @@
     dialog.showModal()
   }
   function init() {
-    const params = new URLSearchParams(location.search)
-    const selected = language(params.get('lang'))
-    const saved = stored()
     function addControl() {
       if (site === 'web' || document.querySelector('[data-language-button]')) return
       const target = site === 'docs' ? document.querySelector('#footer,footer') || document.querySelector('#content-area') :
@@ -2222,12 +2270,11 @@
       if (content) new MutationObserver(addControl).observe(content,{childList:true,subtree:true})
     }
     window.addEventListener('paysum:languages',picker)
-    window.addEventListener('paysum:language-route',event=>{
-      const code = typeof event.detail === 'string' && language(event.detail)
-      if (code && code !== active) apply(code)
-    })
+    window.addEventListener('paysum:language-route',syncLanguage)
+    window.addEventListener('popstate', () => setTimeout(syncLanguage, 0))
+    window.addEventListener('mintlify:navigate',syncLanguage)
     document.addEventListener('click',e=>{ if (e.target.closest?.('[data-language-button]')) picker() })
-    if (selected || saved) apply(selected || saved)
+    syncLanguage()
     document.addEventListener('click',e=>{
       if (site !== 'web') return
       const link = e.target.closest?.('.hub a[href]')
