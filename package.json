@@ -4,9 +4,11 @@
   },
   "private": true,
   "scripts": {
-    "build:search": "esbuild scripts/docs-search.mjs --bundle --minify --target=es2021 --legal-comments=inline --outfile=docs-search.js"
+    "build:search": "esbuild scripts/docs-search.mjs --bundle --minify --target=es2021 --legal-comments=inline --outfile=docs-search.js",
+    "build:icons": "node scripts/brand-icons.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "sharp": "0.35.5"
   }
 }

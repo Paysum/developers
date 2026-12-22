@@ -1,58 +1,53 @@
 ---
-title: "Introduction"
+title: "Paysum documentation"
 description: "Create a store, sell your first product, and build integrations with Paysum."
-icon: "/images/navigation/Home.svg"
+icon: "house"
 ---
 
-<p>
-	Paysum is a hosted platform for selling digital products - license keys, files, Discord roles
-	and more - with automated delivery, card, PayPal and crypto payments, custom domains and fraud
-	protection. These docs cover running a store from the dashboard and integrating it with your own
-	systems through the API.
-</p>
+Start with a [test order](/store-quickstart) to see what your buyers receive. If you already sell elsewhere, [import your catalog](/import-store) and check delivery before switching domains.
+
+Building an integration? Open the [API reference](/api), [create an API key](/authentication), or [listen for order events](/webhooks). For help with a purchase, [find your order](https://help.paysum.io/help/find-my-order).
 
 <Frame caption="Sales and storefront traffic in the Paysum dashboard. This example uses sample store data.">
-  <img className="block dark:hidden" src="/images/dashboard/dashboard-analytics-1440w.webp" alt="Paysum Analytics showing revenue over time, order and visitor totals, and top products" width="1440" height="900" loading="lazy" />
-  <img className="hidden dark:block" src="/images/dashboard/dashboard-analytics-dark-1440w.webp" alt="Paysum Analytics showing revenue over time, order and visitor totals, and top products" width="1440" height="900" loading="lazy" />
+  <img className="block dark:hidden" src="/images/dashboard/dashboard-analytics-1440w.webp" alt="Paysum Analytics showing revenue over time, order and visitor totals, and top products" width="1440" height="900" loading="eager" />
+  <img className="hidden dark:block" src="/images/dashboard/dashboard-analytics-dark-1440w.webp" alt="Paysum Analytics showing revenue over time, order and visitor totals, and top products" width="1440" height="900" loading="eager" />
 </Frame>
 
 ## Start with your store
 
 <CardGroup cols={2}>
-	<Card title="Create your first store" href="https://docs.paysum.io/store-quickstart" icon="/images/sidebar/Rocket.svg">
+	<Card title="Create your first store" href="https://docs.paysum.io/store-quickstart" icon="rocket">
 		Name your shop, add a product, connect payments, and test the buyer’s journey.
 	</Card>
-	<Card title="Products and delivery" href="https://docs.paysum.io/delivery" icon="/images/sidebar/Box.svg">
+	<Card title="Products and delivery" href="https://docs.paysum.io/delivery" icon="package">
 		Set up variants, keys, downloads, and the information customers receive.
 	</Card>
-	<Card title="Connect payments" href="/payments" icon="/images/sidebar/Card.svg">
+	<Card title="Connect payments" href="/payments" icon="credit-card">
 		Configure the payment methods that work for your store and products.
 	</Card>
-	<Card title="Make it yours" href="https://docs.paysum.io/themes" icon="/images/sidebar/Shop2.svg">
+	<Card title="Make it yours" href="https://docs.paysum.io/themes" icon="store">
 		Choose a theme, customize your storefront, and connect a domain.
 	</Card>
 </CardGroup>
-
-Already have a shop? [Import your store](/import-store) to bring your catalog and optional order history to Paysum.
 
 See [Storefront integrations](/storefront-integrations) for analytics, advertising, and customer support tools.
 
 ## Build on Paysum
 
 <CardGroup cols={2}>
-	<Card title="Preview the checkout embed" href="https://docs.paysum.io/embed" icon="/images/sidebar/Code2.svg">
+	<Card title="Preview the checkout embed" href="https://docs.paysum.io/embed" icon="code-xml">
 		Try the real modal checkout, appearance settings, languages, and copy button code.
 	</Card>
-	<Card title="API reference" href="https://docs.paysum.io/api" icon="/images/sidebar/CodeFile.svg">
+	<Card title="API reference" href="https://docs.paysum.io/api" icon="file-code">
 		Explore supported endpoints, examples, errors, and the OpenAPI specification.
 	</Card>
-	<Card title="Hosted checkout" href="https://docs.paysum.io/hosted-checkout" icon="/images/sidebar/Card.svg">
+	<Card title="Hosted checkout" href="https://docs.paysum.io/hosted-checkout" icon="credit-card">
 		Create checkout sessions on your server and send buyers to payment.
 	</Card>
-	<Card title="Theme CLI" href="https://docs.paysum.io/cli" icon="/images/sidebar/TerminalSquare.svg">
+	<Card title="Theme CLI" href="https://docs.paysum.io/cli" icon="square-terminal">
 		Edit your storefront in your own editor with a live preview, then publish.
 	</Card>
-	<Card title="MCP server" href="/mcp/overview" icon="/images/sidebar/Plug.svg">
+	<Card title="MCP server" href="/mcp/overview" icon="plug">
 		Let AI assistants manage products, coupons and your theme with a scoped key.
 	</Card>
 </CardGroup>

@@ -1,12 +1,12 @@
 ---
 title: "Connect any processor"
 description: "Use a processor Paysum doesn’t list by describing its checkout and status API."
-icon: "/images/navigation/Plug.svg"
+icon: "plug"
 ---
 
 <Frame caption="Custom processor connection dialog (sample store).">
-  <img className="block dark:hidden" src="/images/guides/payments/custom-processor-connect.webp" alt="Custom processor connection dialog" width="1600" height="1375" loading="lazy" />
-  <img className="hidden dark:block" src="/images/guides/payments/custom-processor-connect.dark.webp" alt="Custom processor connection dialog" width="1600" height="1375" loading="lazy" />
+  <img className="block dark:hidden" src="/images/guides/payments/custom-processor-connect.webp" alt="Custom processor connection dialog" width="1216" height="1016" loading="lazy" />
+  <img className="hidden dark:block" src="/images/guides/payments/custom-processor-connect.dark.webp" alt="Custom processor connection dialog" width="1216" height="1016" loading="lazy" />
 </Frame>
 
 ## Set it up
@@ -16,7 +16,7 @@ icon: "/images/navigation/Plug.svg"
     You need two API endpoints: one that creates a hosted checkout and returns its URL and an ID, and one that returns that checkout’s status. Most card, crypto and local-payment processors have both.
   </Step>
   <Step title="Describe the checkout request">
-    In Payments → Payment setup → Custom processor, enter the create URL, the request body and the headers. Put the API key in the API key field and write &#123;&#123;api_key&#125;&#125; where it goes, for example Authorization: Bearer &#123;&#123;api_key&#125;&#125;. Then say where the response puts the checkout URL and the ID, like data.url and data.id.
+    In Payments → Payment methods → Add method → Custom processor, enter the create URL, the request body and the headers. Put the API key in the API key field and write &#123;&#123;api_key&#125;&#125; where it goes, for example Authorization: Bearer &#123;&#123;api_key&#125;&#125;. Then say where the response puts the checkout URL and the ID, like data.url and data.id.
   </Step>
   <Step title="Describe the status check">
     Enter the status URL with &#123;&#123;ref&#125;&#125; where the ID goes, the field that holds the status, and which values mean paid and failed. Add the amount and currency fields so an order only confirms when the full total was paid.
@@ -59,10 +59,10 @@ Still stuck? [Contact support](https://docs.paysum.io/support) with the store, t
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Payment methods" href="https://docs.paysum.io/payments" icon="/images/sidebar/Card.svg">
+  <Card title="Payment methods" href="https://docs.paysum.io/payments" icon="credit-card">
     Connect the accounts and wallets buyers use to pay your store.
   </Card>
-  <Card title="Orders and invoices" href="https://docs.paysum.io/orders" icon="/images/sidebar/DocumentText.svg">
+  <Card title="Orders and invoices" href="https://docs.paysum.io/orders" icon="file-text">
     Find a transaction, inspect its status, and troubleshoot payment or delivery.
   </Card>
 </CardGroup>

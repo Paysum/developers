@@ -1,7 +1,7 @@
 ---
 title: "Webhooks"
 description: "Receive and verify signed checkout and withdrawal events."
-icon: "/images/navigation/Bolt.svg"
+icon: "zap"
 ---
 
 Pass a publicly reachable HTTPS `webhook_url` when you [create a checkout session](/api/checkout/create-session) or [request a withdrawal](/api/withdrawals/create-withdrawal). Paysum delivers webhooks through [Svix](https://www.svix.com), which follows the [Standard Webhooks](https://www.standardwebhooks.com) specification. Each event arrives as a JSON `POST` when the resource changes state.

@@ -4,19 +4,20 @@ description: "Set up Custom script in the Paysum App Store and verify it on your
 icon: "https://docs.paysum.io/images/brands/apps/custom-script.svg"
 ---
 
-Load any script you host, on every page of your store.
+Use a custom script to add a widget or another hosted tool to your storefront. It runs on every store page, so choose a source you trust.
 
-## Connect Custom script
+## Connect a script
 
-1. Get the value or values below from Custom script.
-2. In your [Paysum App Store](https://dashboard.paysum.io/external-services), select **Custom script** and click **Connect**.
-3. Enter the values and click **Install**. To update an existing connection, open its settings and click **Save changes**.
+1. Open the [Paysum App Store](https://dashboard.paysum.io/external-services) and select **Custom script**.
+2. Click **Connect** and give the integration a name you’ll recognize, such as **Support chat**.
+3. In **Script URL**, paste the HTTPS address of the script or a script tag with a `src` attribute. Inline code won’t run.
+4. If the script reads `data-api-key`, enter its **Public API key**. Visitors can see this value. Never use a secret key here.
+5. Click **Install**.
 
-| Paysum field | What to enter |
-| --- | --- |
-| **Script address** | Must start with https://. The script runs on every page, so only add code you trust. Inline code is not supported. |
-
-![Paysum Custom script setup dialog with outlines and arrows pointing to the configuration fields and Install button](/images/guides/integrations/apps/custom-script.webp)
+<Frame>
+  <img className="block dark:hidden" src="/images/guides/integrations/apps/custom-script.webp" alt="Custom script setup in Paysum with the configuration fields and Install button highlighted" width="1200" height="896" loading="lazy" />
+  <img className="hidden dark:block" src="/images/guides/integrations/apps/custom-script.dark.webp" alt="Custom script setup in Paysum with the configuration fields and Install button highlighted" width="1200" height="896" loading="lazy" />
+</Frame>
 
 ## Verify the connection
 

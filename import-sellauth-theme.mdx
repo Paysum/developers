@@ -1,10 +1,10 @@
 ---
 title: "Import a SellAuth theme"
 description: "Convert a SellAuth theme ZIP to Paysum Liquid, review the report, and apply the theme to your store."
-icon: "/images/navigation/FileDownload.svg"
+icon: "file-down"
 ---
 
-Use **Store → Themes → Import** to convert a SellAuth Nunjucks theme to Paysum Liquid. **Check theme** shows the conversion report without changing your store. **Install theme** replaces and applies the theme files on the selected store.
+Open [Storefront → Themes](https://dashboard.paysum.io/themes) and choose **Import theme**. Paysum checks the ZIP before saving a converted copy in **My themes**. You can preview it while your current storefront stays live.
 
 ## Get the theme ZIP
 
@@ -17,48 +17,45 @@ Use a theme and assets you have permission to use outside SellAuth. [SellAuth pr
 ## Upload and check the theme
 
 1. In Paysum, select the destination store in the store switcher. Use a test store first if the destination already serves customers.
-2. Open **Store → Themes**. Select **Export** to keep a copy of the current Paysum theme.
-3. Select **Import**. Use the second file picker, under **Import a SellAuth theme, or port one from React, Svelte or HTML**. The first picker is for Paysum exports.
-4. Choose the SellAuth ZIP and select **Check theme**. Paysum uses conversion rules for SellAuth themes. It does not use AI for this step.
+2. Choose **Export current theme** to keep a backup. Return to **Import theme** and select **Choose a file** or drop the ZIP in the dialog.
+3. Wait for the file check. A recognized SellAuth theme opens a conversion report. If you see **Conversion required** instead, check the ZIP structure before agreeing to any separate AI conversion.
 
-<Frame caption="Select the SellAuth ZIP in the second file picker, then select Check theme.">
-  <img className="block dark:hidden" src="/images/guides/storefront/sellauth-theme-upload.webp" alt="Import theme dialog with the SellAuth ZIP selected in the second file picker and Check theme below it" width="576" height="382" loading="lazy" />
-  <img className="hidden dark:block" src="/images/guides/storefront/sellauth-theme-upload.dark.webp" alt="Import theme dialog with the SellAuth ZIP selected in the second file picker and Check theme below it" width="576" height="382" loading="lazy" />
+<Frame caption="Choose the ZIP from your computer or drop it in the upload area.">
+  <img className="block dark:hidden" src="/images/guides/storefront/sellauth-theme-upload.webp" alt="Import theme dialog with the Choose a file button" width="1024" height="684" loading="lazy" />
+  <img className="hidden dark:block" src="/images/guides/storefront/sellauth-theme-upload.dark.webp" alt="Import theme dialog with the Choose a file button" width="1024" height="684" loading="lazy" />
 </Frame>
 
 ## Read the conversion report
 
-The report lists what converted and what needs work. Findings show the source file and, when available, the line number.
+Open **Conversion details** to see the source files that need attention. In this example the product template is missing a standard purchase form. Check the product page and checkout in the saved copy before switching themes.
 
-| Report label | What it means |
+| Result | What to check |
 | --- | --- |
-| **Exact** | Paysum found a direct Liquid equivalent. Check the rendered storefront before you send buyers there. |
-| **Approximate** | Paysum used an alternative. For example, Paysum supplies page titles and social metadata instead of copying those tags from the layout. |
-| **Cannot convert** | No supported replacement exists. Fix the source and check it again, or plan to replace that part in Liquid. |
-| **Dropped** | Paysum left a source file out. Check whether the storefront still needs it. |
+| **No conversion issues found** | Preview the home page and product templates with your own catalog. |
+| **Converted with approximations** | Review adapted sections and any omitted files. Check page titles, links and images. |
+| **Some parts cannot be converted** | Fix the source and try again, or save an incomplete copy to review before switching. |
 
-<Frame caption="The sample report shows one approximation. Review each finding before you install.">
-  <img className="block dark:hidden" src="/images/guides/storefront/sellauth-theme-report.webp" alt="Conversion report with Exact, Approximate, Cannot convert, and Dropped counts, a source file finding, and the Install theme button" width="576" height="596" loading="lazy" />
-  <img className="hidden dark:block" src="/images/guides/storefront/sellauth-theme-report.dark.webp" alt="Conversion report with Exact, Approximate, Cannot convert, and Dropped counts, a source file finding, and the Install theme button" width="576" height="596" loading="lazy" />
+<Frame caption="Review unsupported features before adding the theme to your library.">
+  <img className="block dark:hidden" src="/images/guides/storefront/sellauth-theme-report.webp" alt="Conversion report with cart and product warnings and a confirmation checkbox" width="1024" height="1082" loading="lazy" />
+  <img className="hidden dark:block" src="/images/guides/storefront/sellauth-theme-report.dark.webp" alt="Conversion report with cart and product warnings and a confirmation checkbox" width="1024" height="1082" loading="lazy" />
 </Frame>
 
-## Install and verify
+## Preview and switch
 
-1. Select **Install theme** after you review the report. If the report says **Some parts cannot be converted**, the button says **Install anyway, with the gaps above**. Use a test store to review an incomplete conversion.
-2. Open the selected store's public URL on desktop and mobile. Check images, navigation, the home page, product pages, and other pages your theme uses.
-3. Check product variants, **Add to cart**, checkout, and the customer account entry. Test payments with a test method before you send buyers to the store.
-4. On **Store → Themes**, select **Open Store Builder** to fix any Liquid files. Use the [Liquid theme reference](/liquid-themes) and [storefront runtime](/storefront-runtime) to replace unsupported parts.
+1. If the report lists unsupported features and you want to proceed, select **Import without the unsupported parts**. Choose **Add to My themes**.
+2. Select **Preview theme**. Check images, navigation, product variants, **Add to cart**, checkout and the customer account on desktop and mobile.
+3. When you are ready for customers to see the new design, select **Use theme** in **My themes** and confirm the switch. Check your public storefront again.
 
-Installation replaces the selected store's current theme files, including unpublished builder drafts. It does not import products, coupons, orders, or payment settings. Use [Import a store](/import-store) for catalog and order data and [Payments](/payments) to connect providers.
+Theme import does not move your products, coupons, orders or payment settings. See [Import a store](/import-store) for catalog and order data. For template changes, see the [Liquid theme reference](/liquid-themes) and [storefront runtime](/storefront-runtime).
 
 On an imported storefront, `/cart` opens a full-page cart within the theme’s header and footer. It uses Paysum’s cart and hosted checkout. Old customer dashboard, balance, invoices, subscriptions, and tickets links open their corresponding sections in the Paysum account. In **Subscriptions**, buyers can change auto-renew or open an outstanding Stripe invoice.
 
 ## Fix a failed import
 
-- **Paysum does not recognize the theme:** Check for `.njk` files in both `layouts/` and `templates/`. If the dialog offers **Port theme with AI**, check the ZIP before you continue. That is a different workflow.
+- **Paysum does not recognize the theme:** Check for `.njk` files in both `layouts/` and `templates/`. Check the file structure before using the separate conversion option.
 - **The ZIP is too large:** The dashboard accepts ZIP uploads up to 8 MiB. The converted bundle cannot exceed 3 MiB. Remove unused files and reduce large images or fonts.
 - **Images or other content are missing:** Check the report and asset paths. The importer can use image files under `assets/` or public image URLs. If the ZIP contains only a SellAuth media ID, upload the original image or replace the ID with its public URL in the Store Builder.
 - **Image zoom is missing from an older import:** Import the original ZIP into a test store and check its product gallery before replacing the live theme. New imports support opening, navigating and zooming gallery images when the theme uses the supported lightbox.
-- **You need to restore the previous theme:** Open **Store → Themes → Import** and upload your Paysum export in the first picker. This deactivates the current published theme. Open the Store Builder, check the restored draft, and select **Publish** to make it live.
+- **You need to restore the previous theme:** Choose the earlier saved copy in **My themes** or import your Paysum export. Review the preview before switching. A legacy backup may overwrite files or settings, so read the warning before confirming.
 
 To get a converted ZIP without installing it, use the [MCP conversion tool](/mcp/tools#convert-a-sellauth-theme). Its source ZIP limit is 1.5 MiB.

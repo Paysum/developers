@@ -5,8 +5,8 @@ icon: "https://paysum.io/docs-icons/sidebar/brand-coinbase.png"
 ---
 
 <Frame caption="Coinbase connection dialog (sample store).">
-  <img className="block dark:hidden" src="/images/guides/payments/coinbase-connect.webp" alt="Coinbase connection dialog" width="1600" height="1375" loading="lazy" />
-  <img className="hidden dark:block" src="/images/guides/payments/coinbase-connect.dark.webp" alt="Coinbase connection dialog" width="1600" height="1375" loading="lazy" />
+  <img className="block dark:hidden" src="/images/guides/payments/coinbase-connect.webp" alt="Coinbase connection dialog" width="1216" height="1260" loading="lazy" />
+  <img className="hidden dark:block" src="/images/guides/payments/coinbase-connect.dark.webp" alt="Coinbase connection dialog" width="1216" height="1260" loading="lazy" />
 </Frame>
 
 ## Set it up
@@ -19,7 +19,7 @@ icon: "https://paysum.io/docs-icons/sidebar/brand-coinbase.png"
     In the Coinbase Developer Platform, create a secret API key for your Coinbase Business account. Copy the key ID and the private key; the key file shows both.
   </Step>
   <Step title="Connect in the dashboard">
-    Open Payments → Payment setup → Cryptocurrency. Choose Coinbase, paste the key ID and private key, and select Connect.
+    Open Payments → Payment methods → Add method → Crypto. Choose Coinbase, paste the key ID and private key, and select Connect.
   </Step>
   <Step title="Add a webhook (optional)">
     With the CDP CLI, create a webhook subscription for checkout.payment.success, checkout.payment.failed and checkout.payment.expired that targets the webhook URL from the Connect dialog. Paste the secret it returns.
@@ -41,13 +41,13 @@ Still stuck? [Contact support](https://docs.paysum.io/support) with the store, t
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Crypto payments and wallets" href="https://docs.paysum.io/crypto-payments" icon="/images/sidebar/Wallet.svg">
+  <Card title="Crypto payments and wallets" href="https://docs.paysum.io/crypto-payments" icon="wallet">
     Understand wallet balances, blockchain confirmation, and crypto withdrawals.
   </Card>
-  <Card title="Payment methods" href="https://docs.paysum.io/payments" icon="/images/sidebar/Card.svg">
+  <Card title="Payment methods" href="https://docs.paysum.io/payments" icon="credit-card">
     Connect the accounts and wallets buyers use to pay your store.
   </Card>
-  <Card title="Orders and invoices" href="https://docs.paysum.io/orders" icon="/images/sidebar/DocumentText.svg">
+  <Card title="Orders and invoices" href="https://docs.paysum.io/orders" icon="file-text">
     Find a transaction, inspect its status, and troubleshoot payment or delivery.
   </Card>
 </CardGroup>

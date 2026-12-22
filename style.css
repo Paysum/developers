@@ -42,56 +42,6 @@
   border-radius: 14%;
 }
 
-.sidebar-group > li > a > div:first-child:has(> img[src*="/images/sidebar/"][src*=".svg"]) {
-  width: 20px;
-  height: 20px;
-  align-self: start;
-  justify-content: center;
-  border-radius: 5px;
-  background: #f0f2f5;
-}
-
-.sidebar-group > li > a > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
-  width: 17px;
-  height: 17px;
-  filter: brightness(0) invert(.35);
-}
-
-.dark .sidebar-group > li > a > div:first-child:has(> img[src*="/images/sidebar/"][src*=".svg"]) {
-  background: var(--dashboard-raised);
-}
-
-.dark .sidebar-group > li > a > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: brightness(0) invert(.76);
-}
-
-.sidebar-group > li > a[aria-current="page"] > div:first-child:has(> img[src*="/images/sidebar/"][src*=".svg"]) {
-  background: #e8efff;
-}
-
-.sidebar-group > li > a[aria-current="page"] > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: none;
-}
-
-.dark .sidebar-group > li > a[aria-current="page"] > div:first-child:has(> img[src*="/images/sidebar/"][src*=".svg"]) {
-  background: #1a2945;
-}
-
-.dark .sidebar-group > li > a[aria-current="page"] > div:first-child > img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: brightness(0) saturate(100%) invert(70%) sepia(27%) saturate(1378%) hue-rotate(181deg) brightness(100%);
-}
-
-.nav-tabs-item img[src*="/images/sidebar/"][src*=".svg"] {
-  width: 17px;
-  height: 17px;
-  flex: none;
-  filter: brightness(0) invert(.35);
-}
-
-.dark .nav-tabs-item img[src*="/images/sidebar/"][src*=".svg"] {
-  filter: brightness(0) invert(.8);
-}
-
 footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
   display: none;
 }
@@ -390,11 +340,13 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
   .paysum-search footer { display: none; }
 }
 
-:is(.sidebar-group, .nav-tabs-item) img[src*="/images/navigation/"] {
+
+:is(.sidebar-group > li > a > div:first-child, .nav-tabs-item) > svg:first-child {
+  flex: none;
   width: 17px;
   height: 17px;
-  flex-shrink: 0;
+  color: #2563eb;
 }
-.dark :is(.sidebar-group, .nav-tabs-item) img[src*="/images/navigation/"] {
-  filter: brightness(1.55) saturate(.8);
+.dark :is(.sidebar-group > li > a > div:first-child, .nav-tabs-item) > svg:first-child {
+  color: #83b4ff;
 }

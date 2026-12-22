@@ -1,7 +1,7 @@
 ---
 title: "Paysum Store MCP"
 description: "Connect an assistant to your store and graph sales using OAuth or a scoped API key."
-icon: "/images/navigation/Plug.svg"
+icon: "plug"
 ---
 
 The [Model Context Protocol](https://modelcontextprotocol.io) (MCP) lets an assistant read catalog or order data, manage products and coupons, or edit theme files. Choose one store during OAuth authorization or create a key for that store. The server lists only the [tools](/mcp/tools) available to the connection.
@@ -15,10 +15,10 @@ https://paysum.io/api/mcp
 Select OAuth in ChatGPT or Claude. For key-based clients, use Streamable HTTP with an `Authorization: Bearer sk_…` header. This is the **Store MCP** endpoint. The public docs search MCP endpoint is `https://docs.paysum.io/mcp`. Enter it in your MCP client to search the documentation. It cannot read or change your store. Never send your store API key to the docs search endpoint.
 
 <CardGroup cols={2}>
-  <Card title="Connect a client" href="/mcp/clients" icon="/images/sidebar/Plug2.svg">
+  <Card title="Connect a client" href="/mcp/clients" icon="plug-zap">
     Set up Cursor, Claude Code, or another Streamable HTTP client.
   </Card>
-  <Card title="Tools and scopes" href="/mcp/tools" icon="/images/sidebar/CodeFile.svg">
+  <Card title="Tools and scopes" href="/mcp/tools" icon="file-code">
     See which tools each key permission enables.
   </Card>
 </CardGroup>
