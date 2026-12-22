@@ -1636,7 +1636,7 @@
     const saved = stored()
     function addControl() {
       if (site === 'web' || document.querySelector('[data-language-button]')) return
-      const target = site === 'docs' ? document.querySelector('#footer,footer,#navbar-transition-maple') :
+      const target = site === 'docs' ? document.querySelector('#footer,footer') || document.querySelector('#content-area') :
         document.querySelector('footer') || document.body
       if (!target) return
       const button = document.createElement('button')
@@ -1645,13 +1645,16 @@
       button.setAttribute('aria-haspopup','dialog')
       button.textContent = active === 'en' ? 'Language' : catalog[active]?.[0] || active
       button.style.cssText='display:block;width:fit-content;padding:6px 12px;margin:10px auto;font:14px/1.5 system-ui;min-height:36px;border-radius:9px;color:inherit;border:1px solid #8886;cursor:pointer;background:transparent'
-      target.append(button)
+      if (target.matches('footer,#footer')) target.before(button)
+      else target.append(button)
     }
     addControl()
     window.addEventListener('mintlify:navigate',addControl)
     if (site === 'docs') {
       window.addEventListener('load',addControl,{once:true})
       setTimeout(addControl,1500)
+      const content = document.querySelector('#content-container')
+      if (content) new MutationObserver(addControl).observe(content,{childList:true,subtree:true})
     }
     window.addEventListener('paysum:languages',picker)
     window.addEventListener('paysum:language-route',event=>{
