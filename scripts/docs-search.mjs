@@ -24,40 +24,59 @@ import MiniSearch from 'minisearch';
   const status = dialog.querySelector('[role=status]');
   const list = dialog.querySelector('[role=listbox]');
 
+  async function englishArticles(response) {
+    const markdown = await response.text();
+    const headings = [...markdown.matchAll(/^# (.+)\r?\nSource: (https?:\/\/\S+)\r?$/gm)];
+    return headings.flatMap((heading, i) => {
+      const url = new URL(heading[2]);
+      if (url.origin !== location.origin && url.origin !== 'https://docs.paysum.io') return [];
+      if (url.pathname.startsWith('//')) return [];
+      const href = url.pathname + url.hash;
+      const body = markdown.slice(heading.index + heading[0].length, headings[i + 1]?.index)
+        .replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
+        .replace(/^\s*```[^\n]*$/gm, '')
+        .replace(/(\*\*|__)(.+?)\1/g, '$2')
+        .replace(/`([^`\n]+)`/g, '$1')
+        .replace(/^\s*(?:#{1,6}|>|[-*])\s+/gm, '')
+        .replace(/\s+/g, ' ').trim();
+      return [{ id: i, href, title: heading[1], original: heading[1], body }];
+    });
+  }
+
+  async function localizedArticles(response, label, language) {
+    const articles = await response.json();
+    return articles.map(([href, original, sections], id) => {
+      if (!/^\/(?!\/)/.test(href) || href.includes('\\')) throw new Error('Invalid article URL');
+      const body = sections.map(label).join(' ').replace(/\s+([,;.!?])/gu, '$1');
+      return { id, href: '/' + language.toLowerCase() + href, title: label(original), original, body };
+    });
+  }
+
   function loadIndex() {
-    const language = document.documentElement.lang;
+    const language = window.paysumLanguage?.code || 'en';
     if (language !== indexLanguage) {
       indexLanguage = language;
       indexPromise = undefined;
     }
     const label = window.paysumDocsLabel || (text => text);
-    return indexPromise ??= fetch('/llms-full.txt').then(async response => {
+    const localized = language !== 'en';
+    const url = localized ? '/en/_paysum/articles.json' : '/llms-full.txt';
+    return indexPromise ??= fetch(url).then(async response => {
       if (!response.ok) throw new Error('Documentation index unavailable');
-      const markdown = await response.text();
-      const headings = [...markdown.matchAll(/^# (.+)\r?\nSource: (https?:\/\/\S+)\r?$/gm)];
-      const pages = headings.flatMap((heading, i) => {
-        const url = new URL(heading[2]);
-        if (url.origin !== location.origin && url.origin !== 'https://docs.paysum.io') return [];
-        if (url.pathname.startsWith('//')) return [];
-        const href = url.pathname + url.hash;
-        const body = markdown.slice(heading.index + heading[0].length, headings[i + 1]?.index)
-          .replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1')
-          .replace(/^\s*```[^\n]*$/gm, '')
-          .replace(/(\*\*|__)(.+?)\1/g, '$2')
-          .replace(/`([^`\n]+)`/g, '$1')
-          .replace(/^\s*(?:#{1,6}|>|[-*])\s+/gm, '')
-          .replace(/\s+/g, ' ').trim();
-        return [{ id: i, href, title: label(heading[1]), original: heading[1], body }];
-      });
+      const pages = await (localized ? localizedArticles(response, label, language) : englishArticles(response));
+      const segmenter = /^(ja|zh-|th)/.test(language) && typeof Intl.Segmenter === 'function'
+        ? new Intl.Segmenter(language, { granularity: 'word' }) : null;
       if (!pages.length) throw new Error('Documentation index is empty');
       const index = new MiniSearch({
         fields: ['title', 'original', 'body'],
+        ...(segmenter ? { tokenize: text => Array.from(segmenter.segment(text))
+          .filter(part => part.isWordLike).map(part => part.segment) } : {}),
         storeFields: ['title', 'body', 'href'],
       });
       await index.addAllAsync(pages, { chunkSize: 20 });
       return index;
     }).catch(error => {
-      indexPromise = undefined;
+      if (language === indexLanguage) indexPromise = undefined;
       throw error;
     });
   }
@@ -90,7 +109,7 @@ import MiniSearch from 'minisearch';
 
   function navigate(href) {
     dialog.close();
-    if (window.mintlify?.navigate) window.mintlify.navigate(href);
+    if ((!window.paysumLanguage || window.paysumLanguage.code === 'en') && window.mintlify?.navigate) window.mintlify.navigate(href);
     else location.assign(href);
   }
 
@@ -118,9 +137,11 @@ import MiniSearch from 'minisearch';
         const snippet = document.createElement('span');
         const positions = terms.map(term => body.toLowerCase().indexOf(term)).filter(position => position >= 0);
         const offset = positions.length ? Math.max(0, Math.min(...positions) - 48) : 0;
-        const start = offset ? body.lastIndexOf(' ', offset) + 1 : 0;
+        const word = body.lastIndexOf(' ', offset) + 1;
+        const start = offset && offset - word < 48 ? word : offset;
         const limit = start + 185;
-        const end = limit < body.length ? Math.max(start + 1, body.lastIndexOf(' ', limit)) : body.length;
+        const boundary = body.lastIndexOf(' ', limit);
+        const end = limit < body.length ? (boundary > start + 125 ? boundary : limit) : body.length;
         highlighted(heading, title, terms);
         highlighted(snippet, (start ? '…' : '') + body.slice(start, end) + (end < body.length ? '…' : ''), terms);
         option.append(heading, snippet);
@@ -150,7 +171,13 @@ import MiniSearch from 'minisearch';
   dialog.querySelector('.paysum-search-close').addEventListener('click', () => dialog.close());
   input.addEventListener('input', search);
   input.addEventListener('keydown', event => {
-    if (!results.length || event.isComposing) return;
+    if (event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
+    if (!results.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       select(active === -1
@@ -200,4 +227,8 @@ import MiniSearch from 'minisearch';
 
   mountSearch();
   window.addEventListener('mintlify:navigate', mountSearch);
+  window.addEventListener('paysum:locale-changed', () => {
+    revision++;
+    if (dialog.open) void search();
+  });
 })();
