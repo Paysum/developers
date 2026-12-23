@@ -296,7 +296,14 @@
 
   function guideImage(node, item) {
     if (node.tagName !== 'IMG') return
-    const path = node.getAttribute('data-path')?.replace(/^\/?images\//, '')
+    const src = node.getAttribute('src')
+    let path = node.getAttribute('data-path')?.replace(/^\/?images\//, '')
+    if (!path && node.closest('[data-ramka-media]')) {
+      // Mintlify builds the zoom viewer from the original CDN URL without
+      // data-path. Keep the same filename when the viewer is localized again.
+      const zoom = src?.split('?')[0].match(/^(?:https:\/\/mintcdn\.com\/[\w-]+\/[\w-]+\/images|\/images|\/[a-z-]+\/_paysum\/previews)\/(guides\/.+)$/)?.[1]
+      if (zoom && shopifyGuide.test(zoom)) path = zoom
+    }
     if (!path) return
     let file
     if (/^guides\/(?:[a-z0-9-]+\/){0,3}[a-z0-9-]+(?:\.dark)?\.webp$/.test(path)) {
@@ -307,7 +314,6 @@
       file = path.replace('dashboard/', 'landing/')
     } else return
 
-    const src = node.getAttribute('src')
     const srcset = node.getAttribute('srcset')
     const previous = sourceImages.get(node)
     if (!previous || previous.file !== file) {
