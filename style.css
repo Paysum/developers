@@ -73,7 +73,21 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
   color: inherit;
 }
 
-/* Mintlify uses the first option for both the main button and the menu. */
+[role="menu"]:has([role="menuitem"] svg[viewBox="0 0 256 257"]) {
+  max-height: min(420px, var(--available-height, calc(100dvh - 24px)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 767px) {
+  [role="menu"]:has([role="menuitem"] svg[viewBox="0 0 256 257"]) {
+    width: min(23rem, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+}
+body:has(#page-context-menu [aria-expanded="true"]) #paysum-copy-notice {
+  display: none;
+}
+
 [role="menu"]:has([role="menuitem"] svg[viewBox="0 0 256 257"]) [role="menuitem"]:has(> div:first-child use[href$="-Copy"]) {
   display: none;
 }
@@ -363,4 +377,66 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 }
 .dark :is(.sidebar-group > li > a > div:first-child, .nav-tabs-item) > svg:first-child {
   color: #83b4ff;
+}
+
+#paysum-copy-notice,
+#paysum-copy-manual {
+  box-sizing: border-box;
+  background: #fff;
+  color: #141518;
+  border: 1px solid #e3e5e9;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 6px 26px rgb(0 0 0 / 12%);
+  border-radius: 12px;
+}
+.dark #paysum-copy-notice,
+.dark #paysum-copy-manual {
+  background: #242424;
+  color: #f5f5f5;
+  border-color: #3d3d3d;
+}
+#paysum-copy-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  z-index: 2147483640;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+#paysum-copy-notice svg { flex: none; }
+#paysum-copy-manual {
+  width: min(94vw, 600px);
+  max-height: 88dvh;
+  padding: 20px;
+  margin: auto;
+}
+#paysum-copy-manual::backdrop { background: rgb(0 0 0 / 48%); }
+#paysum-copy-manual textarea {
+  display: block;
+  width: 100%;
+  height: min(44dvh, 360px);
+  font: 14px/1.5 ui-monospace, monospace;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #8886;
+  margin: 16px 0;
+  border-radius: 8px;
+  padding: 12px;
+}
+#paysum-copy-manual button {
+  display: block;
+  margin-inline-start: auto;
+  background: #155dfc;
+  color: white;
+  padding: 0 18px;
+  min-height: 42px;
+  font-weight: 500;
+  border-radius: 8px;
 }

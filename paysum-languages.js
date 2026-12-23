@@ -271,6 +271,26 @@
     if (attr) node.setAttribute(attr,translated)
     else node.data = translated
   }
+  const docLinks = new WeakMap()
+
+  function articleLink(node) {
+    if (node.tagName !== 'A' || node.hasAttribute('hreflang') || node.hasAttribute('download')) return
+    const href = node.getAttribute('href')
+    const entry = docLinks.get(node)
+    const source = entry?.translated === href ? entry.source : href
+    if (!source || (!source.startsWith('/') && !source.startsWith(location.origin + '/'))) return
+    if (source.startsWith('//') || source.includes('\\')) return
+    const url = new URL(source, location.origin)
+    if (url.origin !== location.origin || url.searchParams.has('lang') || language(url.pathname.split('/')[1])) return
+    if (!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/.test(url.pathname)) return
+    if (selected === english && !entry) return
+    const translated = selected === english ? source
+      : languagePrefix(selected) + url.pathname + url.search + url.hash
+    if (translated !== href) node.setAttribute('href',translated)
+    if (selected === english) docLinks.delete(node)
+    else docLinks.set(node,{source, translated})
+  }
+
   function scan(node) {
     if (node.nodeType === 3) { visit(node); return }
     if (node.nodeType !== 1 || node.closest(skip)) return
@@ -280,7 +300,10 @@
     })
     do {
       if (node.nodeType === 3) visit(node)
-      else for (const attr of attributes) if (node.hasAttribute(attr)) visit(node,attr)
+      else {
+        if (docs && node.tagName === 'A') articleLink(node)
+        for (const attr of attributes) if (node.hasAttribute(attr)) visit(node,attr)
+      }
     } while ((node = tree.nextNode()))
   }
   function rememberMetadata() {
@@ -295,12 +318,40 @@
     }
   }
 
+  const languagePrefix = item => item === english ? '' : '/' + item.code.toLowerCase()
+
+  function documentAlternates() {
+    const {path} = route()
+    const canonical = document.head.querySelector('link[rel="canonical"]')
+    if (!canonical || !/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/.test(path)) return
+    const address = new URL(canonical.href)
+    if (address.origin !== location.origin) return
+    const prefix = language(address.pathname.split('/')[1])
+    const page = prefix ? address.pathname.slice(prefix.code.length + 1) || '/' : address.pathname
+    if (page !== path) return
+    const links = new Map([...document.head.querySelectorAll('link[rel="alternate"][hreflang]')].map(link => [link.hreflang, link]))
+    if (!links.size && selected === english) return
+    for (const item of [...languages, null]) {
+      const tag = item?.code || 'x-default'
+      const url = location.origin + languagePrefix(item || english) + path
+      let link = links.get(tag)
+      if (!link) {
+        link = document.createElement('link')
+        link.rel = 'alternate'
+        link.hreflang = tag
+        link.href = url
+        document.head.appendChild(link)
+      } else if (link.href !== url) link.href = url
+    }
+  }
+
   function meta() {
     for (const item of document.querySelectorAll('head meta[name=description],head meta[property="og:title"],head meta[property="og:description"],head meta[name="twitter:title"],head meta[name="twitter:description"]'))
       visit(item, 'content')
     const title = document.head.querySelector('title')
     if (title) scan(title)
     if (dashboard || accountMode) return
+    if (docs) documentAlternates()
     const alternate = document.head.querySelector('link[hreflang="' + selected.code + '"]')
     if (alternate && alternate.href === location.origin + location.pathname) {
       const canonical = document.head.querySelector('link[rel="canonical"]')
@@ -401,7 +452,7 @@
         childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:attributes,
       })
       observer.observe(document.head, {
-        childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['content'],
+        childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['content','href'],
       })
     }
     document.getElementById('ps-language-error')?.remove()
@@ -475,7 +526,7 @@
       }
       return
     }
-    const item = current.explicit || stored() || english
+    const item = current.explicit || stored() || (docs ? selected : english)
     if (selected === item && accountMode === current.account && window.paysumLanguage && !pending) {
       updateAddress(item)
       docsButton()
@@ -625,6 +676,109 @@
     grid.querySelector('[aria-current]')?.focus()
   }
 
+  let copyTimer
+  function notifyCopy(label, failed = false) {
+    let notice = document.getElementById('paysum-copy-notice')
+    if (!notice) {
+      notice = document.createElement('div')
+      notice.id = 'paysum-copy-notice'
+      notice.setAttribute('role','status')
+      notice.setAttribute('data-no-translate','')
+      document.body.appendChild(notice)
+    }
+    const indicator = svg(failed ? 'm6 6 12 12M18 6 6 18' : 'm5 12 4 4L19 6',18)
+    indicator.style.color = failed ? '#ef4444' : '#22c55e'
+    notice.replaceChildren(indicator,document.createTextNode(text(label)))
+    clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => notice.remove(), failed ? 5000 : 2100)
+  }
+
+  function showPlainText(value) {
+    const modal = document.createElement('dialog')
+    modal.id = 'paysum-copy-manual'
+    modal.setAttribute('data-no-translate','')
+    modal.setAttribute('aria-labelledby','paysum-copy-title')
+    const label = document.createElement('label')
+    label.id = 'paysum-copy-title'
+    label.htmlFor = 'paysum-copy-text'
+    label.textContent = text('Your browser blocked clipboard access. Select the text to copy it.')
+    const field = document.createElement('textarea')
+    field.id = 'paysum-copy-text'
+    field.readOnly = true
+    field.dir = 'auto'
+    field.value = value
+    const close = document.createElement('button')
+    close.type = 'button'
+    close.textContent = text('Close')
+    close.onclick = () => modal.close()
+    modal.addEventListener('close',() => modal.remove(),{once:true})
+    modal.append(label,field,close)
+    document.body.appendChild(modal)
+    modal.showModal()
+    field.focus()
+    field.select()
+  }
+
+  async function copyPage(path) {
+    const data = fetch(path, { credentials:'omit',signal:AbortSignal.timeout(10000) }).then(response => {
+      if (!response.ok || !response.headers.get('content-type')?.startsWith('text/markdown')) {
+        throw new Error('Article unavailable')
+      }
+      return response.text()
+    })
+    try {
+      if (navigator.clipboard?.write && window.ClipboardItem) {
+        const blob = data.then(value => new Blob([value],{type:'text/plain'}))
+        await Promise.all([blob, navigator.clipboard.write([new ClipboardItem({'text/plain':blob})])])
+      } else {
+        const value = await data
+        await navigator.clipboard.writeText(value)
+      }
+      notifyCopy('Copied to clipboard')
+    } catch {
+      try {
+        const value = await data
+        if (path === markdownPath()) showPlainText(value)
+      } catch {
+        notifyCopy('Could not copy this page. Try again.',true)
+      }
+    }
+  }
+
+  function markdownPath() {
+    const {path} = route()
+    const slug = path === '/' ? '/index' : path.replace(/\/$/,'')
+    if (selected === english || !/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(slug)) return null
+    return '/' + selected.code.toLowerCase() + slug + '.md'
+  }
+
+  function pageAction(event) {
+    if (selected === english || event.defaultPrevented) return
+    if (event.target.closest?.('#page-context-menu [aria-haspopup="menu"]')) {
+      document.getElementById('paysum-copy-notice')?.remove()
+      return
+    }
+    const button = event.target.closest?.('#page-context-menu-button')
+    const item = event.target.closest?.('[role="menuitem"]')
+    let trigger, view = false
+    if (!button) {
+      if (!item) return
+      const menu = item.closest('[role="menu"]')
+      trigger = document.getElementById(menu?.getAttribute('aria-labelledby') || '')
+      if (!trigger?.closest('#page-context-menu')) return
+      const label = item.textContent.trim()
+      view = label.startsWith(text('View as Markdown')) || label.startsWith('View as Markdown')
+      if (!view && !label.startsWith(text('Copy page')) && !label.startsWith('Copy page')) return
+    }
+    const path = markdownPath()
+    if (!path) return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    if (trigger?.getAttribute('aria-expanded') === 'true') trigger.click()
+    if (view) window.open(path + '?view=plain','_blank','noopener,noreferrer')
+    else void copyPage(path)
+  }
+
   function init() {
     rememberMetadata()
     installStyles()
@@ -634,6 +788,7 @@
     window.addEventListener('pageshow',event => { if (event.persisted) sync() })
     window.addEventListener('mintlify:navigate',sync)
     if (docs) {
+      document.addEventListener('click',pageAction,true)
       window.addEventListener('load',docsButton,{once:true})
       setTimeout(docsButton,1400)
     }
