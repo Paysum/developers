@@ -291,7 +291,43 @@
     else docLinks.set(node,{source, translated})
   }
 
-  function scan(node) {
+  const sourceImages = new WeakMap()
+
+  function guideImage(node, item) {
+    if (node.tagName !== 'IMG') return
+    const path = node.getAttribute('data-path')?.replace(/^\/?images\//, '')
+    if (!path) return
+    let file
+    if (/^guides\/(?:[a-z0-9-]+\/){0,3}[a-z0-9-]+(?:\.dark)?\.webp$/.test(path)) {
+      file = path
+    } else if (/^dashboard\/overview(?:\.dark)?\.webp$/.test(path)) {
+      file = path.replace('dashboard/', 'guides/payments/')
+    } else if (/^dashboard\/dashboard-(?:analytics(?:-dark)?-1440w|(?:orders|products|theme-gallery)(?:-dark)?)\.webp$/.test(path)) {
+      file = path.replace('dashboard/', 'landing/')
+    } else return
+
+    const src = node.getAttribute('src')
+    const srcset = node.getAttribute('srcset')
+    const previous = sourceImages.get(node)
+    if (!previous || previous.file !== file) {
+      // The first HTML response may already contain the selected language's image.
+      const cdn = node.getAttribute('data-paysum-original-src')
+      const original = [cdn, src].find(url => url?.startsWith('https://mintcdn.com/') &&
+        url.split('?')[0].endsWith('/images/' + path))
+      sourceImages.set(node, { file, src: original || '/images/' + path, srcset })
+    }
+    const source = sourceImages.get(node)
+    const target = item === english ? source.src : languagePrefix(item) + '/_paysum/previews/' + file
+    const candidates = item === english ? source.srcset : null
+    if (srcset !== candidates) {
+      if (candidates) node.setAttribute('srcset', candidates)
+      else node.removeAttribute('srcset')
+    }
+    if (src !== target) node.setAttribute('src', target)
+  }
+
+
+  function scan(node, mediaLanguage = selected) {
     if (node.nodeType === 3) { visit(node); return }
     if (node.nodeType !== 1 || node.closest(skip)) return
     const tree = document.createTreeWalker(node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
@@ -302,6 +338,7 @@
       if (node.nodeType === 3) visit(node)
       else {
         if (docs && node.tagName === 'A') articleLink(node)
+        if (docs && node.tagName === 'IMG') guideImage(node, mediaLanguage)
         for (const attr of attributes) if (node.hasAttribute(attr)) visit(node,attr)
       }
     } while ((node = tree.nextNode()))
@@ -366,7 +403,10 @@
       if (!record.target.isConnected) continue
       if (document.head.contains(record.target)) { needsMeta = true; continue }
       if (record.type === 'characterData') visit(record.target)
-      else if (record.type === 'attributes') visit(record.target,record.attributeName)
+      else if (record.type === 'attributes') {
+        if (['src','srcset','data-path'].includes(record.attributeName)) guideImage(record.target, selected)
+        else visit(record.target,record.attributeName)
+      }
       else {
         checkButton = true
         for (const node of record.addedNodes) if (node.isConnected) scan(node)
@@ -435,7 +475,7 @@
     if (selected !== english) {
       words.clear()
       selected = english
-      scan(document.body)
+      scan(document.body, item)
       meta()
     }
     selected = item
@@ -449,7 +489,7 @@
     if (item !== english) {
       scan(document.body)
       observer.observe(document.body, {
-        childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:attributes,
+        childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:[...attributes,'src','srcset','data-path'],
       })
       observer.observe(document.head, {
         childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['content','href'],
@@ -668,6 +708,7 @@
       if (dialog !== currentDialog) return
       if (currentDialog.hasAttribute('aria-busy') && pending) { rev++; pending = null }
       dialog = null
+      if (document.activeElement && document.activeElement !== document.body) return
       if (previous?.isConnected && typeof previous.focus === 'function') previous.focus({preventScroll:true})
     },{once:true})
     dialog.append(bar,grid,status)

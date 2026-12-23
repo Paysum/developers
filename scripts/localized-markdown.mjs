@@ -74,7 +74,10 @@ function article(file) {
     emit(image ? '![' : '[')
     render()
     emit('](')
-    if (!image && url.origin === 'https://docs.paysum.io' &&
+    if (image && url.origin === 'https://docs.paysum.io' &&
+        /^\/images\/(?:dashboard|guides)\/[a-z0-9./-]+\.webp$/.test(url.pathname)) {
+      emit({ image: url.pathname })
+    } else if (!image && url.origin === 'https://docs.paysum.io' &&
         (url.pathname === '/' || routes.has(url.pathname.slice(1)))) {
       emit({ route: url.pathname + url.search + url.hash })
     } else {
