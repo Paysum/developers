@@ -292,6 +292,7 @@
   }
 
   const sourceImages = new WeakMap()
+  const shopifyGuide = /^guides\/(?:payments\/shopify-connect|settings\/shopify-sync|migration\/shopify)(?:\.dark)?\.webp$/
 
   function guideImage(node, item) {
     if (node.tagName !== 'IMG') return
@@ -317,7 +318,14 @@
       sourceImages.set(node, { file, src: original || '/images/' + path, srcset })
     }
     const source = sourceImages.get(node)
-    const target = item === english ? source.src : languagePrefix(item) + '/_paysum/previews/' + file
+    let target = item === english ? source.src : languagePrefix(item) + '/_paysum/previews/' + file
+    if (item !== english && shopifyGuide.test(file)) {
+      // On an English page switched in-place, use the Mintlify release as
+      // the initial revision until a localized page supplies the capture hash.
+      const version = document.documentElement.dataset.paysumShopifyVersion ||
+        source.src.match(/^https:\/\/mintcdn\.com\/[^/]+\/([a-zA-Z0-9_-]+)\//)?.[1]
+      if (version) target += '?v=' + encodeURIComponent(version)
+    }
     const candidates = item === english ? source.srcset : null
     if (srcset !== candidates) {
       if (candidates) node.setAttribute('srcset', candidates)
