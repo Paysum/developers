@@ -15,7 +15,10 @@ import MiniSearch from 'minisearch';
     <div class="paysum-search-field">
       <input type="search" placeholder="Search in the docs…" aria-label="Full-text search"
         role="combobox" aria-controls="paysum-search-results" aria-expanded="false" autocomplete="off">
-      <button type="button" class="paysum-search-close" aria-label="Close search">×</button>
+      <button type="button" class="paysum-search-close" aria-label="Close search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button>
     </div>
     <div role="status" class="paysum-search-status"></div>
     <div id="paysum-search-results" role="listbox" aria-label="Search results"></div>
@@ -160,8 +163,10 @@ import MiniSearch from 'minisearch';
     if (!dialog.isConnected) document.body.append(dialog);
     const rect = button.getBoundingClientRect();
     dialog.style.setProperty('--search-top', `${rect.bottom + 8}px`);
-    dialog.style.setProperty('--search-right', `${Math.max(12, innerWidth - rect.right)}px`);
-    dialog.style.setProperty('--search-width', `${Math.max(420, rect.width)}px`);
+    const width = Math.min(520, innerWidth - 24);
+    const left = Math.max(12, Math.min(rect.left, innerWidth - width - 12));
+    dialog.style.setProperty('--search-right', `${innerWidth - left - width}px`);
+    dialog.style.setProperty('--search-width', `${width}px`);
     dialog.showModal();
     input.focus();
     input.select();
@@ -209,25 +214,43 @@ import MiniSearch from 'minisearch';
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
         <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
-      </svg><span>Search full documentation…</span>`;
+      </svg><span>Search...</span>`;
+    const shortcut = document.createElement('kbd');
+    shortcut.textContent = /Mac|iPad|iPhone/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+    shortcut.setAttribute('aria-hidden', 'true');
+    button.append(shortcut);
     button.addEventListener('click', () => openSearch(button));
     return button;
   }
 
   function mountSearch() {
-    const desktop = document.getElementById('navbar-transition-maple');
-    if (desktop && !desktop.querySelector('.paysum-search-trigger')) {
-      desktop.append(createSearchButton());
-    }
-    const mobile = document.getElementById('search-bar-entry-mobile');
-    if (mobile && !mobile.parentElement.querySelector('.paysum-search-trigger')) {
-      mobile.before(createSearchButton());
+    for (const id of ['search-bar-entry', 'search-bar-entry-mobile']) {
+      const native = document.getElementById(id);
+      if (native && !native.parentElement.querySelector('.paysum-search-trigger')) {
+        const button = createSearchButton();
+        if (id === 'search-bar-entry-mobile') button.classList.add('paysum-search-mobile');
+        const anchor = native.parentElement.querySelector('[data-docs-language]') ?? native;
+        anchor.before(button);
+      }
     }
   }
 
+  window.addEventListener('keydown', event => {
+    if (event.isComposing || event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey) ||
+      event.key.toLowerCase() !== 'k' || document.querySelector('dialog[open]')) return;
+    const button = Array.from(document.querySelectorAll('.paysum-search-trigger'))
+      .find(element => element.getClientRects().length);
+    if (!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openSearch(button);
+  }, true);
+
   mountSearch();
+  window.addEventListener('load', mountSearch, { once: true });
   window.addEventListener('mintlify:navigate', mountSearch);
   window.addEventListener('paysum:locale-changed', () => {
+    mountSearch();
     revision++;
     if (dialog.open) void search();
   });

@@ -350,22 +350,33 @@
     return icon
   }
   function docsButton() {
-    if (!docs) return
-    let button = document.querySelector('[data-docs-language]')
-    if (!button) {
-      const target = document.querySelector('#footer') || document.querySelector('main footer') || document.querySelector('#navbar-transition-maple')
-      if (!target) return
-      button = document.createElement('button')
-      button.type = 'button'
-      button.setAttribute('data-language-button','')
-      button.setAttribute('aria-haspopup','dialog')
-      button.className = 'ps-language-trigger'
-      target.append(button)
+    const desktop = document.getElementById('navbar-transition-maple')
+    const mobile = document.getElementById('search-bar-entry-mobile')
+    const targets = [desktop, mobile?.parentElement].filter(Boolean)
+    const fallback = document.querySelector('#footer, main footer')
+    if (!targets.length && fallback) targets.push(fallback)
+    else fallback?.querySelector('[data-docs-language]')?.remove()
+    for (const target of targets) {
+      let button = target.querySelector('[data-docs-language]')
+      if (!button) {
+        button = document.createElement('button')
+        button.type = 'button'
+        button.setAttribute('data-language-button','')
+        button.setAttribute('aria-haspopup','dialog')
+        button.className = 'ps-language-trigger'
+        if (target === mobile?.parentElement) mobile.before(button)
+        else target.append(button)
+      }
+      if (button.dataset.docsLanguage === selected.code) continue
+      button.dataset.docsLanguage = selected.code
+      button.setAttribute('aria-label',text('Language') + ' · ' + selected.name)
+      button.title = text('Choose a language')
+      const name = document.createElement('span')
+      name.lang = selected.code
+      name.dir = 'auto'
+      name.textContent = selected.name
+      button.replaceChildren(flag(selected), name, svg('m6 9 6 6 6-6',14))
     }
-    if (button.dataset.docsLanguage === selected.code) return
-    button.dataset.docsLanguage = selected.code
-    button.setAttribute('aria-label',text('Language') + ' · ' + selected.name)
-    button.replaceChildren(flag(selected),document.createTextNode(selected.name),svg('m6 9 6 6 6-6',14))
   }
 
   function commit(item, messages) {
@@ -479,6 +490,19 @@
       .ps-language-flag { display:inline-block; flex:none; width:20px; height:15px; border-radius:3px; object-fit:cover; outline:1px solid #80808033; outline-offset:-1px }
       .ps-language-trigger { display:flex; align-items:center; gap:8px; width:fit-content; padding:7px 10px; margin:10px auto; font:inherit; font-size:14px; line-height:20px; font-weight:500; min-height:36px; border-radius:8px; color:inherit; border:1px solid #8885; cursor:pointer; background:transparent }
       .ps-language-trigger:hover { background:#8881 }
+      .ps-language-trigger:focus-visible { outline:2px solid #548bfa; outline-offset:2px }
+      #navbar-transition-maple > .ps-language-trigger {
+        flex:none; height:36px; margin:0; margin-inline-start:auto; font-size:13px;
+      }
+      #navbar .ps-language-trigger {
+        flex:none; display:grid; place-items:center; width:44px; height:44px;
+        margin:0; padding:0; border:0;
+      }
+      #navbar .ps-language-trigger :is(span,svg) { display:none }
+      @media (max-width:1230px) {
+        #navbar-transition-maple .ps-language-trigger { width:40px; padding:0; justify-content:center }
+        #navbar-transition-maple .ps-language-trigger :is(span,svg) { display:none }
+      }
       #ps-language-error { position:fixed; z-index:9999; inset-inline-end:16px; bottom:16px; padding:12px; color:white; background:#165dff; border:0; border-radius:9px; cursor:pointer }
       html:has(#ps-languages[open]) { overflow:hidden }
       #ps-languages {
