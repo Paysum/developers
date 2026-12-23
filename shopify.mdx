@@ -5,8 +5,8 @@ icon: "https://paysum.io/docs-icons/sidebar/brand-shopify.png"
 ---
 
 <Frame caption="Shopify connection dialog (sample store).">
-  <img className="block dark:hidden" src="/images/guides/payments/shopify-connect.webp" alt="Shopify connection dialog" width="1216" height="1444" loading="eager" />
-  <img className="hidden dark:block" src="/images/guides/payments/shopify-connect.dark.webp" alt="Shopify connection dialog" width="1216" height="1444" loading="lazy" />
+  <img className="block dark:hidden" src="/images/guides/payments/shopify-connect.webp" alt="Shopify connection dialog" width="912" height="1179" loading="eager" />
+  <img className="hidden dark:block" src="/images/guides/payments/shopify-connect.dark.webp" alt="Shopify connection dialog" width="912" height="1179" loading="lazy" />
 </Frame>
 
 ## Set it up
@@ -16,31 +16,40 @@ icon: "https://paysum.io/docs-icons/sidebar/brand-shopify.png"
     In Shopify, open the Dev Dashboard for the organization that owns your store and create an app. It must be in the same organization as the store.
   </Step>
   <Step title="Grant the scopes">
-    Give the app version the write_draft_orders, read_draft_orders and read_orders Admin API scopes, then release it and install it on your store.
+    Give the app version the `write_draft_orders` and `read_orders` Admin API scopes. Release the version and install the app on your store.
+  </Step>
+  <Step title="Enable protected customer data access">
+    [Shopify requires a separate permission](https://shopify.dev/changelog/posts/new-custom-apps-must-enable-access-to-protected-customer-data) for custom apps created on or after December 10, 2026. The order scopes alone do not grant it.
+
+    In the [Dev Dashboard](https://dev.shopify.com), select **Apps → your app → Settings → Access requests**. Under **Protected customer data access**, choose **Manage**. Select **Level 1** for orders and draft orders, then **Request access**. If Shopify shows **Included by default**, continue to the next step.
+
+    Paysum checks order status and amounts without reading the buyer’s name, email, phone or address from Shopify. You can leave Level 2 fields off for these checks.
   </Step>
   <Step title="Copy the client ID and secret">
-    Open the app’s Settings and copy the Client ID and Client secret.
+    Open the app’s **Settings** and copy the **Client ID** and **Client secret**. Shopify also calls these the [API key and API secret](https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials). Paysum [obtains and renews the 24-hour access token](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant) for you.
   </Step>
   <Step title="Connect in the dashboard">
-    In the dashboard, open Payments → Payment methods. Choose Shopify, enter your store domain (your-store.myshopify.com) with the client ID and secret, then select Connect.
+    Open **Payments → Payment methods** and choose **Shopify**. Enter the permanent domain (for example, `your-store.myshopify.com`), client ID and secret. Leave **Legacy Admin API token** empty and select **Connect**.
   </Step>
   <Step title="Test on a development store">
-    Use a development store with the Bogus Gateway to place a test order: card number 1 succeeds and 2 declines.
+    Use Shopify’s Bogus Gateway on a development store. Try a decline with card number `2` and confirm there is no delivery. Then pay with card number `1` and check for a single delivery in Paysum.
   </Step>
 </Steps>
 
 ## Older custom apps
 
-If you still have a custom app created in the Shopify admin before 2026, you can paste its shpat_ Admin API token instead of a client ID and secret. Shopify no longer allows new apps of that kind.
+For an older admin-created app with a valid `shpat_` token, enter it in **Legacy Admin API token** and leave both client fields blank. A client secret (`shpss_`) belongs in **Client secret** and needs the matching client ID.
 
 ## What buyers see
 
-Buyers finish payment on Shopify’s checkout and land on Shopify’s thank-you page. Shopify’s tax, shipping and discount settings apply, so keep them consistent with your store prices.
+Buyers pay on Shopify and land on its thank-you page. Paysum checks pending invoices about every five minutes, even if [catalog sync](/import-store#shopify-sync) is off. Delivery requires a completed draft and a paid, uncancelled order covering the Paysum total in the checkout currency. A discount that reduces the payment below that total can leave the order pending.
 
 ## If something does not work
 
 <Note title="What to check">
-  A shop_not_permitted error means the app was created in a different organization from the store. If an order stays pending, check that the draft order in Shopify was completed and is marked paid.
+  For `shop_not_permitted`, check that the app and store appear under the same organization in the Dev Dashboard.
+
+  If Shopify reports **Access denied** or **This app is not approved to access the Order object**, check the installed version’s scopes and [protected customer data access](https://shopify.dev/docs/apps/launch/protected-customer-data#request-access-for-a-custom-app). Then retry **Connect** or open the saved Shopify method and select **Test connection**. Paysum checks access again before opening a new invoice.
 </Note>
 
 Still stuck? [Contact support](https://docs.paysum.io/support) with the store, the page, and any order or request reference.

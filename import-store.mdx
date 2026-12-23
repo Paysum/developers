@@ -1,6 +1,6 @@
 ---
 title: "Import a store"
-description: "Move products, variants, coupons and order history from Shoppex, SellHub, SellAuth, Sell.app or Komerza."
+description: "Copy Shopify products or move catalog and order data from Shoppex, SellHub, SellAuth, Sell.app or Komerza."
 icon: "download"
 ---
 
@@ -20,6 +20,7 @@ To move the storefront design from SellAuth, follow [Import a SellAuth theme](/i
 
 | Platform | Key and access | Optional source filter |
 | --- | --- | --- |
+| [Shopify](#import-shopify-products) | Installed app with `read_products`. Use the client ID and secret or an existing Admin API token. | Required `.myshopify.com` domain |
 | [Shoppex](https://docs.shoppex.io/developers/authentication) | Create a key under **Settings → Developer API** with product and coupon read access. | None |
 | [SellHub](https://docs.sellhub.cx/api) | Copy the raw API key. Do not add `Bearer`. | None |
 | [SellAuth](https://docs.sellauth.com/api-reference/introduction) | Copy the API token from **Account → Developers**. | None |
@@ -28,10 +29,19 @@ To move the storefront design from SellAuth, follow [Import a SellAuth theme](/i
 
 ## Run the import
 
-1. Click **New import** (or **Start import** in the empty state), choose the **Platform**, and paste the **API key**.
+1. Click **New import** (or **Start import** in the empty state), choose the **Platform**, and enter its credentials.
 2. If the form offers a source filter, fill it in to import one source store. Leave it blank to include all stores the key can access.
-3. Select **Import order history** if you want past orders. The key also needs order or invoice read access. A store slug or ID does not replace the key.
+3. If available, select **Import order history** for past orders. The key also needs order or invoice read access. A store slug or ID does not replace the key.
 4. Leave **Replace catalog data on Paysum** off to keep unrelated listings. Click **Start import**. Check the result and **Import history**. If you run the import again, Paysum updates records it already imported.
+
+## Import Shopify products
+
+1. In the Shopify Dev Dashboard, create an app in the organization that owns the store. Grant `read_products`, release the version and install the app on the store.
+2. Select **Shopify** in **New import**. Enter the permanent domain, for example `your-store.myshopify.com`.
+3. Copy the client ID and secret from the app’s **Settings**. Paysum [requests an access token](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant) for this import without saving a connection. If you already have a valid token, choose **Use an existing Admin API token**.
+4. Choose **Start import**. Check variants, stock and delivery in **Products** before publishing the drafts. Add files or license keys in Paysum.
+
+The catalog can contain up to 250 active products excluding gift cards. Each product needs 1–50 variants that are either all physical or all digital. One-time imports skip published matches and products with changed variant lists. Shopify order history and coupons stay in Shopify.
 
 ## Replace items in a Paysum store
 
@@ -50,7 +60,20 @@ After a successful import, Paysum permanently deletes unmatched items from the s
 
 ## Shopify sync
 
-For scheduled updates, open **Shopify sync** in **Settings → Import store**. Enter your Shopify domain and connect with the installed app’s client credentials or an offline Admin API token. Only the Paysum store owner can manage this connection.
+Only the Paysum store owner can manage **Shopify sync** in **Settings → Import store**. Enter the same domain and installed app credentials as above. For ongoing access, use the client ID and secret so Paysum can renew the token, or use a valid long-lived Admin API token.
+
+- **Automatically update products and prices** needs `read_products`. Paysum checks about hourly and can update published matches. New items start as drafts. Stock, delivery and publication settings stay under your control.
+- **Send new completed orders to Shopify** needs `write_orders` and protected customer data access for orders. Exports cover new live Stripe Checkout and confirmed Paysum Crypto sales in the Shopify store currency. If an export needs review, check Shopify before creating a replacement.
+
+### Enable access to orders
+
+For [custom apps created from December 10, 2026](https://shopify.dev/changelog/posts/new-custom-apps-must-enable-access-to-protected-customer-data), granting `write_orders` alone is insufficient. Product imports and product-only sync need no protected customer data access.
+
+1. In the [Shopify Dev Dashboard](https://dev.shopify.com), go to **Apps → your app → Settings → Access requests**.
+2. Under **Protected customer data access**, select **Manage**. Choose **Level 1**, then **Request access**. If you see **Included by default**, access is already enabled.
+3. Return to Paysum and select **Connect Shopify** or **Save settings**. Check **Recent order exports**. If access was interrupted, allow Paysum to retry before entering an order manually.
+
+Clear both options and save to pause sync. [Accepting payments through Shopify](/shopify) is a separate connection.
 
 <Frame caption="Enter your myshopify.com domain in Shopify sync.">
   <img className="block dark:hidden" src="/images/guides/settings/shopify-sync.webp" alt="Enter your myshopify.com domain in Shopify sync." loading="lazy" />
