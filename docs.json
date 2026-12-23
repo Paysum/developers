@@ -113,6 +113,7 @@
               "variants",
               "delivery",
               "serials-and-keys",
+              "native-licensing",
               "file-downloads",
               "bundles-and-categories"
             ]
@@ -382,6 +383,14 @@
               "api/customer-balance/add-balance",
               "api/customer-balance/deduct-balance",
               "api/customer-balance/list-transactions"
+            ]
+          },
+          {
+            "group": "Native Licensing",
+            "pages": [
+              "api/native-licensing/activate",
+              "api/native-licensing/validate",
+              "api/native-licensing/deactivate"
             ]
           }
         ]

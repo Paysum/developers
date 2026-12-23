@@ -29,6 +29,10 @@ Take payments in your own product and move money out of the store.
   <Card title="Customer balance" href="https://docs.paysum.io/api/customer-balance/list-customers" icon="users">Find customers and manage store balances.</Card>
 </CardGroup>
 
+## Native Licensing
+
+[Set up Native Licensing](/native-licensing) to issue keys after payment. Your app can [activate](/api/native-licensing/activate), [validate](/api/native-licensing/validate) and [deactivate](/api/native-licensing/deactivate) an installation using the buyer’s key in the JSON body. Omit the bearer token for these requests.
+
 ## OpenAPI specification
 
 [Download the OpenAPI 3.1 specification](https://paysum.io/openapi.json) to import the supported endpoints into your API client. It includes request parameters, permission requirements, and response examples from this reference.
@@ -45,7 +49,7 @@ https://paysum.io
 
 ## Authentication
 
-Send a store API key as a bearer token on the resource endpoints in this reference. See [Authentication](/authentication) for permissions and key management, or [OAuth apps](/oauth-apps) if other sellers must grant your integration access.
+Send a store API key as a bearer token for Store and Payments API requests. See [Authentication](/authentication) for permissions and key management, or [OAuth apps](/oauth-apps) if other sellers must grant your integration access.
 
 ```http
 Authorization: Bearer sk_your_secret_key

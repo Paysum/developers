@@ -1,10 +1,16 @@
 ---
 title: "Rate limits"
-description: "Hourly limits per API key."
+description: "Limits for store API keys and license requests."
 icon: "gauge"
 ---
 
-Requests are rate limited per API key in fixed one-hour windows.
+## Native Licensing
+
+[Device requests](/native-licensing) share a limit of 180 requests per minute per IP address across activation, validation and deactivation. On HTTP 429, wait the number of seconds in the `Retry-After` header.
+
+## Store and Payments APIs
+
+These requests are rate limited per API key in fixed one-hour windows.
 
 | API | Limit |
 | --- | --- |
@@ -14,7 +20,7 @@ Requests are rate limited per API key in fixed one-hour windows.
 | Create withdrawal | 50 requests / hour |
 | Add or deduct customer balance | 100 requests / hour |
 
-## Headers
+### Store and Payments API headers
 
 Rate-limited responses include headers describing the current window:
 

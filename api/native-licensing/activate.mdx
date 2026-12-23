@@ -1,0 +1,61 @@
+---
+title: "Activate a license"
+description: "Register one installation when the buyer enters a license key."
+icon: "key-round"
+---
+
+`POST /api/native-licenses/devices/activate`
+
+Call this once per installation. Retrying an activation with the same device ID succeeds without using another slot, even when all slots are full. Use [Validate a license](/api/native-licensing/validate) on later launches.
+
+## Request
+
+Send JSON without an `Authorization` header. The buyer’s license key goes in the body. All three strings are required.
+
+| Field | Value |
+| --- | --- |
+| `product_id` | The product UUID from **Quick actions → Copy product ID**. |
+| `license_key` | A case-sensitive Paysum key starting with `pys_lic_` followed by 32 letters, digits, hyphens or underscores. |
+| `device_id` | A stable, random installation ID of 8–128 ASCII letters, digits, hyphens or underscores. |
+
+Replace the sample values before running this request. The fictional key returns `invalid`.
+
+```bash
+curl --request POST https://paysum.io/api/native-licenses/devices/activate \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "product_id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
+    "license_key": "pys_lic_0123456789abcdef0123456789abcdef",
+    "device_id": "a31e8b34-8df0-479b-b799-6e9a1d0ca713"
+  }'
+```
+
+## Response
+
+Grant access only when `status` is `active`. The total device allowance is `max_devices`. The expiry is an ISO 8601 timestamp or `null` for no expiry.
+
+```json
+{ "status": "active", "expires_at": null, "max_devices": 2 }
+```
+
+HTTP 200 also covers these results. Read `status` even when the HTTP request succeeds.
+
+| Status | Meaning |
+| --- | --- |
+| `device_limit` | All slots are in use. [Deactivate a license](/api/native-licensing/deactivate) on an old device, then retry. |
+| `invalid` | The key is unknown, belongs to another product, was revoked or is tied to a refunded order. |
+| `expired` | The license term has ended. |
+
+```json
+{ "status": "device_limit" }
+```
+
+## Request errors
+
+| HTTP status | What to do |
+| --- | --- |
+| `400` | Check the JSON, required fields and their formats. |
+| `413` | Reduce the request body to 128 KiB or less. |
+| `429` | Wait for the number of seconds in `Retry-After`. All three device endpoints share 180 requests per minute per IP address. |
+
+See [Native Licensing](/native-licensing) for setup and the full device lifecycle. [Download the OpenAPI specification](https://paysum.io/openapi.json).

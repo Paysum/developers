@@ -4,7 +4,9 @@ description: "HTTP status codes and error bodies returned by the API."
 icon: "circle-alert"
 ---
 
-Errors use conventional HTTP status codes and a consistent body: a machine-readable `error` code and a human-readable `message`. Some errors add context fields such as `retry_after`.
+For [Native Licensing](/native-licensing), check `status` on HTTP 200, including for invalid or expired licenses. Request errors include `error` and `message` text and may include a `requestId`. Use the HTTP status to handle those errors.
+
+Store and Payments API errors include a machine-readable `error` code and a human-readable `message`. Some errors add context fields such as `retry_after`.
 
 ```json
 {
@@ -13,7 +15,7 @@ Errors use conventional HTTP status codes and a consistent body: a machine-reada
 }
 ```
 
-## Common codes
+## Store and Payments API codes
 
 | Code | Status | Meaning |
 | --- | --- | --- |
