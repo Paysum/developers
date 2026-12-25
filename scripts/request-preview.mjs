@@ -14,13 +14,14 @@ const node = (name, text, cls) => {
 }
 function action(text, fn, cls) {
   const b = node('button', t(text),cls)
+  b.dataset.previewLabel = text
   b.type = 'button'
   b.addEventListener('click', fn)
   return b
 }
 function menu(options,label) {
   const select = node('select')
-  select.setAttribute('aria-label',t(label))
+  select.dataset.previewAria = label
   for (const value of options) select.add(new Option(value,value))
   return select
 }
@@ -94,8 +95,13 @@ function sync() {
   const article=document.querySelector('#content')
   const embed=path==='/embed', webhook=path==='/webhooks', all=path==='/api'
   const initial=routes[path] || (all || path==='/quickstart' ? checkout : null)
-  const key=path+'|'+locale
-  if (mounted?.key===key && article?.contains(mounted.root)) return
+  if (mounted?.path===path && article?.contains(mounted.root)) {
+    if (mounted.locale!==locale) {
+      mounted.locale=locale
+      mounted.relabel()
+    }
+    return
+  }
   mounted?.cancel.abort()
   mounted?.root.remove()
   mounted=null
@@ -104,9 +110,27 @@ function sync() {
   root.id=mountId
   root.translate=false
   const cancel=new AbortController()
-  mounted={root,key,cancel}
+  // The language bundle can finish loading after the visitor starts editing.
+  // Keep the textarea, caret, selected operation and response status intact.
+  let edited=false
+  function label(name, key, cls) {
+    const element=node(name,key,cls)
+    element.dataset.previewLabel=key
+    return element
+  }
+  function relabel() {
+    for (const element of root.querySelectorAll('[data-preview-label]')) {
+      const value=t(element.dataset.previewLabel)
+      if (element.firstChild?.nodeType===Node.TEXT_NODE) element.firstChild.data=value
+    }
+    for (const element of root.querySelectorAll('[data-preview-aria]')) {
+      element.setAttribute('aria-label',t(element.dataset.previewAria))
+    }
+    if (embed && !edited && document.activeElement!==input && root.isConnected) load()
+  }
+  mounted={root,path,locale,cancel,relabel}
   const head=node('div',undefined,'ps-try-row')
-  head.append(node('strong',t(embed?'Checkout embed':webhook?'Webhooks':'Request preview')))
+  head.append(label('strong',embed?'Checkout embed':webhook?'Webhooks':'Request preview'))
   const reset=action('Use example',load)
   head.append(reset)
   const input=node('textarea')
@@ -114,14 +138,14 @@ function sync() {
   input.dir='ltr'
   input.autocomplete='off'
   input.spellcheck=false
-  input.setAttribute('aria-label',t('Edit JSON'))
+  input.dataset.previewAria='Edit JSON'
   input.setAttribute('data-ph-no-capture','')
   input.maxLength=65536
-  const hint=node('p',t('Local demo. No live requests. Use sample data, never secrets.'),'ps-try-note')
+  const hint=label('p','Local demo. No live requests. Use sample data, never secrets.','ps-try-note')
   const selector=menu(Object.keys(webhook?events:operations),webhook?'Webhooks':'Request')
   selector.dir='ltr'
   if (initial) selector.value=initial
-  const error=node('p',t('Check the JSON and required fields.'),'ps-try-error')
+  const error=label('p','Check the JSON and required fields.','ps-try-error')
   error.setAttribute('role','alert')
   const output=node('pre'), response=node('pre'), code=node('code'), result=node('code')
   output.dir=response.dir='ltr'
@@ -138,10 +162,10 @@ function sync() {
   const open=action('Preview checkout',()=>displayDemo(preview,open,cancel.signal),'ps-try-main')
   bar.append(node('strong',embed?'HTML':webhook?'JSON':'cURL'),copy,open)
   const detail=node('details')
-  const summary=node('summary',t('Example response'))
+  const summary=label('summary','Example response')
   const statuses=menu([],'Example response')
   detail.append(summary,statuses,response)
-  const form=node('label',t('Edit JSON'))
+  const form=label('label','Edit JSON')
   form.append(input)
   root.append(head,hint)
   if(all||webhook)root.append(selector)
@@ -174,6 +198,7 @@ function sync() {
     }
   }
   function load() {
+    edited=false
     const op=operations[selector.value]
     const sample=embed?{store:'your-store',product:'demo-product',label:t('Buy now'),name:'Creative toolkit',price:29,quantity:1,color:'#225eff'}:
       webhook?events[selector.value]:op.sample
@@ -184,9 +209,10 @@ function sync() {
     if(op)for(const status of Object.keys(op.responses))statuses.add(new Option('HTTP '+status,status))
     show()
   }
-  input.addEventListener('input',show)
+  input.addEventListener('input',()=>{edited=true;show()})
   selector.addEventListener('change',load)
   statuses.addEventListener('change',show)
+  relabel()
   load()
   const anchor=article.querySelector(':scope > p') || article.firstElementChild
   if(anchor)anchor.after(root)
