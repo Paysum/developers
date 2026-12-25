@@ -1,7 +1,7 @@
 ---
 title: "Webhooks"
 description: "Receive checkout, payment and subscription events for your store."
-icon: "zap"
+icon: "/images/lunicons/lightning.svg"
 ---
 
 Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **HTTPS endpoints** → **New webhook**. Enter a public HTTPS URL, select events and save. This applies to every checkout in this store.
@@ -51,7 +51,7 @@ Open **Developers → Webhook logs** to see each delivery's result, HTTP status,
 
 The body contains `event`, `data`, and `created`. The `data` object describes the event. Checkout events include `data.line_items[].variant_id`. This is the ID of the selected product variant, or `null` for items without a variant, including custom checkout items.
 
-<Accordion title="Edit JSON" icon="pen-to-square">
+<Accordion title="Edit JSON" icon="/images/lunicons/pencil.svg">
   <div id="paysum-preview-editor" />
 </Accordion>
 

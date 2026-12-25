@@ -17,7 +17,7 @@ import MiniSearch from 'minisearch';
         role="combobox" aria-controls="paysum-search-results" aria-expanded="false" autocomplete="off">
       <button type="button" class="paysum-search-close" aria-label="Close search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+          stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18"/> <path d="M18 6L6 18"/></svg>
       </button>
     </div>
     <div role="status" class="paysum-search-status"></div>
@@ -212,9 +212,7 @@ import MiniSearch from 'minisearch';
     button.setAttribute('aria-haspopup', 'dialog');
     button.innerHTML = `
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>
-      </svg><span>Search...</span>`;
+        stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/> <path d="M8.1 10.22A3 3 0 0 1 10.22 8.1"/> <path d="M16 16L20 20"/></svg><span>Search...</span>`;
     const shortcut = document.createElement('kbd');
     shortcut.textContent = /Mac|iPad|iPhone/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
     shortcut.setAttribute('aria-hidden', 'true');
