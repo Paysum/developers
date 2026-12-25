@@ -177,6 +177,9 @@ function article(file) {
       case 'Step':
       case 'Accordion':
       case 'Tab':
+        // Only the interactive editor is browser-only. Keep its actual examples.
+        if (node.name === 'Accordion' && node.children.some(child => child.name === 'div' &&
+          child.attributes.some(attr => attr.name === 'id' && attr.value === 'paysum-preview-editor'))) return
         newline()
         emit('### ' + (node.name === 'Step' ? (index + 1) + '. ' : ''))
         link(attrs.href, () => text(attrs.title))
@@ -199,6 +202,8 @@ function article(file) {
       case 'AccordionGroup':
       case 'Steps':
       case 'Tabs':
+      case 'RequestExample':
+      case 'ResponseExample':
       case 'CodeGroup': return children(node)
       default: throw new Error('Unsupported tag ' + node.name + ' in ' + file)
     }

@@ -351,6 +351,7 @@
               "api/products/list-categories",
               "api/orders/list-orders",
               "api/orders/get-order",
+              "api/orders/create-order-event",
               "api/customers/list-customers",
               "api/customers/get-customer",
               "api/coupons/list-coupons",

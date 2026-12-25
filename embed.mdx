@@ -10,10 +10,30 @@ In **Catalog** → **Products**, open the product actions menu and select **Embe
   Open a demo checkout, try the HTML or JavaScript example, and see the events it emits. The demo does not charge you or create an order.
 </Card>
 
-```html
+<Accordion title="Preview checkout" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```html HTML
 <script src="https://paysum.io/embed.js" defer></script>
 <button type="button" data-product="PRODUCT_ID" data-store="your-store">Buy now</button>
 ```
+
+```html JavaScript
+<script src="https://paysum.io/embed.js" defer></script>
+<button type="button" id="buy">Buy now</button>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('buy').addEventListener('click', () => {
+      window.Paysum.open('PRODUCT_ID', { store: 'your-store', lang: 'en' })
+    })
+  })
+</script>
+```
+
+</RequestExample>
 
 ## Button attributes
 
@@ -44,18 +64,6 @@ Open **Settings** → **Checkout embed** to set the background, product summary,
 [Open the checkout playground](https://paysum.io/checkout-demo). Select **JavaScript**, then click **Buy now** to open the modal. The **Events** panel shows what the embed reports. Replace `PRODUCT_ID` and `your-store` with your own values when you copy the code.
 
 On your site, call `window.Paysum.open(productId, options)` after the script loads. Pass `store` if no matching embed button supplies the store slug.
-
-```html
-<script src="https://paysum.io/embed.js" defer></script>
-<button type="button" id="buy">Buy now</button>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('buy').addEventListener('click', () => {
-      window.Paysum.open('PRODUCT_ID', { store: 'your-store', lang: 'en' })
-    })
-  })
-</script>
-```
 
 Use `openBundle(bundleId, options)` for a bundle and `close()` to dismiss an open modal. Use `storeUrl` for a custom storefront origin, `lang` for the checkout language, and `checkoutPath` only if your checkout uses a path other than `/checkout`.
 

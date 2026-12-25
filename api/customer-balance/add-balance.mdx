@@ -6,6 +6,91 @@ icon: "wallet"
 
 `POST /api/customer-balance-api/customers/add-balance`
 
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://paysum.io/api/customer-balance-api/customers/add-balance' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "email": "jane@example.com",
+    "amount": 10,
+    "reason": "Referral reward"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://paysum.io/api/customer-balance-api/customers/add-balance", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "email": "jane@example.com",
+    "amount": 10,
+    "reason": "Referral reward"
+  })
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true,
+  "customer": {
+    "id": "6f1d3c2a-0b4e-4c8d-9a7f-2e5b1c0d9a8e",
+    "email": "jane@example.com",
+    "balance": 35
+  },
+  "transaction": {
+    "type": "credit",
+    "amount": 10,
+    "reason": "Referral reward"
+  }
+}
+```
+
+```json 400
+{
+  "error": "invalid_amount",
+  "message": "Amount must be a positive number"
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 409
+{
+  "error": "conflict",
+  "message": "Balance changed concurrently. Please retry."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 100 requests per hour.",
+  "retry_after": 1260
+}
+```
+
+</ResponseExample>
+
 Credits a customer’s store balance. Customers that do not exist yet are created.
 
 Permission: `customer_balance_api`
@@ -16,11 +101,3 @@ Permission: `customer_balance_api`
 | `amount` | body | number | yes | Positive amount to add. |
 | `reason` | body | string | no | Shown in the customer’s transaction history. |
 | `metadata` | body | object | no | Stored with the transaction. |
-
-```json
-{
-  "email": "jane@example.com",
-  "amount": 10,
-  "reason": "Referral reward"
-}
-```

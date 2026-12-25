@@ -6,6 +6,75 @@ icon: "ticket"
 
 `GET /api/store-api/coupons`
 
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://paysum.io/api/store-api/coupons?limit=10&offset=0&active=true' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://paysum.io/api/store-api/coupons?limit=10&offset=0&active=true", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "data": [
+    {
+      "id": "1aa49167-eabe-40c3-b89d-215a4e5f6c3a",
+      "code": "SPRING10",
+      "description": "Spring sale",
+      "discount_type": "percentage",
+      "discount_value": 10,
+      "min_purchase_amount": 0,
+      "max_discount_amount": null,
+      "usage_limit": 500,
+      "usage_count": 42,
+      "usage_limit_per_customer": 1,
+      "valid_from": null,
+      "valid_until": "2026-04-30T23:59:59.000Z",
+      "is_active": true,
+      "applies_to": null,
+      "created_at": "2026-03-01T10:00:00.000Z"
+    }
+  ],
+  "total": 1,
+  "limit": 20,
+  "offset": 0
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have coupons:read permission. Create a new key with this permission."
+}
+```
+
+</ResponseExample>
+
 Lists coupons, newest first.
 
 Permission: `coupons:read`

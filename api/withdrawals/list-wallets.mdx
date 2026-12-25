@@ -6,6 +6,65 @@ icon: "banknote"
 
 `GET /api/withdrawal-api/wallets`
 
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://paysum.io/api/withdrawal-api/wallets' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://paysum.io/api/withdrawal-api/wallets", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "wallets": [
+    {
+      "currency": "BTC",
+      "address": "bc1qexampleaddressxxxxxxxxxxxxxxxxxxxxxx",
+      "balance": 0.0123,
+      "pending_balance": 0,
+      "min_withdrawal": 0.0001
+    },
+    {
+      "currency": "LTC",
+      "address": "ltc1qexampleaddressxxxxxxxxxxxxxxxxxxxxx",
+      "balance": 1.5,
+      "pending_balance": 0.2,
+      "min_withdrawal": 0.001
+    }
+  ]
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have withdrawal_api permission. Create a new key with this permission."
+}
+```
+
+</ResponseExample>
+
 Lists the store’s active crypto wallets with their balances and minimum withdrawal amounts.
 
 Permission: `withdrawal_api`

@@ -51,7 +51,11 @@ Open **Developers → Webhook logs** to see each delivery's result, HTTP status,
 
 The body contains `event`, `data`, and `created`. The `data` object describes the event. Checkout events include `data.line_items[].variant_id`. This is the ID of the selected product variant, or `null` for items without a variant, including custom checkout items.
 
-<CodeGroup>
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
 
 ```json checkout.session.completed
 {
@@ -225,7 +229,7 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
 }
 ```
 
-</CodeGroup>
+</RequestExample>
 
 ## Verifying signatures
 

@@ -6,6 +6,98 @@ icon: "ticket"
 
 `POST /api/store-api/coupons`
 
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://paysum.io/api/store-api/coupons' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "code": "spring10",
+    "discount_type": "percentage",
+    "discount_value": 10,
+    "usage_limit": 500
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://paysum.io/api/store-api/coupons", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "code": "spring10",
+    "discount_type": "percentage",
+    "discount_value": 10,
+    "usage_limit": 500
+  })
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 201
+{
+  "coupon": {
+    "id": "1aa49167-eabe-40c3-b89d-215a4e5f6c3a",
+    "code": "SPRING10",
+    "description": "Spring sale",
+    "discount_type": "percentage",
+    "discount_value": 10,
+    "min_purchase_amount": 0,
+    "max_discount_amount": null,
+    "usage_limit": 500,
+    "usage_count": 42,
+    "usage_limit_per_customer": 1,
+    "valid_from": null,
+    "valid_until": "2026-04-30T23:59:59.000Z",
+    "is_active": true,
+    "applies_to": null,
+    "created_at": "2026-03-01T10:00:00.000Z"
+  }
+}
+```
+
+```json 400
+{
+  "error": "invalid_request",
+  "message": "discount_type must be percentage or fixed"
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have coupons:write permission. Create a new key with this permission."
+}
+```
+
+```json 409
+{
+  "error": "conflict",
+  "message": "A coupon with this code already exists"
+}
+```
+
+</ResponseExample>
+
 Creates a coupon. Codes are unique per store and stored uppercase.
 
 Permission: `coupons:write`
@@ -23,12 +115,3 @@ Permission: `coupons:write`
 | `valid_from` | body | string | no | ISO 8601 start time. |
 | `valid_until` | body | string | no | ISO 8601 end time. |
 | `is_active` | body | boolean | no | Accepted at checkout. |
-
-```json
-{
-  "code": "spring10",
-  "discount_type": "percentage",
-  "discount_value": 10,
-  "usage_limit": 500
-}
-```

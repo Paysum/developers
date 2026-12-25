@@ -1,10 +1,10 @@
+import { origin, json, plain, request, markup } from './preview-format.mjs'
+
 // Render sample data only. Do not evaluate user markup, request credentials,
 // or call merchant endpoints. The only frame is the first-party demo checkout.
 const { routes, operations, events } = PREVIEW_DATA
 const mountId = 'paysum-request-preview'
-const origin = 'https://paysum.io'
 const checkout = 'POST /api/checkout-api/sessions'
-const json = value => JSON.stringify(value, null, 2)
 const t = key => window.paysumLanguage?.text(key) || key
 const node = (name, text, cls) => {
   const n = document.createElement(name)
@@ -24,30 +24,6 @@ function menu(options,label) {
   select.dataset.previewAria = label
   for (const value of options) select.add(new Option(value,value))
   return select
-}
-const quote = value => "'" + value.replaceAll("'", "'\"'\"'") + "'"
-const plain = value => !!value && typeof value === 'object' && !Array.isArray(value)
-function request(op, input) {
-  const path = op.path.replace(/{(\w+)}/g, (_, key) => {
-    const value = input.path?.[key]
-    if (typeof value !== 'string' || !value || value==='.' || value==='..') throw Error()
-    return encodeURIComponent(value)
-  })
-  const query = new URLSearchParams(Object.entries(input.query || {}).filter(([,v])=>v!==null&&v!==''))
-  const url = origin+path+(query.size?'?'+query:'')
-  const args = ['curl -X '+op.method+' '+quote(url)]
-  if (op.auth) args.push("-H 'Authorization: Bearer YOUR_STORE_API_KEY'")
-  if (op.sample.body) {
-    if (!plain(input.body)) throw Error()
-    args.push("-H 'Content-Type: application/json'", '--data '+quote(json(input.body)))
-  }
-  return args.join(' ' + String.fromCharCode(92) + '\n  ')
-}
-function markup(data) {
-  const kind = data.bundle ? 'bundle' : 'product'
-  for (const v of [data[kind],data.store]) if (typeof v!=='string' || !/^[a-zA-Z0-9_-]{1,120}$/.test(v)) throw Error()
-  const label = String(data.label || 'Buy now').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-  return '<script src="'+origin+'/embed.js" defer></script>\n<button type="button" data-'+kind+'="'+data[kind]+'" data-store="'+data.store+'">'+label+'</button>'
 }
 function demoData(data, embed) {
   const list = embed ? [data] : data.body?.line_items || data.body?.product_ids
@@ -92,7 +68,7 @@ let mounted
 function sync() {
   const locale=window.paysumLanguage?.code||'en'
   const path=location.pathname.replace(/^\/[a-z]{2}(?:-[a-z]{2,4})?(?=\/)/i,p=>p==='/api'?p:'').replace(/\/$/,'')
-  const article=document.querySelector('#content')
+  const article=document.querySelector('#content #paysum-preview-editor')
   const embed=path==='/embed', webhook=path==='/webhooks', all=path==='/api'
   const initial=routes[path] || (all || path==='/quickstart' ? checkout : null)
   if (mounted?.path===path && article?.contains(mounted.root)) {
@@ -169,14 +145,17 @@ function sync() {
   form.append(input)
   root.append(head,hint)
   if(all||webhook)root.append(selector)
-  root.append(form,error,bar,output,detail)
+  root.append(form,error,bar,output)
+  // The reference page already has Mintlify's HTTP status tabs. Only the
+  // multi-operation sandbox needs to change its own response on selection.
+  if(all)root.append(detail)
   function show() {
     const op=operations[selector.value]
     const demo=embed || selector.value===checkout
     error.hidden=true
     open.hidden=!demo
     open.disabled=copy.disabled=false
-    detail.hidden=embed||webhook
+    detail.hidden=!all
     try {
       const data=JSON.parse(input.value)
       if(!plain(data))throw Error()
@@ -214,9 +193,7 @@ function sync() {
   statuses.addEventListener('change',show)
   relabel()
   load()
-  const anchor=article.querySelector(':scope > p') || article.firstElementChild
-  if(anchor)anchor.after(root)
-  else article.append(root)
+  article.append(root)
 }
 let scheduled=false
 function refresh(){

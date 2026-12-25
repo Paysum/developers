@@ -6,6 +6,71 @@ icon: "key-round"
 
 `POST /api/native-licenses/devices/deactivate`
 
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://paysum.io/api/native-licenses/devices/deactivate' \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "product_id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
+    "license_key": "pys_lic_0123456789abcdef0123456789abcdef",
+    "device_id": "a31e8b34-8df0-479b-b799-6e9a1d0ca713"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://paysum.io/api/native-licenses/devices/deactivate", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "product_id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
+    "license_key": "pys_lic_0123456789abcdef0123456789abcdef",
+    "device_id": "a31e8b34-8df0-479b-b799-6e9a1d0ca713"
+  })
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "status": "deactivated"
+}
+```
+
+```json 400
+{
+  "error": "Send a product ID, license key, and opaque device ID.",
+  "message": "Send a product ID, license key, and opaque device ID."
+}
+```
+
+```json 413
+{
+  "error": "Request body too large",
+  "message": "Request body too large"
+}
+```
+
+```json 429
+{
+  "error": "Too many attempts. Please try again later.",
+  "message": "Too many attempts. Please try again later."
+}
+```
+
+</ResponseExample>
+
 Call this on the old installation before deleting its saved ID. Other installations keep working. The buyer can [activate the license](/api/native-licensing/activate) on a new device. To revoke the entire key, use the product editor.
 
 ## Request
@@ -20,23 +85,9 @@ Send JSON without an `Authorization` header. The buyer’s license key goes in t
 
 Replace the sample values before running this request. The fictional key returns `invalid`.
 
-```bash
-curl --request POST https://paysum.io/api/native-licenses/devices/deactivate \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "product_id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
-    "license_key": "pys_lic_0123456789abcdef0123456789abcdef",
-    "device_id": "a31e8b34-8df0-479b-b799-6e9a1d0ca713"
-  }'
-```
-
 ## Response
 
 A valid unexpired key returns `deactivated` even if the device was already removed. Repeating the request cannot free a second slot.
-
-```json
-{ "status": "deactivated" }
-```
 
 HTTP 200 also covers these results. Read `status` even when the HTTP request succeeds.
 

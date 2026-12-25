@@ -6,6 +6,81 @@ icon: "palette"
 
 `PUT /api/store-api/theme/files`
 
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PUT 'https://paysum.io/api/store-api/theme/files' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "files": [
+      {
+        "path": "assets/locales/fr.json",
+        "content": "{\"storefront\":{\"text\":{\"Home\":\"Accueil\"},\"pages\":{\"/\":{\"title\":\"Ma boutique\"}}}}"
+      }
+    ]
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://paysum.io/api/store-api/theme/files", {
+  method: "PUT",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "files": [
+      {
+        "path": "assets/locales/fr.json",
+        "content": "{\"storefront\":{\"text\":{\"Home\":\"Accueil\"},\"pages\":{\"/\":{\"title\":\"Ma boutique\"}}}}"
+      }
+    ]
+  })
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "saved": 1,
+  "deleted": 1,
+  "seeded": 0
+}
+```
+
+```json 400
+{
+  "error": "invalid_request",
+  "message": "Provide files to write or paths to delete"
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have themes:write permission. Create a new key with this permission."
+}
+```
+
+</ResponseExample>
+
 Creates or replaces draft files and deletes others in one request. Drafts are not live until you publish. On a store without drafts, the current theme is copied in first, so writing one file never leaves a one-file project.
 
 Permission: `themes:write`
