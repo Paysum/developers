@@ -430,12 +430,11 @@
     if (checkButton && docs) docsButton()
   })
 
-  const flags = languages.map(language => language.flag).sort()
+  const flagUrl = item => 'https://paysum.io/flags/' + item.flag + '.svg?v=2'
   function flag(item) {
     const img = document.createElement('img')
-    img.src = docs ? '/en/_paysum/flags/languages-v1.webp' : '/flags/languages-v1.webp'
+    img.src = flagUrl(item)
     img.dataset.country = item.flag
-    img.style.objectPosition = 'center ' + (flags.indexOf(item.flag) * 100 / (flags.length - 1)) + '%'
     img.width = 20
     img.height = 15
     img.alt = ''
@@ -592,7 +591,7 @@
   function installStyles() {
     const styles = document.createElement('style')
     styles.textContent = `
-      .ps-language-flag { display:inline-block; flex:none; width:20px; height:15px; border-radius:3px; object-fit:cover; outline:1px solid #80808033; outline-offset:-1px }
+      .ps-language-flag { display:inline-block; flex:none; width:20px; height:15px; border-radius:2px; object-fit:contain; box-shadow:0 0 0 1px #8080802e }
       .ps-language-trigger { display:flex; align-items:center; gap:8px; width:fit-content; padding:7px 10px; margin:10px auto; font:inherit; font-size:14px; line-height:20px; font-weight:500; min-height:36px; border-radius:8px; color:inherit; border:1px solid #8885; cursor:pointer; background:transparent }
       .ps-language-trigger:hover { background:#8881 }
       .ps-language-trigger:focus-visible { outline:2px solid #548bfa; outline-offset:2px }
