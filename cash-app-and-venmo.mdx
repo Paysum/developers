@@ -1,45 +1,49 @@
 ---
 title: "Cash App and Venmo"
-description: "Configure receipt verification and check the exact payment instructions buyers receive."
+description: "For direct Cash App and Venmo transfers, check the payment in your app and confirm it in Orders. No email forwarding is needed."
 icon: "https://paysum.io/docs-icons/sidebar/brand-cashapp-glyph.png"
 ---
 
 <Frame caption="Cash App connection dialog (sample store).">
-  <img className="block dark:hidden" src="/images/guides/payments/cash-app-connect.webp" alt="Cash App connection dialog" width="1216" height="736" loading="eager" />
-  <img className="hidden dark:block" src="/images/guides/payments/cash-app-connect.dark.webp" alt="Cash App connection dialog" width="1216" height="736" loading="lazy" />
+  <img className="block dark:hidden" src="/images/guides/payments/cash-app-connect.webp" alt="Cash App connection dialog" width="1216" height="1008" loading="eager" />
+  <img className="hidden dark:block" src="/images/guides/payments/cash-app-connect.dark.webp" alt="Cash App connection dialog" width="1216" height="1008" loading="lazy" />
 </Frame>
 
-<Icon src="/images/brands/cashapp-glyph.svg" size={24} /> <Icon src="/images/brands/venmo-glyph.svg" size={24} />
+For direct Cash App and Venmo transfers, check the payment in your app and confirm it in Orders. No email forwarding is needed.
+
+[Cash App](https://dashboard.paysum.io/payments?modal=payment-cashapp) · [Venmo](https://dashboard.paysum.io/payments?modal=payment-venmo)
 
 ## Set it up
 
 <Steps>
-  <Step title="Configure the method">
-    Open Cash App or Venmo in Payments → Payment methods and add the receiving account details requested there.
+  <Step title="Add your receiving account">
+    In Payments → Payment methods → Add method → Other methods, select Cash App or Venmo. Copy your $cashtag or @username from the app. Paste it in Paysum and choose Turn on.
   </Step>
-  <Step title="Set up receipt forwarding">
-    Follow the method’s forwarding guide for the mailbox receiving payment receipts. Copy the current forwarding address from the dashboard.
+  <Step title="Check the buyer’s instructions">
+    Buyers see the recipient, amount and required payment note at checkout. They must include the note with their transfer.
   </Step>
-  <Step title="Confirm forwarding works">
-    Finish the email provider’s confirmation steps. Merely adding a destination may not enable forwarding.
+  <Step title="Match the transfer">
+    Open Sales → Orders and select the pending order. In the receiving app, check that the transfer is complete and the amount and note match the order. A screenshot alone is not proof of payment.
   </Step>
-  <Step title="Test the whole flow">
-    Make a controlled purchase, follow its payment instructions, and check that the receipt is matched to the correct order.
+  <Step title="Release the order once">
+    If everything matches, choose Confirm payment → Confirm and deliver. Otherwise, keep the order pending.
   </Step>
 </Steps>
 
-## Match the requested payment
+## Gmail is waiting for verification
 
-The amount, recipient, and reference shown on the payment page help identify an order. An unrelated receipt or a screenshot is not the same as a confirmed matching payment.
+Gmail sends the verification to the forwarding address. Paysum doesn’t use forwarded receipts for these transfers. Remove only the pending Paysum address and any filters you created for Paysum receipts.
 
-## Forwarding accounts
+[Gmail settings](https://support.google.com/mail/answer/10957)
 
-Use the mailbox that actually receives receipts for the connected receiving account. Avoid rules that forward unrelated personal mail. Recheck the setup after changing an email account or payment handle.
+## Automatic confirmation with Cash App Pay
 
-## If something does not work
+If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery. Transfers sent directly to your $cashtag still need manual confirmation.
 
-<Note title="What to check">
-  If payments are not matched, inspect the original receipt, forwarding status, receiving account, amount, and reference. Do not keep sending extra payments to force a match.
+[Connect Square](/square)
+
+<Note>
+  Already paid? Do not send another transfer. Give the seller your order ID privately so they can check the transfer in the receiving account.
 </Note>
 
 Still stuck? [Contact support](https://docs.paysum.io/support) with the store, the page, and any order or request reference.

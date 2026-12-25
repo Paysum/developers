@@ -10,9 +10,17 @@ Customers choose **MoneyMotion** at checkout and complete payment on MoneyMotion
 
 1. Open **Payments → Add method → Card payments → [MoneyMotion](https://dashboard.paysum.io/payments?modal=payment-moneymotion)** in the Paysum dashboard.
 2. Select the environment. Use **Sandbox** on a separate test store with sample products. A successful sandbox payment can trigger real delivery actions.
-3. In the corresponding MoneyMotion dashboard, open **Development → API Keys**. Create a key with access to list, create and read checkout sessions. Paste the key into Paysum without a Bearer prefix.
+3. In the corresponding MoneyMotion dashboard, open **Development → API Keys**. Copy your store API key, paste it in Paysum and select Continue. The webhook signing secret goes in the next step.
 4. Copy the webhook URL displayed in Paysum. In MoneyMotion, open **Webhooks**, create an endpoint with that URL and select `checkout_session:complete` and `checkout_session:expired`.
-5. Paste the webhook signing secret into Paysum, save and enable the method.
+5. Paste that webhook’s signing secret in Paysum and choose **Connect**.
+
+## If the connection check fails
+
+Production and sandbox have separate keys and webhooks. Switching environments clears both fields.
+
+- If MoneyMotion rejects the key, check the store and environment. Copy a new key from Development → API Keys.
+- If MoneyMotion denies access to checkout history, you can select **Verify with an unpaid checkout and connect**. Paysum creates and checks one unpaid $1.00 USD checkout in the selected environment. Nobody is charged. No order is placed or delivered.
+- If the connection stays blocked, contact Paysum support with the store name, environment and time of the attempt. Keep both secrets private.
 
 ## Test checkout
 
