@@ -1,10 +1,10 @@
 ---
 title: "Move to API v1"
-description: "Existing URLs and API keys still work. You can switch one request at a time."
+description: "All API users must migrate to v1 before February 1, 2027. Legacy API URLs will stop working that day."
 icon: "arrow-right-arrow-left"
 ---
 
-Existing URLs and API keys still work. You can switch one request at a time.
+All API users must migrate to v1 before February 1, 2027. Legacy API URLs will stop working that day.
 
 ## Base URL
 
@@ -37,6 +37,10 @@ curl 'https://paysum.io/api/store-api/store' \
 </CodeGroup>
 
 Test a read request first. Send each write to only one URL. Keep your webhook settings and signing secrets unchanged.
+
+## Prompt for a coding agent
+
+Migrate this project to Paysum API v1 before February 1, 2027. Check the code, configuration, scripts and tests for legacy URLs. Preserve methods, parameters, request bodies, authentication, idempotency keys and webhook settings. Never expose secrets or send live writes. Test with mocks and report changes, remaining legacy calls and deployment steps. Follow this guide. `https://docs.paysum.io/api/migration`
 
 ## Request
 
