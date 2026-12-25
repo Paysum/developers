@@ -24,7 +24,7 @@ Use the switch on each popup to turn it on or off.
 
 ## Public sales feed
 
-When you activate **Recent purchase**, you also publish a data feed at `/api/store-popups/store/{store_id}/sales`. Use your store ID and your storefront domain. The feed includes only active product names and sale times rounded to the hour. It does not include buyer details, amounts, order IDs or payment methods.
+When you activate **Recent purchase**, you also publish a data feed at `/api/v1/app/store-popups/store/{store_id}/sales`. Use your store ID and your storefront domain. The feed includes only active product names and sale times rounded to the hour. It does not include buyer details, amounts, order IDs or payment methods.
 
 The feed shows up to 12 entries from the past 24 hours. It uses live Stripe card payments verified after release and confirmed Paysum Crypto orders. It does not include bundle-only orders, free orders, refunded orders, test payments, or imported sales. Turn off all **Recent purchase** popups to stop sharing the feed. This does not post to Discord.
 
