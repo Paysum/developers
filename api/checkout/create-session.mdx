@@ -138,3 +138,5 @@ Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **H
 Redirect the buyer to `url`. Save the session `id` with your order so your server can [look up the session](/api/checkout/get-session) later. A new session has `status: "pending"`; creating it does not confirm payment.
 
 For custom `line_items`, fulfill the order only after you receive and verify the `checkout.session.completed` [webhook](/webhooks). For `product_ids`, Paysum uses the catalog prices and delivery settings.
+
+Digital subscriptions require Stripe and one catalog item with quantity 1. The variant interval overrides the product interval. Stripe Tax, coupons and gift cards are unavailable. Custom items are one-time purchases.

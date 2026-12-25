@@ -104,7 +104,7 @@ const quickstart = await readFile('quickstart.mdx','utf8')
 const checkout = panels(operations['POST /v1/checkout/sessions'])
 updates.set('quickstart.mdx',quickstart.replace(generated,()=>checkout))
 const webhook = await readFile('webhooks.mdx','utf8')
-// Use title tabs. The language dropdown labels all seven payloads as JSON.
+// Use title tabs. The language dropdown labels every payload as JSON.
 const payloads = Object.entries(events).map(([name,value])=>block('json',name,json(value)))
 updates.set('webhooks.mdx',webhook.replace(/<RequestExample>[\s\S]*?<\/RequestExample>/,
   ()=>panel('RequestExample',payloads)))

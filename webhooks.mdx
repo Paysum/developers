@@ -14,7 +14,9 @@ Omit `webhook_url` when you [create a checkout session](/api/checkout/create-ses
 | `checkout.session.cancelled` | The session was cancelled. |
 | `checkout.session.expired` | Paysum detects that the session expired without payment. Do not expect it at the exact expiry time. |
 | `payment.failed` | A payment attempt failed. The buyer can retry. |
+| `payment.refunded` | Paysum confirmed a partial or full refund. |
 | `subscription.started` | A store subscription became active or entered a trial. |
+| `subscription.renewed` | Stripe confirmed a paid renewal. |
 | `subscription.failed` | An invoice payment failed. The subscription may recover. |
 | `subscription.ended` | The subscription ended. Scheduling cancellation does not trigger this event. |
 
@@ -33,9 +35,24 @@ customer.subscription.deleted
 invoice.payment_failed
 invoice.paid
 charge.refunded
+refund.updated
 ```
 
 A failed subscription payment can trigger both `subscription.failed` and `payment.failed`. Match `invoice_id` and `attempt_count`.
+
+## Discord purchases and role changes
+
+Select the new events on your HTTPS endpoint. Direct callbacks and Discord alerts exclude these events.
+
+- [Discord settings](/discord-roles) — Require a Discord connection at checkout if every buyer needs a role.
+- `data.discord_user_id` — Verified Discord ID as a string. If missing, never infer it from email or metadata.
+- `checkout_session_id` — For bot links, keep the intended member and server even if someone else pays.
+- `checkout.session.completed` — Storefront purchases have a null session ID. Use the order ID, verified member and configured server.
+- `product_id`, `variant_id` — Match catalog items by product and optional variant.
+- `subscription.started` — Grant access once. The first payment can also trigger a checkout event.
+- `subscription.renewed` — Deduplicate by invoice and update the access expiry.
+- `payment.refunded` — Keep the highest refunded total per order. A refund does not cancel a subscription.
+- `is_full_refund` — Keep access on partial refunds.
 
 ## Responding to a webhook
 
@@ -49,7 +66,7 @@ Open **Developers → Webhook logs** to see each delivery's result, HTTP status,
 
 ## Payload
 
-The body contains `event`, `data`, and `created`. The `data` object describes the event. Checkout events include `data.line_items[].variant_id`. This is the ID of the selected product variant, or `null` for items without a variant, including custom checkout items.
+The body contains `event`, `data`, and `created`. The `data` object describes the event. Checkout events include `data.line_items[].product_id` and `data.line_items[].variant_id`. This is the ID of the selected product variant, or `null` for items without a variant, including custom checkout items.
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -62,6 +79,10 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
   "event": "checkout.session.completed",
   "data": {
     "id": "cs_example",
+    "store_id": "store_example",
+    "order_id": "order_123",
+    "checkout_session_id": "cs_example",
+    "discord_user_id": "123456789012345678",
     "status": "completed",
     "total_amount": 80,
     "currency": "USD",
@@ -74,6 +95,7 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
         "price": 80,
         "quantity": 1,
         "description": null,
+        "product_id": "product_example",
         "variant_id": null
       }
     ],
@@ -89,6 +111,10 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
   "event": "checkout.session.cancelled",
   "data": {
     "id": "cs_example",
+    "store_id": "store_example",
+    "order_id": null,
+    "checkout_session_id": "cs_example",
+    "discord_user_id": null,
     "status": "cancelled",
     "total_amount": 80,
     "currency": "USD",
@@ -101,6 +127,7 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
         "price": 80,
         "quantity": 1,
         "description": null,
+        "product_id": "product_example",
         "variant_id": null
       }
     ],
@@ -115,6 +142,10 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
   "event": "checkout.session.expired",
   "data": {
     "id": "cs_example",
+    "store_id": "store_example",
+    "order_id": null,
+    "checkout_session_id": "cs_example",
+    "discord_user_id": null,
     "status": "expired",
     "total_amount": 80,
     "currency": "USD",
@@ -127,6 +158,7 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
         "price": 80,
         "quantity": 1,
         "description": null,
+        "product_id": "product_example",
         "variant_id": null
       }
     ],
@@ -147,7 +179,50 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
     "payment_method": "stripe",
     "total_amount": 80,
     "currency": "USD",
-    "customer_email": "buyer@example.com"
+    "customer_email": "buyer@example.com",
+    "discord_user_id": "123456789012345678",
+    "line_items": [
+      {
+        "name": "Pass",
+        "price": 80,
+        "quantity": 1,
+        "description": null,
+        "product_id": "product_example",
+        "variant_id": null
+      }
+    ]
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
+```json payment.refunded
+{
+  "event": "payment.refunded",
+  "data": {
+    "store_id": "store_example",
+    "order_id": "order_123",
+    "checkout_session_id": "cs_example",
+    "subscription_id": null,
+    "charge_id": "ch_example",
+    "payment_method": "stripe",
+    "original_amount": 80,
+    "total_refunded": 80,
+    "is_full_refund": true,
+    "currency": "USD",
+    "discord_user_id": "123456789012345678",
+    "customer_email": "buyer@example.com",
+    "line_items": [
+      {
+        "name": "Pass",
+        "price": 80,
+        "quantity": 1,
+        "description": null,
+        "product_id": "product_example",
+        "variant_id": null
+      }
+    ],
+    "refunded_at": "2026-12-25T10:00:00Z"
   },
   "created": "2026-12-25T10:00:00Z"
 }
@@ -162,6 +237,8 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
     "provider": "stripe",
     "status": "active",
     "customer_email": "buyer@example.com",
+    "discord_user_id": "123456789012345678",
+    "product_name": "Pass",
     "product_id": "product_example",
     "variant_id": null,
     "first_order_id": "order_123",
@@ -177,6 +254,35 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
 }
 ```
 
+```json subscription.renewed
+{
+  "event": "subscription.renewed",
+  "data": {
+    "id": "sub_example",
+    "store_id": "store_example",
+    "provider": "stripe",
+    "status": "active",
+    "customer_email": "buyer@example.com",
+    "discord_user_id": "123456789012345678",
+    "product_name": "Pass",
+    "product_id": "product_example",
+    "variant_id": null,
+    "first_order_id": "order_123",
+    "checkout_session_id": "cs_example",
+    "amount": 80,
+    "currency": "USD",
+    "billing_interval": "month",
+    "current_period_end": "2027-02-25T10:00:00Z",
+    "cancel_at_period_end": false,
+    "ended_at": null,
+    "order_id": "order_456",
+    "invoice_id": "in_example",
+    "paid_at": "2026-12-25T10:00:00Z"
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
 ```json subscription.failed
 {
   "event": "subscription.failed",
@@ -186,6 +292,8 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
     "provider": "stripe",
     "status": "past_due",
     "customer_email": "buyer@example.com",
+    "discord_user_id": "123456789012345678",
+    "product_name": "Pass",
     "product_id": "product_example",
     "variant_id": null,
     "first_order_id": "order_123",
@@ -214,6 +322,8 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
     "provider": "stripe",
     "status": "canceled",
     "customer_email": "buyer@example.com",
+    "discord_user_id": "123456789012345678",
+    "product_name": "Pass",
     "product_id": "product_example",
     "variant_id": null,
     "first_order_id": "order_123",
@@ -249,7 +359,7 @@ Always verify against the raw request body. Parsing the JSON and serializing it 
 
 ### With the Svix library
 
-Install the library with `npm install svix` or `pip install svix`. `verify` throws if the signature or timestamp is invalid, and returns the parsed payload if it is valid.
+Install the library with `npm install svix` or `pip install svix`. Verify the raw body before parsing the JSON.
 
 <CodeGroup>
 
@@ -264,7 +374,8 @@ const wh = new Webhook(process.env.PAYSUM_WEBHOOK_SECRET)
 app.post('/webhooks/paysum', express.raw({ type: 'application/json' }), (req, res) => {
   let event
   try {
-    event = wh.verify(req.body, req.headers)
+    wh.verify(req.body, req.headers)
+    event = JSON.parse(req.body.toString('utf8'))
   } catch {
     return res.status(400).send()
   }
@@ -275,6 +386,7 @@ app.post('/webhooks/paysum', express.raw({ type: 'application/json' }), (req, re
 ```
 
 ```python Python (Flask)
+import json
 import os
 from flask import Flask, request
 from svix.webhooks import Webhook, WebhookVerificationError
@@ -285,8 +397,10 @@ wh = Webhook(os.environ["PAYSUM_WEBHOOK_SECRET"])
 @app.post("/webhooks/paysum")
 def paysum_webhook():
     try:
-        event = wh.verify(request.get_data(), request.headers)
-    except WebhookVerificationError:
+        body = request.get_data()
+        wh.verify(body, request.headers)
+        event = json.loads(body)
+    except (WebhookVerificationError, ValueError):
         return "", 400
 
     # Handle event["event"] and event["data"] here.
