@@ -1,18 +1,39 @@
 ---
 title: "Webhooks"
-description: "Receive and verify signed checkout and withdrawal events."
+description: "Receive checkout, payment and subscription events for your store."
 icon: "zap"
 ---
 
-Pass a publicly reachable HTTPS `webhook_url` when you [create a checkout session](/api/checkout/create-session) or [request a withdrawal](/api/withdrawals/create-withdrawal). Paysum delivers webhooks through [Svix](https://www.svix.com), which follows the [Standard Webhooks](https://www.standardwebhooks.com) specification. Each event arrives as a JSON `POST` when the resource changes state.
+Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **HTTPS endpoints** → **New webhook**. Enter a public HTTPS URL, select events and save. This applies to every checkout in this store.
+
+Omit `webhook_url` when you [create a checkout session](/api/checkout/create-session). If you also supply a callback URL, both destinations receive checkout events.
 
 | Event | When Paysum sends it |
 | --- | --- |
 | `checkout.session.completed` | The buyer paid. |
 | `checkout.session.cancelled` | The session was cancelled. |
 | `checkout.session.expired` | Paysum detects that the session expired without payment. Do not expect it at the exact expiry time. |
-| `withdrawal.completed` | The payout was broadcast. The data includes `tx_hash`. |
-| `withdrawal.failed` | The payout could not be sent. |
+| `payment.failed` | A payment attempt failed. The buyer can retry. |
+| `subscription.started` | A store subscription became active or entered a trial. |
+| `subscription.failed` | An invoice payment failed. The subscription may recover. |
+| `subscription.ended` | The subscription ended. Scheduling cancellation does not trigger this event. |
+
+For Stripe, enable these events on the store’s Stripe webhook.
+
+```text
+checkout.session.completed
+checkout.session.async_payment_succeeded
+checkout.session.async_payment_failed
+payment_intent.payment_failed
+customer.subscription.created
+customer.subscription.updated
+customer.subscription.deleted
+invoice.payment_failed
+invoice.paid
+charge.refunded
+```
+
+A failed subscription payment can trigger both `subscription.failed` and `payment.failed`. Match `invoice_id` and `attempt_count`.
 
 ## Responding to a webhook
 
@@ -26,9 +47,11 @@ Open **Developers → Webhook logs** to see each delivery's result, HTTP status,
 
 ## Payload
 
-The body contains `event`, `data`, and `created`. The `data` object describes the session or withdrawal that changed. Checkout events include `data.line_items[].variant_id`. This is the ID of the selected product variant, or `null` for items without a variant, including custom checkout items.
+The body contains `event`, `data`, and `created`. The `data` object describes the event. Checkout events include `data.line_items[].variant_id`. This is the ID of the selected product variant, or `null` for items without a variant, including custom checkout items.
 
-```json
+<CodeGroup>
+
+```json checkout.session.completed
 {
   "event": "checkout.session.completed",
   "data": {
@@ -36,24 +59,175 @@ The body contains `event`, `data`, and `created`. The `data` object describes th
     "status": "completed",
     "total_amount": 80,
     "currency": "USD",
+    "customer_email": "buyer@example.com",
+    "payment_method": "stripe",
     "client_reference_id": "order-123",
     "line_items": [
       {
-        "name": "Pass - 1 month",
+        "name": "Pass",
         "price": 80,
         "quantity": 1,
         "description": null,
-        "variant_id": "variant_example"
+        "variant_id": null
       }
-    ]
+    ],
+    "metadata": {},
+    "completed_at": "2026-12-25T10:00:00Z"
   },
-  "created": "2026-03-04T18:30:01.000Z"
+  "created": "2026-12-25T10:00:00Z"
 }
 ```
 
+```json checkout.session.cancelled
+{
+  "event": "checkout.session.cancelled",
+  "data": {
+    "id": "cs_example",
+    "status": "cancelled",
+    "total_amount": 80,
+    "currency": "USD",
+    "customer_email": "buyer@example.com",
+    "payment_method": null,
+    "client_reference_id": "order-123",
+    "line_items": [
+      {
+        "name": "Pass",
+        "price": 80,
+        "quantity": 1,
+        "description": null,
+        "variant_id": null
+      }
+    ],
+    "metadata": {}
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
+```json checkout.session.expired
+{
+  "event": "checkout.session.expired",
+  "data": {
+    "id": "cs_example",
+    "status": "expired",
+    "total_amount": 80,
+    "currency": "USD",
+    "customer_email": "buyer@example.com",
+    "payment_method": null,
+    "client_reference_id": "order-123",
+    "line_items": [
+      {
+        "name": "Pass",
+        "price": 80,
+        "quantity": 1,
+        "description": null,
+        "variant_id": null
+      }
+    ],
+    "metadata": {}
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
+```json payment.failed
+{
+  "event": "payment.failed",
+  "data": {
+    "store_id": "store_example",
+    "status": "failed",
+    "order_id": "order_123",
+    "checkout_session_id": "cs_example",
+    "payment_method": "stripe",
+    "total_amount": 80,
+    "currency": "USD",
+    "customer_email": "buyer@example.com"
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
+```json subscription.started
+{
+  "event": "subscription.started",
+  "data": {
+    "id": "sub_example",
+    "store_id": "store_example",
+    "provider": "stripe",
+    "status": "active",
+    "customer_email": "buyer@example.com",
+    "product_id": "product_example",
+    "variant_id": null,
+    "first_order_id": "order_123",
+    "checkout_session_id": "cs_example",
+    "amount": 80,
+    "currency": "USD",
+    "billing_interval": "month",
+    "current_period_end": "2027-01-25T10:00:00Z",
+    "cancel_at_period_end": false,
+    "ended_at": null
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
+```json subscription.failed
+{
+  "event": "subscription.failed",
+  "data": {
+    "id": "sub_example",
+    "store_id": "store_example",
+    "provider": "stripe",
+    "status": "past_due",
+    "customer_email": "buyer@example.com",
+    "product_id": "product_example",
+    "variant_id": null,
+    "first_order_id": "order_123",
+    "checkout_session_id": "cs_example",
+    "amount": 80,
+    "currency": "USD",
+    "billing_interval": "month",
+    "current_period_end": "2027-01-25T10:00:00Z",
+    "cancel_at_period_end": false,
+    "ended_at": null,
+    "invoice_id": "in_example",
+    "amount_due": 80,
+    "attempt_count": 1,
+    "next_payment_attempt": "2026-12-26T10:00:00Z"
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
+```json subscription.ended
+{
+  "event": "subscription.ended",
+  "data": {
+    "id": "sub_example",
+    "store_id": "store_example",
+    "provider": "stripe",
+    "status": "canceled",
+    "customer_email": "buyer@example.com",
+    "product_id": "product_example",
+    "variant_id": null,
+    "first_order_id": "order_123",
+    "checkout_session_id": "cs_example",
+    "amount": 80,
+    "currency": "USD",
+    "billing_interval": "month",
+    "current_period_end": "2027-01-25T10:00:00Z",
+    "cancel_at_period_end": false,
+    "ended_at": "2026-12-25T10:00:00Z"
+  },
+  "created": "2026-12-25T10:00:00Z"
+}
+```
+
+</CodeGroup>
+
 ## Verifying signatures
 
-Find your store's **Webhook signing secret** under **Developers** → **API keys**. It starts with `whsec_`. Keep it on your server.
+Copy the signing secret from the saved HTTPS endpoint. Verify the raw body with Svix. Keep the secret on your server.
 
 Every webhook includes three headers:
 
@@ -177,5 +351,32 @@ If your endpoint is behind a firewall or NAT, allow webhook traffic from these a
 | US | `44.228.126.217`, `50.112.21.217`, `52.24.126.164`, `54.148.139.208` | `2600:1f24:64:8000::/56` |
 | US East | `54.164.207.221`, `54.90.7.123` | `2600:1f28:37:4000::/56` |
 | EU | `52.215.16.239`, `54.216.8.72`, `63.33.109.123` | `2a05:d028:17:8000::/56` |
+
+## Direct callbacks
+
+For a single checkout or withdrawal, set `webhook_url`. Direct callbacks use the secret under **Developers** → **API keys** and the `x-webhook-signature` header. Svix retries and logs apply only to store endpoints.
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+export function verifyDirect(rawBody, header, secret) {
+  const [stamp, ...entries] = (header ?? '').split(',')
+  const timestamp = /^t=(\d+)$/.exec(stamp)?.[1]
+  if (!secret || !timestamp || Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false
+  const expected = createHmac('sha256', secret).update(timestamp + '.').update(rawBody).digest()
+  return entries.some(entry => {
+    const sig = /^v1=([a-f0-9]{64})$/.exec(entry)?.[1]
+    return !!sig && timingSafeEqual(Buffer.from(sig, 'hex'), expected)
+  })
+}
+```
+
+| Event | When Paysum sends it |
+| --- | --- |
+| `checkout.session.completed` | The buyer paid. |
+| `checkout.session.cancelled` | The session was cancelled. |
+| `checkout.session.expired` | Paysum detects that the session expired without payment. Do not expect it at the exact expiry time. |
+| `withdrawal.completed` | The payout was broadcast. The data includes `tx_hash`. |
+| `withdrawal.failed` | The payout could not be sent. |
 
 For requests that must return goods to the buyer, see [Dynamic delivery](/dynamic-delivery).

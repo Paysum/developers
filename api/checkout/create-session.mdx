@@ -21,7 +21,7 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 | `success_url` | body | string | no | Where the customer lands after paying. |
 | `cancel_url` | body | string | no | Where the customer lands if they abandon checkout. |
 | `expired_url` | body | string | no | Where the customer is sent if the session has expired. |
-| `webhook_url` | body | string | no | Receives `checkout.session.*` events for this session. |
+| `webhook_url` | body | string | no | Optional callback for this session. Omit it when using store webhooks. |
 | `expires_in_seconds` | body | number | no | Session lifetime in seconds. Takes precedence over `expires_in_hours`. |
 | `expires_in_hours` | body | number | no | Session lifetime in hours. |
 | `metadata` | body | object | no | Key/value pairs echoed back in webhooks. |
@@ -43,7 +43,6 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
   "customer_email": "jane@example.com",
   "success_url": "https://example.com/success",
   "cancel_url": "https://example.com/cancel",
-  "webhook_url": "https://example.com/webhooks/checkout",
   "expires_in_seconds": 1800,
   "metadata": {
     "orderNumber": "ORD-4821"
@@ -54,6 +53,8 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 <Note title="Note">
 Keys with no permissions at all are accepted by the Checkout API for backwards compatibility.
 </Note>
+
+Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **HTTPS endpoints** → **New webhook**. Enter a public HTTPS URL, select events and save. This applies to every checkout in this store.
 
 ## Use the response
 

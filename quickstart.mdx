@@ -23,6 +23,8 @@ This walkthrough takes you from a fresh store to a working checkout link using a
     ```
   </Step>
   <Step title="Create a checkout session">
+    Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **HTTPS endpoints** → **New webhook**. Enter a public HTTPS URL, select events and save. This applies to every checkout in this store.
+
     Send the items you want to charge for. The response contains a hosted checkout URL.
 
     ```bash
@@ -31,8 +33,7 @@ This walkthrough takes you from a fresh store to a working checkout link using a
       -H "Content-Type: application/json" \
       -d '{
         "line_items": [{ "name": "Premium License", "price": 29.99, "quantity": 1 }],
-        "success_url": "https://example.com/success",
-        "webhook_url": "https://example.com/webhooks/checkout"
+        "success_url": "https://example.com/success"
       }'
     ```
 
@@ -46,7 +47,6 @@ This walkthrough takes you from a fresh store to a working checkout link using a
       body: JSON.stringify({
         line_items: [{ name: 'Premium License', price: 29.99, quantity: 1 }],
         success_url: 'https://example.com/success',
-        webhook_url: 'https://example.com/webhooks/checkout',
       }),
     })
     const { url } = await response.json()
