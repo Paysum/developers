@@ -18,7 +18,9 @@ Omit `webhook_url` when you [create a checkout session](/api/checkout/create-ses
 | `subscription.failed` | An invoice payment failed. The subscription may recover. |
 | `subscription.ended` | The subscription ended. Scheduling cancellation does not trigger this event. |
 
-For Stripe, enable these events on the store’s Stripe webhook.
+Paysum sets up Stripe events when you save.
+
+If your key cannot manage webhooks, configure the endpoint manually in [Stripe](https://dashboard.stripe.com/webhooks).
 
 ```text
 checkout.session.completed

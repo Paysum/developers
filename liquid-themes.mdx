@@ -254,6 +254,35 @@ Add `data-editable` to an element to make its text editable in the visual builde
 
 Add `data-section="<id>"` to each section's root element so the builder can select, hide and reorder it.
 
+## Storefront languages
+
+In the code editor, open the locale file for the language you want. Edit the text and page metadata, preview the draft and publish. Keep the original text as the key.
+
+`assets/locales/fr.json` · `/?lang=fr` · `/status?lang=fr` · `/blog/news?lang=fr`
+
+```json
+{
+  "storefront": {
+    "text": { "Buy now": "Acheter", "Instant delivery": "Livraison immédiate" },
+    "pages": {
+      "/": { "title": "Atelier", "description": "Découvrez nos créations numériques." },
+      "/blog/news": {
+        "title": "Actualités",
+        "description": "Les nouveautés de notre boutique.",
+        "text": { "What's new": "Les nouveautés" }
+      },
+      "/status": { "title": "Disponibilité des produits" }
+    }
+  }
+}
+```
+
+Use the same files through the theme API. Imports preserve translations. Public pages, blog posts and status pages use language URLs. Private dashboards stay out of search results.
+
+`GET /api/store-api/theme/file?path=assets%2Flocales%2Ffr.json`
+
+[Get theme file](/api/theme/get-file) → [Write theme files](/api/theme/write-files) → [Preview theme](/api/theme/preview) → [Publish theme](/api/theme/publish)
+
 ## Next steps
 
 - [Storefront runtime](/storefront-runtime)

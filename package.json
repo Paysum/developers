@@ -4,6 +4,7 @@
   },
   "private": true,
   "scripts": {
+    "build:previews": "node scripts/build-previews.mjs",
     "build:search": "esbuild scripts/docs-search.mjs --bundle --minify --target=es2021 --legal-comments=inline --outfile=docs-search.js",
     "build:icons": "node scripts/brand-icons.mjs",
     "build:markdown": "node scripts/localized-markdown.mjs"

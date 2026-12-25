@@ -440,3 +440,103 @@ body:has(#page-context-menu [aria-expanded="true"]) #paysum-copy-notice {
   font-weight: 500;
   border-radius: 8px;
 }
+
+/* Editable examples use plain text and the same controls on every reference page. */
+#paysum-request-preview, .ps-try-modal {
+  --ps-edge: color-mix(in srgb, currentColor 16%, transparent);
+  --ps-panel: color-mix(in srgb, currentColor 4%, transparent);
+  --ps-blue: #1456d8;
+  font-family: inherit;
+  color: inherit;
+}
+#paysum-request-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 20px 0 28px;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--ps-edge);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#paysum-request-preview [hidden] { display: none !important }
+#paysum-request-preview :is(p, pre, code, details, summary, label) { margin: 0; }
+#paysum-request-preview :is(code,pre) { white-space: pre; font-size: 12px; line-height: 1.65; }
+#paysum-request-preview code { border: 0; padding: 0; background: none; color: inherit; }
+#paysum-request-preview code::before, #paysum-request-preview code::after { content: none; }
+#paysum-request-preview :is(pre, textarea, select) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 300px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--ps-edge);
+  background: var(--ps-panel);
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: inherit;
+  overflow: auto;
+  text-align: left;
+}
+#paysum-request-preview label { font-size: 13px; font-weight: 550; }
+#paysum-request-preview textarea { margin-top: 6px; resize: vertical; font-weight: 400; }
+#paysum-request-preview option { background: Canvas; color: CanvasText; }
+#paysum-request-preview .ps-try-note { color: color-mix(in srgb, currentColor 80%, transparent); }
+#paysum-request-preview .ps-try-error { color: light-dark(#b42318,#fda29b); }
+#paysum-request-preview .ps-try-row, .ps-try-modal .ps-try-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ps-try-row > strong { flex: 1 1 auto; }
+#paysum-request-preview button, .ps-try-modal button {
+  appearance: none;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--ps-edge);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: inherit;
+}
+#paysum-request-preview button:hover, .ps-try-modal button:hover { background: var(--ps-panel); }
+#paysum-request-preview button.ps-try-main { background: var(--ps-blue); color: white; }
+#paysum-request-preview .ps-try-main:hover { background: #1049b9; }
+#paysum-request-preview button:disabled { opacity: .5; cursor: default; }
+#paysum-request-preview summary { padding: 6px 0; cursor: pointer; font-weight: 550; }
+#paysum-request-preview details select { margin: 4px 0 10px; }
+#paysum-request-preview :is(select,button,textarea,summary):focus-visible, .ps-try-modal button:focus-visible {
+  outline: 2px solid #4985ff; outline-offset: 2px;
+}
+.ps-try-modal[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 540px);
+  height: min(92dvh, 830px);
+  border-radius: 18px;
+  padding: 0;
+  overflow: hidden;
+  color: CanvasText;
+  background: Canvas;
+  border: 1px solid var(--ps-edge);
+  box-shadow: 0 30px 90px #0005;
+}
+.ps-try-modal::backdrop { background: #030712a6; }
+.ps-try-modal .ps-try-row { padding: 10px 16px; }
+.ps-try-modal iframe { display: block; width: 100%; flex: 1; border: 0; min-height: 0; }
+html:has(.ps-try-modal[open]) { overflow: hidden; }
+@media (pointer:coarse) {
+  #paysum-request-preview :is(button,select), .ps-try-modal button { min-height: 44px; }
+  #paysum-request-preview :is(textarea,select) { font-size: 16px; }
+}

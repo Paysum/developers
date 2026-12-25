@@ -28,3 +28,20 @@ Permission: `themes:write`
   ]
 }
 ```
+
+## Storefront languages
+
+Use the same files through the theme API. Imports preserve translations. Public pages, blog posts and status pages use language URLs. Private dashboards stay out of search results.
+
+[Storefront languages](/liquid-themes#storefront-languages) · `assets/locales/fr.json`
+
+```json
+{
+  "files": [
+    {
+      "path": "assets/locales/fr.json",
+      "content": "{\"storefront\": {\"text\": {\"Buy now\": \"Acheter\"}, \"pages\": {\"/\": {\"title\": \"Ma boutique\"}}}}"
+    }
+  ]
+}
+```

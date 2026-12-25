@@ -30,6 +30,12 @@ icon: "https://paysum.io/docs-icons/sidebar/brand-stripe.png"
 
 An enabled toggle does not override an invalid key, a restricted provider account, or a product’s payment restrictions. Diagnose the provider response alongside the platform’s order status.
 
+Paysum sets up Stripe events when you save.
+
+If your key cannot manage webhooks, configure the endpoint manually in [Stripe](https://dashboard.stripe.com/webhooks).
+
+[Webhooks](/webhooks)
+
 ## Test and live payments
 
 Use the environment supported by your configured integration. The onboarding and embed documentation demos are demonstrations and do not validate your Stripe credentials or send a charge.
