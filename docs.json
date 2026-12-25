@@ -1,6 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "maple",
+  "icons": { "library": "lucide" },
   "appearance": {
     "default": "light"
   },
@@ -80,7 +81,7 @@
     "tabs": [
       {
         "tab": "Guides",
-        "icon": "/images/lunicons/book-open.svg",
+        "icon": "book-open",
         "groups": [
           {
             "group": "Getting Started",
@@ -264,7 +265,7 @@
       },
       {
         "tab": "Resellers",
-        "icon": "/images/lunicons/store.svg",
+        "icon": "store",
         "groups": [
           {
             "group": "Get started",
@@ -286,7 +287,7 @@
       },
       {
         "tab": "Developers",
-        "icon": "/images/lunicons/code.svg",
+        "icon": "code",
         "groups": [
           {
             "group": "Get started",
@@ -328,7 +329,7 @@
       },
       {
         "tab": "API Reference",
-        "icon": "/images/lunicons/file-code.svg",
+        "icon": "file-code",
         "groups": [
           {
             "group": "Introduction",
@@ -398,7 +399,7 @@
       },
       {
         "tab": "CLI",
-        "icon": "/images/lunicons/terminal.svg",
+        "icon": "square-terminal",
         "groups": [
           {
             "group": "Get started",
@@ -425,7 +426,7 @@
       },
       {
         "tab": "MCP",
-        "icon": "/images/lunicons/plug.svg",
+        "icon": "plug-zap",
         "groups": [
           {
             "group": "Get started",
@@ -445,7 +446,7 @@
       },
       {
         "tab": "Resources",
-        "icon": "/images/lunicons/lifebuoy.svg",
+        "icon": "life-buoy",
         "groups": [
           {
             "group": "Help",

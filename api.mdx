@@ -1,7 +1,7 @@
 ---
 title: "Overview"
 description: "Explore supported endpoints, examples, errors, and the OpenAPI specification."
-icon: "/images/lunicons/book-open.svg"
+icon: "book-open"
 ---
 
 The Paysum API is a JSON-over-HTTPS REST API. Requests and responses use `application/json`, timestamps are ISO 8601 strings in UTC, and amounts are plain numbers in the store’s currency.
@@ -10,7 +10,7 @@ All API users must migrate to v1 before February 1, 2027. Legacy API URLs will s
 
 [Move to API v1](/api/migration)
 
-<Accordion title="Request preview" icon="/images/lunicons/pencil.svg">
+<Accordion title="Request preview" icon="pen-to-square">
   <div id="paysum-preview-editor" />
 </Accordion>
 
@@ -19,12 +19,12 @@ All API users must migrate to v1 before February 1, 2027. Legacy API URLs will s
 Manage the store a key belongs to. Each resource has its own read and write scope, and the same operations are available to AI assistants through the [Store MCP](/mcp/overview).
 
 <CardGroup cols={2}>
-  <Card title="Products" href="https://docs.paysum.io/api/products/list-products" icon="/images/lunicons/package.svg">Catalog, prices, stock and categories.</Card>
-  <Card title="Orders" href="https://docs.paysum.io/api/orders/list-orders" icon="/images/lunicons/receipt.svg">Paid orders with line items and deliveries.</Card>
-  <Card title="Customers" href="https://docs.paysum.io/api/customers/list-customers" icon="/images/lunicons/users.svg">Buyers, spend and order counts.</Card>
-  <Card title="Coupons" href="https://docs.paysum.io/api/coupons/list-coupons" icon="/images/lunicons/ticket.svg">Create and schedule discount codes.</Card>
-  <Card title="Theme" href="https://docs.paysum.io/api/theme/list-files" icon="/images/lunicons/palette.svg">Edit theme code, preview and publish.</Card>
-  <Card title="Store" href="https://docs.paysum.io/api/store/get-store" icon="/images/lunicons/store.svg">Name, address, currency and the key’s scopes.</Card>
+  <Card title="Products" href="https://docs.paysum.io/api/products/list-products" icon="package">Catalog, prices, stock and categories.</Card>
+  <Card title="Orders" href="https://docs.paysum.io/api/orders/list-orders" icon="receipt">Paid orders with line items and deliveries.</Card>
+  <Card title="Customers" href="https://docs.paysum.io/api/customers/list-customers" icon="users">Buyers, spend and order counts.</Card>
+  <Card title="Coupons" href="https://docs.paysum.io/api/coupons/list-coupons" icon="ticket">Create and schedule discount codes.</Card>
+  <Card title="Theme" href="https://docs.paysum.io/api/theme/list-files" icon="palette">Edit theme code, preview and publish.</Card>
+  <Card title="Store" href="https://docs.paysum.io/api/store/get-store" icon="store">Name, address, currency and the key’s scopes.</Card>
 </CardGroup>
 
 ## Payments API
@@ -32,9 +32,9 @@ Manage the store a key belongs to. Each resource has its own read and write scop
 Take payments in your own product and move money out of the store.
 
 <CardGroup cols={2}>
-  <Card title="Checkout sessions" href="https://docs.paysum.io/api/checkout/create-session" icon="/images/lunicons/credit-card.svg">Create, retrieve, list and cancel hosted checkouts.</Card>
-  <Card title="Withdrawals" href="https://docs.paysum.io/api/withdrawals/list-wallets" icon="/images/lunicons/wallet.svg">Inspect wallets and create or track crypto payouts.</Card>
-  <Card title="Customer balance" href="https://docs.paysum.io/api/customer-balance/list-customers" icon="/images/lunicons/users.svg">Find customers and manage store balances.</Card>
+  <Card title="Checkout sessions" href="https://docs.paysum.io/api/checkout/create-session" icon="credit-card">Create, retrieve, list and cancel hosted checkouts.</Card>
+  <Card title="Withdrawals" href="https://docs.paysum.io/api/withdrawals/list-wallets" icon="wallet">Inspect wallets and create or track crypto payouts.</Card>
+  <Card title="Customer balance" href="https://docs.paysum.io/api/customer-balance/list-customers" icon="users">Find customers and manage store balances.</Card>
 </CardGroup>
 
 ## Native Licensing
