@@ -4,7 +4,7 @@ description: "Creates or replaces draft files and deletes others in one request.
 icon: "palette"
 ---
 
-`PUT /api/store-api/theme/files`
+`PUT /v1/theme/files`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,7 +13,7 @@ icon: "palette"
 <RequestExample>
 
 ```bash cURL
-curl -X PUT 'https://paysum.io/api/store-api/theme/files' \
+curl -X PUT 'https://api.paysum.io/v1/theme/files' \
   -H "Authorization: Bearer $PAYSUM_API_KEY" \
   -H 'Content-Type: application/json' \
   --data '{
@@ -27,7 +27,7 @@ curl -X PUT 'https://paysum.io/api/store-api/theme/files' \
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/theme/files", {
+const response = await fetch("https://api.paysum.io/v1/theme/files", {
   method: "PUT",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY,

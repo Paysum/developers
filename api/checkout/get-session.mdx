@@ -4,7 +4,7 @@ description: "Fetches a single session. Pending sessions past their expiry are m
 icon: "shopping-cart"
 ---
 
-`GET /api/checkout-api/sessions/{session_id}`
+`GET /v1/checkout/sessions/{session_id}`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,12 +13,12 @@ icon: "shopping-cart"
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://paysum.io/api/checkout-api/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6' \
+curl -X GET 'https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/checkout-api/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6", {
+const response = await fetch("https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

@@ -4,7 +4,7 @@ description: "Updates the fields you send and leaves the rest alone. Adding stoc
 icon: "package"
 ---
 
-`PATCH /api/store-api/products/{product_id}`
+`PATCH /v1/products/{product_id}`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,7 +13,7 @@ icon: "package"
 <RequestExample>
 
 ```bash cURL
-curl -X PATCH 'https://paysum.io/api/store-api/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e' \
+curl -X PATCH 'https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e' \
   -H "Authorization: Bearer $PAYSUM_API_KEY" \
   -H 'Content-Type: application/json' \
   --data '{
@@ -23,7 +23,7 @@ curl -X PATCH 'https://paysum.io/api/store-api/products/448a2454-5f8e-4fc2-8e88-
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e", {
+const response = await fetch("https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e", {
   method: "PATCH",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY,

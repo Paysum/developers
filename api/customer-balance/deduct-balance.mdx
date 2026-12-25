@@ -4,7 +4,7 @@ description: "Debits a customer’s store balance. Fails if the customer does no
 icon: "wallet"
 ---
 
-`POST /api/customer-balance-api/customers/deduct-balance`
+`POST /v1/customer-balance/customers/deduct-balance`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,7 +13,7 @@ icon: "wallet"
 <RequestExample>
 
 ```bash cURL
-curl -X POST 'https://paysum.io/api/customer-balance-api/customers/deduct-balance' \
+curl -X POST 'https://api.paysum.io/v1/customer-balance/customers/deduct-balance' \
   -H "Authorization: Bearer $PAYSUM_API_KEY" \
   -H 'Content-Type: application/json' \
   --data '{
@@ -24,7 +24,7 @@ curl -X POST 'https://paysum.io/api/customer-balance-api/customers/deduct-balanc
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/customer-balance-api/customers/deduct-balance", {
+const response = await fetch("https://api.paysum.io/v1/customer-balance/customers/deduct-balance", {
   method: "POST",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY,

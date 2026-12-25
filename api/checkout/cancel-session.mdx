@@ -4,7 +4,7 @@ description: "Cancels a session that has not been paid. Completed sessions canno
 icon: "shopping-cart"
 ---
 
-`POST /api/checkout-api/sessions/{session_id}/cancel`
+`POST /v1/checkout/sessions/{session_id}/cancel`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,12 +13,12 @@ icon: "shopping-cart"
 <RequestExample>
 
 ```bash cURL
-curl -X POST 'https://paysum.io/api/checkout-api/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6/cancel' \
+curl -X POST 'https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6/cancel' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/checkout-api/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6/cancel", {
+const response = await fetch("https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6/cancel", {
   method: "POST",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

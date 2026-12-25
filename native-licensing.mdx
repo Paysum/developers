@@ -41,7 +41,7 @@ This JavaScript example runs in a desktop app or on your server. Pass the key th
 
 ```javascript
 async function checkLicense(licenseKey, installationId) {
-  const response = await fetch("https://paysum.io/api/native-licenses/devices/validate", {
+  const response = await fetch("https://api.paysum.io/v1/native-licenses/devices/validate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

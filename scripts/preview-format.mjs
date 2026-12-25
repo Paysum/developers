@@ -1,4 +1,6 @@
+// Embeds and the simulated checkout stay on the website origin.
 export const origin = 'https://paysum.io'
+export const apiOrigin = 'https://api.paysum.io'
 export const json = value => JSON.stringify(value, null, 2)
 const quote = value => "'" + value.replaceAll("'", "'\"'\"'") + "'"
 export const plain = value => !!value && typeof value === 'object' && !Array.isArray(value)
@@ -9,7 +11,7 @@ export function requestUrl(op, input) {
     return encodeURIComponent(value)
   })
   const query = new URLSearchParams(Object.entries(input.query || {}).filter(([,v])=>v!==null&&v!==''))
-  return origin+path+(query.size?'?'+query:'')
+  return apiOrigin+path+(query.size?'?'+query:'')
 }
 export function request(op, input) {
   const url = requestUrl(op, input)

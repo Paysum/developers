@@ -4,17 +4,17 @@ description: "Lists the store’s active crypto wallets with their balances and 
 icon: "banknote"
 ---
 
-`GET /api/withdrawal-api/wallets`
+`GET /v1/wallets`
 
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://paysum.io/api/withdrawal-api/wallets' \
+curl -X GET 'https://api.paysum.io/v1/wallets' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/withdrawal-api/wallets", {
+const response = await fetch("https://api.paysum.io/v1/wallets", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

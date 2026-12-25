@@ -4,7 +4,7 @@ description: "Returns every file in the theme’s draft project. `source` is `te
 icon: "palette"
 ---
 
-`GET /api/store-api/theme/files`
+`GET /v1/theme/files`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,12 +13,12 @@ icon: "palette"
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://paysum.io/api/store-api/theme/files?content=true' \
+curl -X GET 'https://api.paysum.io/v1/theme/files?content=true' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/theme/files?content=true", {
+const response = await fetch("https://api.paysum.io/v1/theme/files?content=true", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

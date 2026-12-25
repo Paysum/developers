@@ -4,7 +4,7 @@ description: "Register one installation when the buyer enters a license key."
 icon: "key-round"
 ---
 
-`POST /api/native-licenses/devices/activate`
+`POST /v1/native-licenses/devices/activate`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,7 +13,7 @@ icon: "key-round"
 <RequestExample>
 
 ```bash cURL
-curl -X POST 'https://paysum.io/api/native-licenses/devices/activate' \
+curl -X POST 'https://api.paysum.io/v1/native-licenses/devices/activate' \
   -H 'Content-Type: application/json' \
   --data '{
     "product_id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
@@ -23,7 +23,7 @@ curl -X POST 'https://paysum.io/api/native-licenses/devices/activate' \
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/native-licenses/devices/activate", {
+const response = await fetch("https://api.paysum.io/v1/native-licenses/devices/activate", {
   method: "POST",
   headers: {
     "Content-Type": "application/json"
@@ -111,4 +111,4 @@ HTTP 200 also covers these results. Read `status` even when the HTTP request suc
 | `413` | Reduce the request body to 128 KiB or less. |
 | `429` | Wait for the number of seconds in `Retry-After`. All three device endpoints share 180 requests per minute per IP address. |
 
-See [Native Licensing](/native-licensing) for setup and the full device lifecycle. [Download the OpenAPI specification](https://paysum.io/openapi.json).
+See [Native Licensing](/native-licensing) for setup and the full device lifecycle. [Download the OpenAPI specification](https://api.paysum.io/openapi.json).

@@ -1,0 +1,52 @@
+---
+title: "Move to API v1"
+description: "Existing URLs and API keys still work. You can switch one request at a time."
+icon: "arrow-right-arrow-left"
+---
+
+Existing URLs and API keys still work. You can switch one request at a time.
+
+## Base URL
+
+```text
+https://api.paysum.io/v1
+```
+
+Replace the host and path prefix as shown below. Keep the rest of the path, the HTTP method, query parameters, headers and request body.
+
+| `paysum.io` / `api.paysum.io` | `api.paysum.io` |
+| --- | --- |
+| `/api/store-api/` | `/v1/` |
+| `/api/checkout-api/` | `/v1/checkout/` |
+| `/api/withdrawal-api/` | `/v1/` |
+| `/api/customer-balance-api/` | `/v1/customer-balance/` |
+| `/api/native-licenses/devices/` | `/v1/native-licenses/devices/` |
+
+<CodeGroup>
+
+```bash v1
+curl 'https://api.paysum.io/v1/store' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```bash /api/store-api
+curl 'https://paysum.io/api/store-api/store' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+</CodeGroup>
+
+Test a read request first. Send each write to only one URL. Keep your webhook settings and signing secrets unchanged.
+
+## Request
+
+```http
+GET   /v1/products?limit=10
+POST  /v1/checkout/sessions
+GET   /v1/wallets
+GET   /v1/withdrawals
+GET   /v1/customer-balance/customers
+POST  /v1/native-licenses/devices/validate
+```
+
+[API Reference](/api) · [OpenAPI](https://api.paysum.io/openapi.json) · [Webhooks](/webhooks)

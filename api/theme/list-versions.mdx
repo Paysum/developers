@@ -4,17 +4,17 @@ description: "Lists published versions, newest first, and which one is live."
 icon: "palette"
 ---
 
-`GET /api/store-api/theme/versions`
+`GET /v1/theme/versions`
 
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://paysum.io/api/store-api/theme/versions' \
+curl -X GET 'https://api.paysum.io/v1/theme/versions' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/theme/versions", {
+const response = await fetch("https://api.paysum.io/v1/theme/versions", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

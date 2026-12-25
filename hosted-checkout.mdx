@@ -27,7 +27,7 @@ Use one item type per session. The API uses the store currency. Custom items do 
 Set the `Idempotency-Key` header to a stable ID for the checkout attempt. Keep it with your local order, and reuse it with the same body if the response times out.
 
 ```bash
-curl -X POST https://paysum.io/api/checkout-api/sessions \
+curl -X POST https://api.paysum.io/v1/checkout/sessions \
   -H "Authorization: Bearer $PAYSUM_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: order-4821-attempt-1" \

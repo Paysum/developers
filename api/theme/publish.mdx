@@ -4,17 +4,17 @@ description: "Builds the drafts on the server and makes them the live storefront
 icon: "palette"
 ---
 
-`POST /api/store-api/theme/publish`
+`POST /v1/theme/publish`
 
 <RequestExample>
 
 ```bash cURL
-curl -X POST 'https://paysum.io/api/store-api/theme/publish' \
+curl -X POST 'https://api.paysum.io/v1/theme/publish' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/theme/publish", {
+const response = await fetch("https://api.paysum.io/v1/theme/publish", {
   method: "POST",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

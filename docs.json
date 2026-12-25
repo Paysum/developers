@@ -48,7 +48,7 @@
     { "source": "/full-text-search", "destination": "/", "permanent": false },
     {
       "source": "/openapi.json",
-      "destination": "https://paysum.io/openapi.json",
+      "destination": "https://api.paysum.io/openapi.json",
       "permanent": false
     },
     {
@@ -335,6 +335,7 @@
             "group": "Introduction",
             "pages": [
               "api",
+              "api/migration",
               "api/errors",
               "api/rate-limits"
             ]

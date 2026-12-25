@@ -4,7 +4,7 @@ description: "Creates a coupon. Codes are unique per store and stored uppercase.
 icon: "ticket"
 ---
 
-`POST /api/store-api/coupons`
+`POST /v1/coupons`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,7 +13,7 @@ icon: "ticket"
 <RequestExample>
 
 ```bash cURL
-curl -X POST 'https://paysum.io/api/store-api/coupons' \
+curl -X POST 'https://api.paysum.io/v1/coupons' \
   -H "Authorization: Bearer $PAYSUM_API_KEY" \
   -H 'Content-Type: application/json' \
   --data '{
@@ -25,7 +25,7 @@ curl -X POST 'https://paysum.io/api/store-api/coupons' \
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/coupons", {
+const response = await fetch("https://api.paysum.io/v1/coupons", {
   method: "POST",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY,

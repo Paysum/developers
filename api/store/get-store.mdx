@@ -4,17 +4,17 @@ description: "Returns the store the key belongs to, its storefront URL and curre
 icon: "store"
 ---
 
-`GET /api/store-api/store`
+`GET /v1/store`
 
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://paysum.io/api/store-api/store' \
+curl -X GET 'https://api.paysum.io/v1/store' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/store", {
+const response = await fetch("https://api.paysum.io/v1/store", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

@@ -4,17 +4,17 @@ description: "Lists product categories in display order."
 icon: "package"
 ---
 
-`GET /api/store-api/categories`
+`GET /v1/categories`
 
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://paysum.io/api/store-api/categories' \
+curl -X GET 'https://api.paysum.io/v1/categories' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/categories", {
+const response = await fetch("https://api.paysum.io/v1/categories", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

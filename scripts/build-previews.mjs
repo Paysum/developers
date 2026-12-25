@@ -1,10 +1,12 @@
 // npm run build:previews -- /path/to/verified/openapi.json
 import { readFile, readdir, writeFile } from 'node:fs/promises'
-import { json, request, requestUrl } from './preview-format.mjs'
+import { apiOrigin, json, request, requestUrl } from './preview-format.mjs'
 import { build } from 'esbuild'
 import assert from 'node:assert/strict'
 
 const spec = JSON.parse(await readFile(process.argv[2], 'utf8'))
+const base = new URL(spec.servers[0].url)
+assert.equal(base.href, apiOrigin+'/v1', 'Use the public v1 OpenAPI specification')
 const routes = {}
 const operations = {}
 const example = media => media?.content?.['application/json']?.example
@@ -17,7 +19,8 @@ for (const [path, methods] of Object.entries(spec.paths)) {
   ids[key] = data.id ?? data[key.slice(0,-3)]?.id
   assert.ok(ids[key], 'Missing sample ID in ' + path)
 }
-for (const [path, methods] of Object.entries(spec.paths)) {
+for (const [suffix, methods] of Object.entries(spec.paths)) {
+  const path = base.pathname + suffix
   for (const [verb, operation] of Object.entries(methods)) {
     const method = verb.toUpperCase()
     const sample = {}
@@ -68,7 +71,7 @@ function panels(op) {
   const requests = [block('bash','cURL',curl),block('javascript','JavaScript',javascript(op))]
   const responses = Object.entries(op.responses).map(([code, value])=>block('json',code,json(value)))
   const editor = Object.keys(op.sample).length
-    ? '<Accordion title="'+(op.path==='/api/checkout-api/sessions' && op.method==='POST'?'Preview checkout':'Edit JSON')+
+    ? '<Accordion title="'+(op.path==='/v1/checkout/sessions' && op.method==='POST'?'Preview checkout':'Edit JSON')+
       '" icon="pen-to-square">\n  <div id="paysum-preview-editor" />\n</Accordion>\n\n'
     : ''
   return editor+panel('RequestExample',requests)+'\n\n'+panel('ResponseExample',responses)
@@ -80,9 +83,9 @@ for (const file of await readdir('api',{recursive:true})) {
   const path = '/api/'+file.slice(0,-4)
   const md = await readFile('api/'+file,'utf8')
   const operation = md.match(/^`((?:GET|POST|DELETE|PUT|PATCH) [^\s`]+)`/m)?.[1] ||
-    (path==='/api/theme/port' && 'POST /api/store-api/theme/port')
+    (path==='/api/theme/port' && 'POST /v1/theme/port')
   if (!operation) {
-    assert.ok(['/api/errors','/api/rate-limits'].includes(path),path)
+    assert.ok(['/api/errors','/api/rate-limits','/api/migration'].includes(path),path)
     continue
   }
   assert.ok(operations[operation],operation)
@@ -96,9 +99,9 @@ for (const file of await readdir('api',{recursive:true})) {
 const events = Object.fromEntries(Object.entries(spec.webhooks).map(([key,v])=>[key,example(v.post.requestBody)]))
 assert.deepEqual(Object.values(routes).sort(),Object.keys(operations).sort(), 'Every operation needs a reference page')
 const overview = await readFile('api.mdx','utf8')
-updates.set('api.mdx',overview.replace(generated,()=>panels(operations['GET /api/store-api/store'])))
+updates.set('api.mdx',overview.replace(generated,()=>panels(operations['GET /v1/store'])))
 const quickstart = await readFile('quickstart.mdx','utf8')
-const checkout = panels(operations['POST /api/checkout-api/sessions'])
+const checkout = panels(operations['POST /v1/checkout/sessions'])
 updates.set('quickstart.mdx',quickstart.replace(generated,()=>checkout))
 const webhook = await readFile('webhooks.mdx','utf8')
 // Use title tabs. The language dropdown labels all seven payloads as JSON.

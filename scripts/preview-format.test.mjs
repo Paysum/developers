@@ -4,9 +4,9 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { markup, request, requestUrl } from './preview-format.mjs'
 
 test('merchant input stays in a quoted cURL argument and never changes the origin', () => {
-  const op = {method:'POST', path:'/api/store-api/orders/{order_id}/events', auth:true, sample:{body:{}}}
+  const op = {method:'POST', path:'/v1/orders/{order_id}/events', auth:true, sample:{body:{}}}
   const input = {path:{order_id:'sample / &'}, query:{search:'a & b'}, body:{label:"Sam's order"}}
-  assert.equal(requestUrl(op,input),'https://paysum.io/api/store-api/orders/sample%20%2F%20%26/events?search=a+%26+b')
+  assert.equal(requestUrl(op,input),'https://api.paysum.io/v1/orders/sample%20%2F%20%26/events?search=a+%26+b')
   const curl = request(op,input)
   assert.ok(curl.includes("Sam'\"'\"'s order"))
   assert.ok(curl.includes('Bearer YOUR_STORE_API_KEY'))
@@ -30,6 +30,8 @@ test('published endpoint pages have native copyable requests and JSON status exa
     const md = readFileSync(new URL('api/'+file,root),'utf8')
     assert.ok(pages.includes('"api/'+file.slice(0,-4)+'"'),file)
     const requests = md.match(/<RequestExample>([\s\S]+?)<\/RequestExample>/)?.[1]
+    assert.ok(requests.includes('https://api.paysum.io/v1/'),file)
+    assert.ok(!requests.includes('/v1/v1/'),file)
     assert.match(requests,/```bash cURL\ncurl -X /,file)
     assert.match(requests,/```javascript JavaScript\nconst response = await fetch\(/,file)
     assert.equal(requests.includes('Authorization'),!file.startsWith('native-licensing/'),file)

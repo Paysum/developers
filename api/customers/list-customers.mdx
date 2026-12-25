@@ -4,7 +4,7 @@ description: "Lists customers with their balance, lifetime spend and order count
 icon: "users"
 ---
 
-`GET /api/store-api/customers`
+`GET /v1/customers`
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -13,12 +13,12 @@ icon: "users"
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://paysum.io/api/store-api/customers?limit=10&offset=0' \
+curl -X GET 'https://api.paysum.io/v1/customers?limit=10&offset=0' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://paysum.io/api/store-api/customers?limit=10&offset=0", {
+const response = await fetch("https://api.paysum.io/v1/customers?limit=10&offset=0", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY

@@ -4,7 +4,7 @@ import { origin, json, plain, request, markup } from './preview-format.mjs'
 // or call merchant endpoints. The only frame is the first-party demo checkout.
 const { routes, operations, events } = PREVIEW_DATA
 const mountId = 'paysum-request-preview'
-const checkout = 'POST /api/checkout-api/sessions'
+const checkout = 'POST /v1/checkout/sessions'
 const t = key => window.paysumLanguage?.text(key) || key
 const node = (name, text, cls) => {
   const n = document.createElement(name)
