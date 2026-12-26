@@ -612,7 +612,7 @@
       #ps-languages {
         --ps-surface:#fff; --ps-fg:#18181b; --ps-muted:#626773; --ps-line:#e4e6eb; --ps-over:#f4f5f7;
         --ps-current:#edf3ff; --ps-accent:#1552da;
-        position:fixed; inset:0; width:min(680px, calc(100vw - 32px)); max-width:none;
+        position:fixed; inset:0; box-sizing:border-box; width:max-content; max-width:min(680px, calc(100% - 32px));
         margin:auto; padding:0; max-height:86vh; max-height:min(86dvh,720px); overscroll-behavior:contain;
         background:var(--ps-surface); color:var(--ps-fg); border:1px solid var(--ps-line);
         border-radius:14px; box-shadow:0 12px 64px #0003; font:inherit; line-height:1.45; text-align:start;
@@ -624,24 +624,36 @@
       #ps-languages[open] { display:flex; flex-direction:column; overflow:hidden }
       #ps-languages::backdrop { background:#0007 }
       #ps-languages * { box-sizing:border-box }
-      #ps-languages .ps-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex:none; padding:10px 12px 10px 20px; border-bottom:1px solid var(--ps-line) }
+      #ps-languages .ps-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex:none; padding:10px 16px; padding-inline-start:32px; border-bottom:1px solid var(--ps-line) }
       #ps-lang-heading { color:inherit; text-align:start; font:inherit; font-size:16px; line-height:22px; font-weight:600; letter-spacing:-.02em; margin:0 }
       #ps-languages button { display:flex; align-items:center; gap:9px; cursor:pointer; flex:none; background:none; border:none; border-radius:8px; color:inherit; min-width:0; font:inherit; font-size:14px; font-weight:470; line-height:1.4; min-height:42px; padding:10px 12px; text-align:start }
       #ps-languages button:hover { background:var(--ps-over) }
       #ps-languages .ps-bar button { min-height:36px; height:36px; width:36px; justify-content:center; padding:0; color:var(--ps-muted) }
-      #ps-languages .ps-options { display:grid; overflow-y:auto; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:12px; overscroll-behavior:contain }
-      #ps-languages .ps-options span { min-width:0; overflow-wrap:anywhere; text-align:start }
-      #ps-languages .ps-options svg { margin-inline-start:auto; flex:none }
+      #ps-languages .ps-options { display:grid; overflow-y:auto; grid-template-columns:repeat(3,auto); gap:4px; padding:12px; overscroll-behavior:contain }
+      /* Fit columns to their labels. Reserve the check in every row so changing language does not shift the grid. */
+      #ps-languages .ps-options button { position:relative; padding-inline:28px }
+      #ps-languages .ps-options span { min-width:0; overflow-wrap:anywhere; text-align:match-parent }
+      #ps-languages .ps-options svg { position:absolute; inset-inline-end:7px }
       #ps-languages button[aria-current] { color:var(--ps-accent); background:var(--ps-current); font-weight:550 }
       #ps-languages button:focus-visible { outline:2px solid var(--ps-accent); outline-offset:-2px }
       #ps-languages [role=status]:not(:empty) { font:inherit; font-size:14px; padding:12px 20px; border-top:1px solid var(--ps-line) }
       #ps-languages[aria-busy] .ps-options button { cursor:progress }
+      @media (pointer:coarse) {
+        #ps-languages button { min-height:44px }
+        #ps-languages .ps-bar button { min-height:44px; width:44px }
+      }
       @media (max-width:640px) {
-        #ps-languages .ps-options { grid-template-columns:repeat(2,minmax(0,1fr)); padding:8px }
-        #ps-languages .ps-options button { min-height:46px; gap:6px; padding:10px 8px; font-size:13px }
+        #ps-languages .ps-options { grid-template-columns:repeat(2,auto); padding:8px }
+        #ps-languages .ps-options button { min-height:46px; gap:6px; padding-inline:12px 24px; font-size:13px }
+        #ps-languages .ps-options svg { inset-inline-end:4px }
+        #ps-languages .ps-bar { padding-inline:20px 12px }
         #ps-languages .ps-bar button { height:44px; width:44px }
       }
-      @media (max-width:340px) { #ps-languages .ps-options { grid-template-columns:1fr } }
+      @media (max-width:360px) {
+        #ps-languages { max-width:calc(100% - 16px) }
+        #ps-languages .ps-options button { padding-inline:9px 23px }
+      }
+      @media (max-width:319px) { #ps-languages .ps-options { grid-template-columns:1fr } }
     `
     document.head.append(styles)
   }
