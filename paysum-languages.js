@@ -380,6 +380,11 @@
     const prefix = language(address.pathname.split('/')[1])
     const page = prefix ? address.pathname.slice(prefix.code.length + 1) || '/' : address.pathname
     if (page !== path) return
+    const markdown = document.head.querySelector('link[rel="alternate"][type="text/markdown"]')
+    if (markdown && new URL(markdown.href).origin === location.origin) {
+      const target = markdownPath(path)
+      if (target && markdown.href !== location.origin + target) markdown.href = target
+    }
     const links = new Map([...document.head.querySelectorAll('link[rel="alternate"][hreflang]')].map(link => [link.hreflang, link]))
     if (!links.size && selected === english) return
     for (const item of [...languages, null]) {
@@ -811,11 +816,10 @@
     }
   }
 
-  function markdownPath() {
-    const {path} = route()
+  function markdownPath(path = route().path) {
     const slug = path === '/' ? '/index' : path.replace(/\/$/,'')
-    if (selected === english || !/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(slug)) return null
-    return '/' + selected.code.toLowerCase() + slug + '.md'
+    if (!/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(slug)) return null
+    return languagePrefix(selected) + slug + '.md'
   }
 
   function pageAction(event) {
