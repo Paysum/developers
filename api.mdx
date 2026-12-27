@@ -16,7 +16,7 @@ All API users must migrate to v1 before February 1, 2027. Legacy API URLs will s
 
 ## Store API
 
-Manage the store a key belongs to. Each resource has its own read and write scope, and the same operations are available to AI assistants through the [Store MCP](/mcp/overview).
+Manage the store a key belongs to. Each resource has its own permissions. Most operations are also available through the [Store MCP](/mcp/overview).
 
 <CardGroup cols={2}>
   <Card title="Products" href="https://docs.paysum.io/api/products/list-products" icon="package">Catalog, prices, stock and categories.</Card>
@@ -26,6 +26,15 @@ Manage the store a key belongs to. Each resource has its own read and write scop
   <Card title="Theme" href="https://docs.paysum.io/api/theme/list-files" icon="palette">Edit theme code, preview and publish.</Card>
   <Card title="Store" href="https://docs.paysum.io/api/store/get-store" icon="store">Name, address, currency and the key’s scopes.</Card>
 </CardGroup>
+
+## Delete a store
+
+Only the owner can select the red **Delete Stores** checkbox when creating a key. This grants `store:delete` for that store alone. Full access, store editing, OAuth apps and MCP tools exclude deletion.
+
+1. Send `POST /v1/store/deletion-code` with the JSON body `{"confirm":"your-store-slug"}`. Paysum emails a six-digit code to the store owner.
+2. Within ten minutes, use the same key to send `DELETE /v1/store` with `{"confirm":"your-store-slug","code":"123456"}` in the JSON body. Substitute the current slug and emailed code. Keep the code out of URLs.
+
+Deletion permanently closes the storefront and revokes team and key access. Order and payment history remains. A successful response with `emailSent: false` means the deletion committed but the receipt could not be confirmed. Do not retry a successful deletion. Resolve any reported conflicts before requesting a fresh code.
 
 ## Payments API
 

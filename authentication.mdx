@@ -16,7 +16,7 @@ For your own store, create a key under **Developers** → **API keys**. If other
 
 ## Permissions
 
-Each key carries a list of permissions. Grant only what an integration needs. Store API scopes come in read and write pairs, and a write scope includes the matching read scope.
+Each key carries a list of permissions. Grant only what an integration needs. Where read and write scopes are paired, a write scope includes the matching read scope.
 
 | Permission | Unlocks |
 | --- | --- |
@@ -32,7 +32,8 @@ Each key carries a list of permissions. Grant only what an integration needs. St
 | `checkout_api` | [Checkout sessions](https://docs.paysum.io/api/checkout/create-session) |
 | `withdrawal_api` | [Withdrawals](https://docs.paysum.io/api/withdrawals/list-wallets) |
 | `customer_balance_api` | [Customer balance](https://docs.paysum.io/api/customer-balance/list-customers) |
-| `all` | Every API |
+| `store:delete` | [Delete one store](/api#delete-a-store) with an emailed confirmation code. Only the owner can select **Delete Stores** when creating the key. |
+| `all` | Full store access. Excludes store deletion and separately granted account permissions. |
 
 ## Key lifecycle
 
