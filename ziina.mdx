@@ -1,0 +1,36 @@
+---
+title: "Connect Ziina"
+description: "Card payments on a Ziina hosted checkout."
+icon: "/images/brands/ziina.png"
+---
+
+Buyers pay once on Ziina by card, Apple Pay or Google Pay where available. Subscriptions are not supported.
+
+## Connect a store
+
+1. [In Ziina, select “Other builder or custom” and copy your access token.](https://ziina.com/business/connect)
+2. Open **Payments → Add method → Card payments → [Ziina](https://dashboard.paysum.io/payments?modal=payment-ziina)** in the Paysum dashboard.
+3. Paste the token in Paysum, choose the environment and select Connect.
+
+## Supported currencies
+
+[AED, BHD, EUR, GBP, INR, KWD, OMR, QAR, SAR, USD](https://docs.ziina.com/supported-currencies)
+
+The minimum payment is AED 2. Ziina settles in AED.
+
+For BHD, KWD and OMR, checkout rounds the total to the nearest 0.010.
+
+## Test checkout
+
+Use a test store with sample products. Sandbox payments can trigger real deliveries.
+
+1. **Sandbox** · [Test a successful payment and a decline with Ziina test cards.](https://docs.ziina.com/test-cards)
+2. Open **[Sales → Orders](https://dashboard.paysum.io/orders)** in the Paysum dashboard.
+
+Paysum checks the payment with Ziina before delivery. No webhook is required.
+
+## Before you go live
+
+[Choose Production for your live store.](https://dashboard.paysum.io/payments?modal=payment-ziina)
+
+[Ziina](https://docs.ziina.com/developers/custom-integration) · [Payment methods](/payments)
