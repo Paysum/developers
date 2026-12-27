@@ -275,8 +275,6 @@ body:has(#page-context-menu [aria-expanded="true"]) #paysum-copy-notice {
 .dark .paysum-search { background: #202020; color: #eee; border-color: #444; }
 .paysum-search::backdrop { background: #0002; }
 .paysum-search input {
-  position: sticky;
-  top: -8px;
   width: 100%;
   padding: 10px 12px;
   border: 1px solid #8886;

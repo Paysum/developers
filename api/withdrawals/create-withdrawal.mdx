@@ -94,12 +94,23 @@ Requests a withdrawal from one of the store’s wallets. The request is accepted
 
 Permission: `withdrawal_api`
 
+Only active store wallets support withdrawals. Check the currency and minimum for each wallet in [List wallets](/api/withdrawals/list-wallets).
+
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `currency` | body | string | yes | `BTC`, `LTC` or `ETH`. |
-| `amount` | body | number | yes | Amount to withdraw. Minimums: BTC 0.0001, LTC 0.001, ETH 0.001. |
+| `currency` | body | string | yes | `BTC`, `LTC`, `ETH`, `SOL`, `USDC`, `USDT`. |
+| `amount` | body | number | yes | The amount must meet the wallet’s `min_withdrawal`. |
 | `to_address` | body | string | yes | Destination address. Must be valid for the currency and differ from the store wallet. |
 | `webhook_url` | body | string | no | Receives `withdrawal.completed` or `withdrawal.failed`. |
+
+| Currency | Minimum withdrawal |
+| --- | --- |
+| `BTC` | 0.0001 |
+| `LTC` | 0.001 |
+| `ETH` | 0.001 |
+| `SOL` | 0.01 |
+| `USDC` | 1 |
+| `USDT` | 1 |
 | `metadata` | body | object | no | Key/value pairs echoed back in webhooks. |
 
 <Warning title="Irreversible">

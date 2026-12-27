@@ -78,6 +78,8 @@ console.log(response.status, data)
 
 Retrieves one order with its line items and the keys that were delivered.
 
+Amounts use the store currency. The `subtotal` is the value of all lines before adjustments. The `total` is the checkout amount after adjustments. Each item’s `amount` includes its share of those adjustments. Older orders without a checkout snapshot use the recorded line amounts.
+
 Permission: `orders:read`
 
 | Name | In | Type | Required | Description |

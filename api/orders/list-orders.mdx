@@ -1,6 +1,6 @@
 ---
 title: "List orders"
-description: "Lists orders, newest first, each with its line items. Amounts are in the store currency. Page with `next_offset` rather than counting: keep passing it as `offset` until it is null."
+description: "Lists orders newest first in the store currency. Pass `next_offset` as `offset` until it is null. A large order can span pages."
 icon: "receipt"
 ---
 
@@ -75,14 +75,16 @@ console.log(response.status, data)
 
 </ResponseExample>
 
-Lists orders, newest first, each with its line items. Amounts are in the store currency. Page with `next_offset` rather than counting: keep passing it as `offset` until it is null.
+Lists orders newest first in the store currency. Pass `next_offset` as `offset` until it is null. A large order can span pages.
+
+Each row covers only the lines on that page. The `subtotal` is their value before discounts and other adjustments. The `total` sums their charged amounts. For whole-order totals, collect distinct order IDs across pages and call `GET /v1/orders/{order_id}` once per ID.
 
 Permission: `orders:read`
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `limit` | query | integer | no | Number of results to return, between 1 and 100. |
-| `offset` | query | integer | no | Number of results to skip. |
+| `offset` | query | integer | no | Use the previous page’s `next_offset` to continue. |
 | `status` | query | string | no | For example `completed`, `pending`, `expired` or `refunded`. |
 | `email` | query | string | no | Exact customer email. |
 | `created_after` | query | string | no | ISO 8601 time, inclusive. |
@@ -92,7 +94,7 @@ Permission: `orders:read`
 | `created_at` | query | string | no | Earliest line creation time. |
 | `updated_at` | query | string | no | Latest line update, falling back to creation time. |
 
-Use `gt`, `gte`, `lt`, `lte`, `eq` or `neq` with either timestamp. Combine bounds to fetch whole orders for a custom range. Dates use midnight UTC. Include a timezone for timestamps.
+Use `gt`, `gte`, `lt`, `lte`, `eq` or `neq` with either timestamp. Combine bounds to filter by the order timestamps. A matching order can still span pages. Dates use midnight UTC. Include a timezone for timestamps.
 
 ```http
 GET /v1/orders?updated_at[gte]=2026-01-01&updated_at[lt]=2026-02-01

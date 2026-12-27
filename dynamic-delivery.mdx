@@ -28,7 +28,7 @@ Paysum sends a JSON `POST` with `event: "delivery.requested"`. Verify the `svix-
   "store_id": "00000000-0000-4000-8000-000000000001",
   "product": { "id": "prod_example", "name": "Lifetime License" },
   "variant": null,
-  "quantity": 1,
+  "quantity": 2,
   "customer": { "email": "buyer@example.com", "discord_id": null },
   "created_at": "2026-11-21T09:00:00.000Z"
 }
@@ -38,7 +38,7 @@ A retried request keeps the same `svix-id` header. Use that ID to save the goods
 
 ## Return the goods
 
-Return `2xx` within 15 seconds. Return one item per unit. For example:
+Return `2xx` within 15 seconds. Return exactly one item per unit. The request above needs two items.
 
 ```json
 { "items": ["EXAMPLE-KEY-1", "EXAMPLE-KEY-2"] }
@@ -46,7 +46,7 @@ Return `2xx` within 15 seconds. Return one item per unit. For example:
 
 Paysum also accepts an array of strings, `{ "item": "EXAMPLE-KEY" }`, `{ "content": "EXAMPLE-KEY" }`, or a plain text item. The response limit is 64 KB, with up to 100 items and up to 4,000 characters per item. Paysum does not follow redirects.
 
-An invalid, empty, or non-`2xx` response causes **Delivery failed**. Paysum can try again when the delivery is next requested. It stops calling your server for the delivery after it saves a valid response.
+A response with the wrong number of items, invalid content, or a non-`2xx` status causes **Delivery failed**. Paysum can try again when the delivery is next requested. It stops calling your server for the delivery after it saves a valid response.
 
 ## Replace a delivery manually
 

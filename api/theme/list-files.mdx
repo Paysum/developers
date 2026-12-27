@@ -1,6 +1,6 @@
 ---
 title: "List theme files"
-description: "Returns every file in the theme’s draft project. `source` is `template_files` once drafts exist; before that the files come from the store’s current theme. `sha256` lets you detect changes without downloading content."
+description: "Lists theme files, including saved Liquid drafts."
 icon: "palette"
 ---
 
@@ -64,7 +64,14 @@ console.log(response.status, data)
 
 </ResponseExample>
 
-Returns every file in the theme’s draft project. `source` is `template_files` once drafts exist; before that the files come from the store’s current theme. `sha256` lets you detect changes without downloading content.
+Lists theme files, including saved Liquid drafts.
+
+| `source` | Description |
+| --- | --- |
+| `liquid_theme` | Saved Liquid drafts or the store’s current theme. |
+| `template_files` | Fallback for stored template files. |
+
+`sha256` lets you detect changes without downloading content.
 
 Permission: `themes:read`
 

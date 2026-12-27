@@ -4,15 +4,15 @@ description: "Set up Custom script in the Paysum App Store and verify it on your
 icon: "https://docs.paysum.io/images/brands/apps/custom-script.svg"
 ---
 
-Use a custom script to add a widget or another hosted tool to your storefront. It runs on every store page, so choose a source you trust.
+Load a hosted script on the live storefront after visitors allow functional, analytics and marketing cookies. Scripts stay off in previews, checkout and delivery.
 
 ## Connect a script
 
-1. Open the [Paysum App Store](https://dashboard.paysum.io/external-services) and select **Custom script**.
-2. Click **Connect** and give the integration a name you’ll recognize, such as **Support chat**.
+1. In your [Paysum App Store](https://dashboard.paysum.io/external-services), select **Custom script** and click **Connect**.
+2. Enter an **Integration name**, for example **Support chat**.
 3. In **Script URL**, paste the HTTPS address of the script or a script tag with a `src` attribute. Inline code won’t run.
 4. If the script reads `data-api-key`, enter its **Public API key**. Visitors can see this value. Never use a secret key here.
-5. Click **Install**.
+5. Click **Install**. To update an existing connection, open its settings and click **Save changes**.
 
 <Frame>
   <img className="block dark:hidden" src="/images/guides/integrations/apps/custom-script.webp" alt="Custom script setup in Paysum with the configuration fields and Install button highlighted" width="1200" height="896" loading="lazy" />
@@ -21,8 +21,8 @@ Use a custom script to add a widget or another hosted tool to your storefront. I
 
 ## Verify the connection
 
-Open the storefront and check your browser’s Network panel for the script. Confirm that the feature it supplies loads and that checkout still works.
+On the live storefront, allow all three cookie categories and reload. Check the browser’s Network panel for the script and try the widget.
 
-If the integration is missing, verify your saved settings and reload the storefront. Browser extensions can block tracking or widgets, so try a clean browser profile when testing.
+In a fresh browser profile, the script stays off until you opt in. Declining any required category also prevents it from loading.
 
 See [all storefront integrations](/storefront-integrations).

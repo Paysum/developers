@@ -8,6 +8,8 @@ Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **H
 
 Omit `webhook_url` when you [create a checkout session](/api/checkout/create-session). If you also supply a callback URL, both destinations receive checkout events.
 
+Only registered store endpoints have delivery logs and replay. A direct callback for one session or withdrawal has no replay entry or `X-Webhook-Delivery` header.
+
 | Event | When Paysum sends it |
 | --- | --- |
 | `checkout.session.completed` | The buyer paid. |
