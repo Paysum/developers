@@ -1,6 +1,6 @@
 ---
 title: "Cash App and Venmo"
-description: "For direct Cash App and Venmo transfers, check the payment in your app and confirm it in Orders. No email forwarding is needed."
+description: "Confirm Venmo and direct Cash App transfers in Orders. If automatic confirmation is on for Cash App, review unmatched transfers. No email forwarding is needed."
 icon: "https://paysum.io/docs-icons/sidebar/brand-cashapp-glyph.png"
 ---
 
@@ -9,9 +9,15 @@ icon: "https://paysum.io/docs-icons/sidebar/brand-cashapp-glyph.png"
   <img className="hidden dark:block" src="/images/guides/payments/cash-app-connect.dark.webp" alt="Cash App connection dialog" width="1216" height="1008" loading="lazy" />
 </Frame>
 
-For direct Cash App and Venmo transfers, check the payment in your app and confirm it in Orders. No email forwarding is needed.
+Confirm Venmo and direct Cash App transfers in Orders. If automatic confirmation is on for Cash App, review unmatched transfers. No email forwarding is needed.
 
 [Cash App](https://dashboard.paysum.io/payments?modal=payment-cashapp) · [Venmo](https://dashboard.paysum.io/payments?modal=payment-venmo)
+
+## Automatic confirmation
+
+In a USD store, open Cash App → Automatic confirmation. If you see Connect Gmail, use the inbox that receives your Cash App receipts. Otherwise, follow the manual steps below.
+
+Google grants read-only access to your mailbox. Paysum checks Cash App receipts for pending orders and keeps payment details, not emails. Disconnect anytime.
 
 ## Set it up
 
@@ -38,7 +44,7 @@ Gmail sends the verification to the forwarding address. Paysum doesn’t use for
 
 ## Automatic confirmation with Cash App Pay
 
-If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery. Transfers sent directly to your $cashtag still need manual confirmation.
+If Square offers Cash App Pay at checkout, Paysum verifies the payment with Square before delivery.
 
 [Connect Square](/square)
 
