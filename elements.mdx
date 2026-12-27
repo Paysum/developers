@@ -20,7 +20,9 @@ Use Elements to put checkout on your page instead of in a [modal](/embed). One g
 
 ## Affiliate links
 
-Add `?ref=PARTNER` to a link to your site. Load `elements.js` on both the landing page and the checkout page. Elements keeps the referral for the current browser tab and sends it to checkout. The code must belong to your store.
+Add `?ref=PARTNER` to a link to your site. Load `elements.js` on both the landing page and the checkout page. The code must belong to your store.
+
+The script reads a referral only with marketing consent on your site. Carrying it to a second page requires session storage in the same tab and origin. Checkout separately checks marketing consent before applying the code automatically.
 
 ## Compose your checkout
 

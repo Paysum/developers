@@ -45,13 +45,15 @@ In **Catalog** → **Products**, open the product actions menu and select **Embe
 | `data-store-url` | Optional. Custom store origin, for example `https://shop.example.com`. The default uses your store's `mypaysum.io` subdomain. |
 | `data-lang` | Optional. `en`, `es`, `fr`, `de`, `ja`, or `zh`. The script uses the page or browser language if you omit it, with English as the fallback. |
 
-The script also works with buttons you add after the page loads. Disabled buttons do not open checkout. On small screens, checkout opens from the bottom of the page.
+The script also works with buttons you add after the page loads. Disabled buttons do not open checkout. The modal is centered by default. To open it as a bottom sheet on screens up to 640px wide, call `window.Paysum.configure({ mobileBottomSheet: true })`.
 
 For a product with variants, use one button with `data-product`. Buyers choose a variant in checkout, and the total updates to its price. Checkout hides sold-out variants if the product has **Hide out-of-stock variants** enabled. Otherwise, it shows them as unavailable.
 
 ## Affiliate links
 
-Add `?ref=PARTNER` to a link to your site. Load `embed.js` on both the landing page and the page with the buy button. The embed keeps the referral for the current browser tab and sends it to checkout. A newer referral link replaces it.
+Add `?ref=PARTNER` to a link to your site. Load `embed.js` on both the landing page and the page with the buy button. A newer referral link replaces the saved code.
+
+The script reads a referral only with marketing consent on your site. Carrying it to a second page requires session storage in the same tab and origin. Checkout separately checks marketing consent before applying the code automatically.
 
 Assign the code and commission rate to an affiliate in your store. Paysum validates the code and credits the affiliate's store balance after payment. Use [Get customer](/api/customers/get-customer) to retrieve assigned codes from your server.
 
@@ -67,7 +69,7 @@ On your site, call `window.Paysum.open(productId, options)` after the script loa
 
 Use `openBundle(bundleId, options)` for a bundle and `close()` to dismiss an open modal. Use `storeUrl` for a custom storefront origin, `lang` for the checkout language, and `checkoutPath` only if your checkout uses a path other than `/checkout`.
 
-Use `preload(productId, options)` to load checkout early, `retry(productId)` to reload a failed checkout, and `clearCache()` to remove inactive frames. Use `configure(options)` to set defaults and `destroy()` to remove the integration. `window.Swiftly` is a legacy alias.
+Use `preload(productId, options)` to load checkout early, `retry(productId)` to reload a failed checkout, and `clearCache()` to remove inactive frames. Use `configure(options)` to set defaults and `destroy()` to remove the integration.
 
 ## Events
 

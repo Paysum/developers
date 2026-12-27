@@ -136,4 +136,4 @@ List endpoints accept `limit` (1–100, default 20) and `offset` (default 0) and
 { "data": ["…"], "total": 42, "limit": 20, "offset": 0 }
 ```
 
-[List orders](https://docs.paysum.io/api/orders/list-orders) returns `next_offset` instead of a total. Pass it as `offset` until it is `null`.
+[List orders](https://docs.paysum.io/api/orders/list-orders) returns `next_offset` instead of an order count. Pass it as `offset` until it is `null`. Large orders can span pages, so fetch each distinct order ID once for complete totals.

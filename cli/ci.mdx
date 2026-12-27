@@ -19,6 +19,8 @@ Use this step after you check out the repository and make the `paysum` command a
 
 The command stops on conflicts. A clean runner has no sync state, so files that differ from the server can count as conflicts. Add `--force` only if repository files must overwrite matching dashboard drafts. On a clean runner, this does not remove server-only files. Restrict access to the branch before you enable the job.
 
+With CLI 1.2.0 or later, use `paysum publish --snapshot --yes` to publish a complete Liquid theme from the repository while leaving dashboard drafts untouched. Include every file the storefront needs. The snapshot does not inherit files from an earlier release.
+
 ## Exit codes
 
 | Code | Meaning |

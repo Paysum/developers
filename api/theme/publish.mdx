@@ -1,6 +1,6 @@
 ---
 title: "Publish theme"
-description: "Builds the drafts on the server and makes them the live storefront. Every publish is kept as a version you can restore from the dashboard."
+description: "Builds the saved drafts and publishes them to the live storefront."
 icon: "palette"
 ---
 
@@ -69,6 +69,8 @@ console.log(response.status, data)
 
 </ResponseExample>
 
-Builds the drafts on the server and makes them the live storefront. Every publish is kept as a version you can restore from the dashboard.
+Builds the saved drafts and publishes them to the live storefront.
+
+The dashboard keeps the 20 most recent saved versions. Older versions expire. A publish can succeed without saving a history entry or returning a warning. Keep a separate backup.
 
 Permission: `themes:write`

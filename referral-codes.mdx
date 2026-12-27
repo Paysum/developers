@@ -19,7 +19,7 @@ icon: "share-2"
     Enter a code, the affiliate’s email and their commission as a percentage of each order. Leave the email empty to only count how many orders a code brings in.
   </Step>
   <Step title="Share the link">
-    Copy the link from the code’s row. It is your store address with ?ref=CODE. A buyer who opens it is credited to that code for any order they place later from the same browser.
+    Copy the link from the code’s row. It adds `?ref=CODE` to your store address. With marketing consent, the storefront can save the code in local storage for later visits on the same origin.
   </Step>
   <Step title="Watch it pay out">
     When an order placed through the link is paid, the commission is added to the affiliate’s store credit and shown under Earned. They spend it at checkout like any store balance.
@@ -38,16 +38,22 @@ When a payment provider reports a full refund, the commission for that order is 
 
 ## Which link wins
 
-The most recent ?ref= link a buyer opened is the one that counts. Codes that are deactivated, expired or past their maximum uses are ignored at checkout.
+The latest eligible referral replaces the saved code. Checkout needs marketing consent for automatic attribution. Where available, a buyer can enter a code manually without that consent. A manual code takes priority.
+
+Checkout ignores inactive, expired or exhausted codes.
 
 ## Embeds and API checkout
 
-Referral links are read on your storefront. Checkouts started from the embed, Checkout Elements or the Checkout API run outside it, so a ?ref= visit usually isn’t carried over and those orders aren’t credited.
+A storefront visit usually does not carry over to an external checkout or the Checkout API. Embedded checkout ignores stored storefront codes.
+
+For [Checkout embed](/embed#affiliate-links) and [Checkout Elements](/elements#affiliate-links), load the script on both pages of your site.
+
+The script reads a referral only with marketing consent on your site. Carrying it to a second page requires session storage in the same tab and origin. Checkout separately checks marketing consent before applying the code automatically.
 
 ## If something does not work
 
 <Note title="What to check">
-  If an order wasn’t credited, check that the buyer opened the ?ref= link in the same browser they paid from, that the code is active, and that an affiliate email and commission are set on it.
+  Check marketing consent and browser storage for automatic referrals. Verify that the code is active and has an affiliate email and commission.
 </Note>
 
 Still stuck? [Contact support](https://docs.paysum.io/support) with the store, the page, and any order or request reference.

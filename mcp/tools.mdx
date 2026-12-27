@@ -233,7 +233,7 @@ Connect a store with `analytics:read` and ask “Graph paid sales for the last s
 | Tool | Permission | Purpose |
 | --- | --- | --- |
 | [`get_order`](/api/orders/get-order) | `orders:read` | Get one order with its line items and delivered keys. |
-| [`list_orders`](/api/orders/list-orders) | `orders:read` | List orders, newest first, with their line items. Continue with next_offset until it is null. |
+| [`list_orders`](/api/orders/list-orders) | `orders:read` | List orders newest first. Continue with `next_offset` until null. Large orders can span pages. Call `get_order` once per distinct ID for the full subtotal and charged total. |
 
 ## Owner profile
 

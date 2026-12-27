@@ -7,7 +7,7 @@ icon: "download"
 Use Node.js 20 or later on macOS, Linux, or Windows. If you already have the CLI, run `paysum --version` to check that it is available.
 
 ```bash
-npm install --global --ignore-scripts https://github.com/Paysum/cli/archive/refs/tags/v1.1.1.tar.gz
+npm install --global --ignore-scripts https://github.com/Paysum/cli/archive/refs/tags/v1.2.0.tar.gz
 paysum --version
 ```
 
@@ -15,13 +15,17 @@ paysum --version
 
 ## Connect a store
 
-In **Developers** → **API keys**, create a key. Give it `store:read` and `themes:write` to develop and publish themes. For read-only work, use `store:read` and `themes:read`. Copy the key when the dashboard shows it.
+In an interactive terminal, CLI 1.1 and later opens the browser when the server supports it and no key is set. Choose a store and approve access. Older versions and servers without browser sign-in may prompt for a store API key.
 
 ```bash
 paysum login
 paysum whoami
 ```
 
-Enter the key at the prompt. The CLI saves it in `~/.config/paysum/credentials.json` by default (`%APPDATA%\paysum\credentials.json` on Windows). If you sign in to more than one store, the CLI selects the key for the current theme folder.
+To use the key prompt in CLI 1.1 and later, run `paysum login --api-key` without a preset key.
+
+In **Developers** → **API keys**, create a key. Give it `store:read` and `themes:write` to develop and publish themes. For read-only work, use `store:read` and `themes:read`. Copy the key when the dashboard shows it.
+
+The CLI saves the selected credential in `~/.config/paysum/credentials.json` by default (`%APPDATA%\paysum\credentials.json` on Windows). If you sign in to more than one store, the CLI selects the key for the current theme folder.
 
 For commands other than `login`, set `PAYSUM_API_KEY` to use that key without saving it. See [CI and automation](/cli/ci).
