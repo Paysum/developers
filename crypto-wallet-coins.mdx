@@ -1,36 +1,53 @@
 ---
-title: "Bitcoin, Litecoin, Ethereum, Solana and USDC/USDT"
-description: "Accept six coins paid straight to your own wallet addresses, without a processor account."
+title: "Supported coins and networks"
+description: "Accept 16 assets, including 12 tokens on Ethereum mainnet."
 icon: "coins"
 ---
 
-You can accept six coins without any processor account. Every coin is paid straight to a wallet address you control — Paysum never holds the funds and there is no platform fee.
+Accept 16 assets, including 12 tokens on Ethereum mainnet.
 
-| Coin | Paid to |
+Each payment processor has its own list of coins and networks.
+
+| Currency | Network |
 | --- | --- |
-| Bitcoin (BTC) | Your Bitcoin address |
-| Litecoin (LTC) | Your Litecoin address |
-| Ethereum (ETH) | Your Ethereum address |
-| Solana (SOL) | Your Solana address |
-| USDC (Ethereum) | Your Ethereum address |
-| USDT (Ethereum) | Your Ethereum address |
+| Bitcoin (BTC) | Bitcoin |
+| Litecoin (LTC) | Litecoin |
+| Ethereum (ETH) | Ethereum |
+| Solana (SOL) | Solana |
+| USD Coin (USDC) | Ethereum (ERC-20) |
+| Tether (USDT) | Ethereum (ERC-20) |
+| Dai (DAI) | Ethereum (ERC-20) |
+| PayPal USD (PYUSD) | Ethereum (ERC-20) |
+| Pax Dollar (USDP) | Ethereum (ERC-20) |
+| Wrapped Bitcoin (WBTC) | Ethereum (ERC-20) |
+| Chainlink (LINK) | Ethereum (ERC-20) |
+| Uniswap (UNI) | Ethereum (ERC-20) |
+| Aave (AAVE) | Ethereum (ERC-20) |
+| The Graph (GRT) | Ethereum (ERC-20) |
+| Shiba Inu (SHIB) | Ethereum (ERC-20) |
+| Pepe (PEPE) | Ethereum (ERC-20) |
 
 ## Turn on a coin
 
-1. Open **Payments** → **Payment methods** → **Cryptocurrency**.
-2. Under **Coins**, enter **Your wallet address** for the coin.
-3. Turn the coin on. It stays off until the address is valid for that coin's network.
+1. Open Payments → Payment methods, select Paysum Crypto and choose a currency.
+2. Choose Paysum Wallet if available, or choose Your own wallet and enter a receiving address on the network shown. Select Enable at checkout.
 
-![The Cryptocurrency page with the Coins addresses](https://paysum.io/docs-assets/payments/crypto.webp)
+## Network and amount matter
 
-Each payment carries a small unique amount offset so Paysum can match it to one order on-chain. Tell buyers to send the exact amount shown at checkout.
+Send the exact amount, including the last digits, to the address shown at checkout.
+
+For ERC-20 payments, Paysum starts automatic delivery for eligible orders after 12 Ethereum confirmations.
 
 ## Withdrawing
 
-Payments sent directly to your address do not appear in Paysum Wallet. For earlier Paysum Wallet deposits, open **Payments** → **Wallet**. The chart shows the estimated USD value of the available balance. It excludes pending amounts.
+Direct payments to your own address do not appear in Paysum Wallet.
+
+Tokens go straight to the selected wallet. No separate sweep is needed.
+
+To withdraw ERC-20 tokens, the token wallet needs ETH at its own address to cover network fees.
 
 ## Next steps
 
-
-  - [Crypto payments and wallets](https://docs.paysum.io/crypto-payments)
-  - [Payment methods](https://docs.paysum.io/payments)
+- [Crypto payments and wallets](/crypto-payments)
+- [Payment methods](/payments)
+- [Create withdrawal](/api/withdrawals/create-withdrawal)

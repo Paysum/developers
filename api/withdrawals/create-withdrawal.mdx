@@ -98,20 +98,25 @@ Only active store wallets support withdrawals. Check the currency and minimum fo
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `currency` | body | string | yes | `BTC`, `LTC`, `ETH`, `SOL`, `USDC`, `USDT`. |
+| `currency` | body | string | yes | `BTC`, `LTC`, `ETH`, `SOL`, `USDC`, `USDT`, `DAI`, `PYUSD`, `USDP`, `WBTC`, `LINK`, `UNI`, `AAVE`, `GRT`, `SHIB`, `PEPE`. |
 | `amount` | body | number | yes | The amount must meet the wallet’s `min_withdrawal`. |
 | `to_address` | body | string | yes | Destination address. Must be valid for the currency and differ from the store wallet. |
 | `webhook_url` | body | string | no | Receives `withdrawal.completed` or `withdrawal.failed`. |
-
-| Currency | Minimum withdrawal |
-| --- | --- |
-| `BTC` | 0.0001 |
-| `LTC` | 0.001 |
-| `ETH` | 0.001 |
-| `SOL` | 0.01 |
-| `USDC` | 1 |
-| `USDT` | 1 |
 | `metadata` | body | object | no | Key/value pairs echoed back in webhooks. |
+
+| Currency | Minimum withdrawal | Decimal places |
+| --- | --- | --- |
+| `BTC` | 0.0001 | 8 |
+| `LTC` | 0.001 | 8 |
+| `ETH` | 0.001 | 8 |
+| `SOL` | 0.01 | 8 |
+| `USDC`, `USDT`, `DAI`, `PYUSD`, `USDP`, `GRT` | 1 | 6 |
+| `WBTC` | 0.00001 | 8 |
+| `LINK`, `UNI` | 0.1 | 6 |
+| `AAVE` | 0.01 | 8 |
+| `SHIB`, `PEPE` | 100000 | 2 |
+
+To withdraw ERC-20 tokens, the token wallet needs ETH at its own address to cover network fees. [Supported coins and networks](/crypto-wallet-coins)
 
 <Warning title="Irreversible">
 Crypto transfers cannot be reversed. Validate destination addresses on your side before calling this endpoint.

@@ -4,28 +4,21 @@ description: "Understand wallet balances, blockchain confirmation, and crypto wi
 icon: "bitcoin"
 ---
 
-<Frame caption="Crypto options in Payment methods.">
-  <img className="block dark:hidden" src="/images/guides/payments/crypto.webp" alt="Crypto options in Payment methods" width="2400" height="2625" loading="eager" />
-  <img className="hidden dark:block" src="/images/guides/payments/crypto.dark.webp" alt="Crypto options in Payment methods" width="2400" height="2625" loading="lazy" />
-</Frame>
-
 ## Set it up
 
-<Icon src="/images/brands/bitcoin.svg" size={20} /> Bitcoin · <Icon src="/images/brands/ltc.svg" size={20} /> Litecoin · <Icon src="/images/brands/eth.svg" size={20} /> Ethereum
+[Supported coins and networks](/crypto-wallet-coins)
 
-<Icon src="/images/brands/sol.svg" size={20} /> Solana · <Icon src="/images/brands/usdc.svg" size={20} /> USDC on Ethereum · <Icon src="/images/brands/usdt.svg" size={20} /> USDT on Ethereum
-
-Paysum Premium is required for direct USDC and USDT payments. For third-party providers, see [Payment methods](/payments#crypto-providers).
+Each payment processor has its own list of coins and networks. [Payment methods](/payments#crypto-providers)
 
 <Steps>
   <Step title="Configure supported coins">
-    Open the payment method settings and enable the coins you intend to accept.
+    Open Payments → Payment methods, select Paysum Crypto and choose a currency.
   </Step>
   <Step title="Inspect the wallet">
-    Open **Payments** → **Wallet** to see earlier Paysum Wallet deposits. Direct payments to your own address do not appear here.
+    Choose Paysum Wallet if available, or choose Your own wallet and enter a receiving address on the network shown. Select Enable at checkout.
   </Step>
   <Step title="Check an order payment">
-    Use the amount and address shown by the actual payment page. Wait for the required confirmation instead of assuming a submitted transaction is complete.
+    Send the exact amount, including the last digits, to the address shown at checkout.
   </Step>
   <Step title="Review withdrawals">
     Select **Withdraw** next to a coin with an available balance. Check the destination and network before you submit the request.
@@ -34,11 +27,21 @@ Paysum Premium is required for direct USDC and USDT payments. For third-party pr
 
 ## Network and amount matter
 
+For ERC-20 payments, Paysum starts automatic delivery for eligible orders after 12 Ethereum confirmations.
+
+Tokens go straight to the selected wallet. No separate sweep is needed.
+
 A payment to the wrong address or network is not a normal pending order. Review the transaction on the correct chain and compare the address and amount with the order’s payment instructions.
 
 ## Fees and available balance
 
-Paysum charges a 2% fee on withdrawals from built-in crypto wallets on Free and 0% on Premium. Blockchain network fees still apply on both plans. Check the fee and the available wallet balance before you confirm a withdrawal.
+Only native coin withdrawals may carry a plan fee (2% on Free, 0% on Premium). Network fees apply.
+
+To withdraw ERC-20 tokens, the token wallet needs ETH at its own address to cover network fees.
+
+**Payments** → **Wallet**
+
+Direct payments to your own address do not appear in Paysum Wallet.
 
 The chart shows the estimated USD value of the available balance. It excludes pending amounts and does not show a value for coins when their price is unavailable.
 
