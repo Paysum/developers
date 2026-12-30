@@ -114,6 +114,8 @@ Implement `checkOrder` using your own server. [Retrieve the session](/api/checko
 
 Deliver once per verified order, even after a reload or repeated webhook. Your server handles receipts and custom line-item fulfillment. For catalog orders, stock and fulfillment follow the product settings. The creating key can retrieve the completed `order_id`. Treat it as private. On your server, request `GET /api/v1/app/delivery/{order_id}` from the API host and check the returned order and delivery authorization. Show the buyer only their purchased items. Serve eligible downloads through your own backend, preserving the download limits. Keep upstream links and branding off the buyer page.
 
+Resend delivery emails through your own email service. The manual resend endpoint returns HTTP 409 for inline orders. When a buyer requests a file, have your server fetch it from the API host using the relative download path and stream it as an attachment without redirects. In the Node example, set `CATALOG_PRODUCT_ID` to the ID of a product with downloadable files.
+
 [Download the Node 24 example](https://raw.githubusercontent.com/Paysum/developers/main/examples/inline-checkout.zip). It demonstrates an order tied to a browser session, a retry after refresh, and server-verified confirmation. Use disposable test data when testing fulfillment.
 
 ## Supported orders
