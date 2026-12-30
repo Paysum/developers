@@ -6,6 +6,8 @@ icon: "shopping-cart"
 
 `POST /v1/checkout/sessions/{session_id}/cancel`
 
+An [inline session](/inline-checkout) can only be cancelled before payment starts. Check its current status if cancellation returns `409`.
+
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
 </Accordion>

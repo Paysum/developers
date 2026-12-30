@@ -6,6 +6,8 @@ icon: "shopping-cart"
 
 `GET /v1/checkout/sessions/{session_id}`
 
+An [inline session](/inline-checkout) returns payment options and requirements without a checkout URL. While the status is `processing`, resume the same payment with the payment endpoint. Only `completed` confirms the order. The creating key can read the completed order ID.
+
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
 </Accordion>

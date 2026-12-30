@@ -1,6 +1,6 @@
 ---
 title: "Create session"
-description: "Creates a hosted checkout session and returns the URL to redirect your customer to. Pass either `line_items` (custom priced items) or `product_ids` (products from your store, delivered automatically) - not both."
+description: "Create a checkout for catalog products or custom items. Choose hosted or inline payment."
 icon: "shopping-cart"
 ---
 
@@ -112,7 +112,8 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 | --- | --- | --- | --- | --- |
 | `line_items` | body | object[] | no | Custom items with their own name and price. Required unless `product_ids` is set. |
 | `product_ids` | body | object[] | no | Products from your store. Stock is checked and delivery is handled for you. Required unless `line_items` is set. |
-| `customer_email` | body | string | no | Prefills the email field at checkout. |
+| `ui_mode` | body | string | no | Defaults to `hosted`. For [inline checkout](/inline-checkout), send `inline` with a scoped key, buyer email and Idempotency-Key header. Omit redirect URLs. |
+| `customer_email` | body | string | no | Required for inline checkout. Prefills the email field on hosted checkout. |
 | `customer_name` | body | string | no | Prefills the customer name. |
 | `success_url` | body | string | no | Where the customer lands after paying. |
 | `cancel_url` | body | string | no | Where the customer lands if they abandon checkout. |
@@ -128,14 +129,14 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 | `disable_gift_cards` | body | boolean | no | Prevent gift card redemption for this session. |
 
 <Note title="Note">
-Keys with no permissions at all are accepted by the Checkout API for backwards compatibility.
+Legacy keys without permissions can create hosted sessions only.
 </Note>
 
 Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **HTTPS endpoints** → **New webhook**. Enter a public HTTPS URL, select events and save. This applies to every checkout in this store.
 
 ## Use the response
 
-Redirect the buyer to `url`. Save the session `id` with your order so your server can [look up the session](/api/checkout/get-session) later. A new session has `status: "pending"`; creating it does not confirm payment.
+For [inline checkout](/inline-checkout), render the returned options and start payment on your server with `POST /v1/checkout/sessions/{session_id}/payment`. For hosted checkout, redirect the buyer to `url`. Save the session `id` with your order so your server can [look up the session](/api/checkout/get-session) later. A new session has `status: "pending"`; creating it does not confirm payment.
 
 For custom `line_items`, fulfill the order only after you receive and verify the `checkout.session.completed` [webhook](/webhooks). For `product_ids`, Paysum uses the catalog prices and delivery settings.
 

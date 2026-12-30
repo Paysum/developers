@@ -1,0 +1,123 @@
+---
+title: "Inline checkout"
+description: "Build and brand your checkout on your site. Your server creates the order and verifies payment without a hosted checkout page."
+icon: "code-xml"
+---
+
+You control the cart, contact form, payment selector, pay button and confirmation page. The buyer stays on your domain. Use Stripe's Payment Element for cards or render the exact transfer instructions for an eligible cryptocurrency. A zero-price order needs no provider.
+
+Your server calls the Checkout API. Keep the store key, session ID and order ID on the server. Keep each order bound to its buyer. Send your browser only display fields and the selected payment instructions. No Paysum script, logo, page or return URL is required.
+
+## 1. Create a session on your server
+
+Use a key with `checkout_api`, a unique order reference, the buyer's email and a stable `Idempotency-Key`. Reuse the same key and body after a timeout. Set prices from your own server records or pass [catalog product IDs](/api/checkout/create-session). Never accept the price or a provider reference from the browser.
+
+```bash
+curl https://api.paysum.io/v1/checkout/sessions \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H "Idempotency-Key: order-4821-attempt-1" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ui_mode": "inline",
+    "client_reference_id": "4821",
+    "customer_email": "buyer@example.com",
+    "line_items": [{"name": "Tide Atlas", "price": 24, "quantity": 1}]
+  }'
+```
+
+The response has no hosted URL. Save `id` against order 4821. Show only the returned `payment_methods`. Each method's `total_amount` includes the merchant's fee or discount. Display that amount and currency before the buyer commits.
+
+```json
+{
+  "id": "cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6",
+  "ui_mode": "inline",
+  "status": "pending",
+  "total_amount": 24,
+  "currency": "USD",
+  "expires_at": "2027-01-02T10:00:00.000Z",
+  "line_items": 1,
+  "payment_methods": [{ "id": "stripe", "total_amount": 24 }],
+  "questions": [],
+  "requirements": { "billing": false, "terms": null, "immediate": false }
+}
+```
+
+Render each question's `label` and `hint` as text. Respect `required`. For `text` and `link` fields, send the response string in `answers[question.id]`. For a checked `agreement` or `confirmation`, send `JSON.stringify([question.label, question.hint])`. Leave unchecked optional answers out. Links must start with HTTPS.
+
+If `requirements.billing` is true, collect `billing_address`. If `terms` is present, display the terms and collect `store_terms_accepted`. If `immediate` is true, collect `immediate_delivery_requested`. Send each boolean only after the buyer agrees.
+
+## 2. Start or resume payment
+
+`POST /v1/checkout/sessions/{session_id}/payment` uses the same server credential. Submit the selected method and the buyer's answers. For a card, the response contains a short-lived Stripe Checkout client secret. Send it only to that buyer over HTTPS. Keep it out of URLs, logs and persistent browser storage.
+
+```bash
+curl "https://api.paysum.io/v1/checkout/sessions/$SESSION_ID/payment" \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"payment_method": "stripe", "answers": {}}'
+```
+
+| Method | What to render |
+| --- | --- |
+| `stripe` | Mount a Payment Element using `payment.client_secret` and the publishable key for the store's connected Stripe account and mode. |
+| A returned ticker such as `btc` or `usdc` | Display `payment.amount` without rounding, `currency`, `network`, `address`, any `contract_address`, `confirmations_required` and `expires_at`. You can encode `payment_uri` in a QR code. Stop displaying transfer instructions at expiry. |
+| `free` | Place the order, then check its status. |
+
+If `payment` is null, check status without asking the buyer to pay again. If the response is lost, read the session and repeat the payment request with the same method to recover an open payment. A processing session is tied to one order. Don't switch methods, cancel a processing order or start a second payment to resolve an uncertain result.
+
+### Card form in your page
+
+Load [Stripe.js](https://docs.stripe.com/sdks/stripejs-versioning) directly from Stripe. Here, `clientSecret` comes from your server. Stripe collects the card details. The session accepts cards only. [Conditional confirmation](https://docs.stripe.com/js/custom_checkout/confirm) keeps the buyer on this page. The issuing bank can still require authentication.
+
+```html
+<script src="https://js.stripe.com/clover/stripe.js"></script>
+<form id="card-form">
+  <div id="card"></div>
+  <button disabled id="pay">Pay</button>
+  <p role="status" id="status"></p>
+</form>
+```
+
+```javascript
+async function showCard(publishableKey, clientSecret, checkOrder) {
+  const checkout = Stripe(publishableKey).initCheckout({ clientSecret })
+  const { actions } = await checkout.loadActions()
+  if (!actions) throw Error('Card entry unavailable')
+  const pay = document.querySelector('#pay')
+  const status = document.querySelector('#status')
+  checkout.createPaymentElement().mount('#card')
+  pay.textContent = 'Pay ' + actions.getSession().total.total.amount
+  pay.disabled = false
+  document.querySelector('#card-form').onsubmit = async event => {
+    event.preventDefault()
+    if (pay.disabled) return
+    pay.disabled = true
+    try {
+      const result = await actions.confirm({ redirect: 'if_required', returnUrl: location.href })
+      if (result.type === 'error') {
+        status.textContent = 'Check your card details or use another card.'
+        pay.disabled = false
+        return
+      }
+      status.textContent = 'Checking payment…'
+      await checkOrder()
+    } catch {
+      status.textContent = 'Reload this page to check your order before trying again.'
+    }
+  }
+}
+```
+
+## 3. Confirm and deliver on your site
+
+Implement `checkOrder` using your own server. [Retrieve the session](/api/checkout/get-session) with the store key. Check `id`, `client_reference_id`, currency, selected method and the quoted total. Show confirmation only for `completed`. While `processing`, poll every few seconds with backoff or wait for a [signed webhook](/webhooks). Handle cancelled and expired orders without a redirect. A late payment can still complete an expired session.
+
+Deliver once per verified order, even after a reload or repeated webhook. Your server handles receipts and custom line-item fulfillment. For catalog orders, stock and fulfillment follow the product settings. The creating key can retrieve the completed `order_id`. Treat it as private. On your server, request `GET /api/v1/app/delivery/{order_id}` from the API host and check the returned order and delivery authorization. Show the buyer only their purchased items. Serve eligible downloads through your own backend, preserving the download limits. Keep upstream links and branding off the buyer page.
+
+[Download the Node 24 example](https://raw.githubusercontent.com/Paysum/developers/main/examples/inline-checkout.zip). It demonstrates an order tied to a browser session, a retry after refresh, and server-verified confirmation. Use disposable test data when testing fulfillment.
+
+## Supported orders
+
+Inline checkout supports one-time digital products and custom items. Use up to 100 lines, with up to 10,000 units per line. Use a store currency with at most two decimal places. Redirect-only methods, shipped products, subscriptions, required Discord connections, coupons and gift cards are unavailable. A store with no compatible method gets `inline_unavailable` instead of a hosted link.
+
+Cards require a connected Stripe account with a webhook secret. Automatic tax, business detail collection and paid invoice generation must be off for this integration. Leave at least 31 minutes on the session to start card payment. Card payments have up to one hour to complete. Crypto quotes last up to 15 minutes. A shorter session deadline always wins. No checkout redirect URLs are accepted.
