@@ -113,8 +113,8 @@ for (const entry of owners) {
     'icon: ' + JSON.stringify(icon), '---', '', firstLine, '',
     ...(examples ? [examples, ''] : []),
     'Requires ' + code(permission) + '. ' + keyHelp, '',
-    '[Rate limits](/api/rate-limits) · ' + code(op['x-rate-limit'].match(/\d+/)[0]) + ' / ' + code('1h') +
-      (op['x-additional-hourly-limit'] ? ' · ' + code(op['x-additional-hourly-limit']) + ' / ' + code('1h') : ''),
+    '[Rate limits](/api/rate-limits) · ' + (op['x-additional-hourly-limit'] ? code(op['x-additional-hourly-limit']) + ' / ' + code('1h') + ' · ' : '') +
+      code(op['x-rate-limit'].match(/\d+/)[0]) + ' / ' + code('1h'),
   ]
   if (op.requestBody?.content['multipart/form-data']) {
     lines.push('', 'Upload a single file as multipart form data or use the JSON example.', '',

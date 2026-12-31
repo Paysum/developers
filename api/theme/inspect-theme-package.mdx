@@ -6,9 +6,168 @@ icon: "palette"
 
 `POST /v1/theme/library/check`
 
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://api.paysum.io/v1/theme/library/check' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "name": "Winter",
+    "files": [
+      {
+        "path": "config/theme.json",
+        "content": "{\"slug\":\"winter\",\"name\":\"Winter\"}"
+      },
+      {
+        "path": "layout/theme.liquid",
+        "content": "<main>{{ content_for_layout }}</main>"
+      },
+      {
+        "path": "templates/index.liquid",
+        "content": "<h1>Winter collection</h1>"
+      },
+      {
+        "path": "templates/product.liquid",
+        "content": "<h1>{{ product.name }}</h1>"
+      },
+      {
+        "path": "templates/page.liquid",
+        "content": "<h1>{{ page.title }}</h1>"
+      }
+    ]
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/theme/library/check", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "name": "Winter",
+    "files": [
+      {
+        "path": "config/theme.json",
+        "content": "{\"slug\":\"winter\",\"name\":\"Winter\"}"
+      },
+      {
+        "path": "layout/theme.liquid",
+        "content": "<main>{{ content_for_layout }}</main>"
+      },
+      {
+        "path": "templates/index.liquid",
+        "content": "<h1>Winter collection</h1>"
+      },
+      {
+        "path": "templates/product.liquid",
+        "content": "<h1>{{ product.name }}</h1>"
+      },
+      {
+        "path": "templates/page.liquid",
+        "content": "<h1>{{ page.title }}</h1>"
+      }
+    ]
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/theme/library/check",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "name": "Winter",
+      "files": [
+        {
+          "path": "config/theme.json",
+          "content": "{\"slug\":\"winter\",\"name\":\"Winter\"}"
+        },
+        {
+          "path": "layout/theme.liquid",
+          "content": "<main>{{ content_for_layout }}</main>"
+        },
+        {
+          "path": "templates/index.liquid",
+          "content": "<h1>Winter collection</h1>"
+        },
+        {
+          "path": "templates/product.liquid",
+          "content": "<h1>{{ product.name }}</h1>"
+        },
+        {
+          "path": "templates/page.liquid",
+          "content": "<h1>{{ page.title }}</h1>"
+        }
+      ]
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "kind": "liquid",
+  "name": "Winter collection",
+  "files": 5,
+  "settings": 0,
+  "skipped": 0,
+  "assets": 0,
+  "rendered": true
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
 Requires `theme_library:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
 
-[Rate limits](/api/rate-limits) · `1000` / `1h` · `25` / `1h`
+[Rate limits](/api/rate-limits) · `25` / `1h` · `1000` / `1h`
 
 | Name | In | Type | Required | Example |
 | --- | --- | --- | --- | --- |

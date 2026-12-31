@@ -6,6 +6,109 @@ icon: "store"
 
 `GET /v1/store/settings`
 
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/store/settings' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/store/settings", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/store/settings",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "name": "Winter collection",
+  "description": "Our seasonal range",
+  "category": "digital-products",
+  "onboarding_completed": true,
+  "particles_count": 40,
+  "particles_speed": 5,
+  "under_maintenance": false,
+  "show_products_sold": true,
+  "hide_sold_out_products": false,
+  "hide_stock_count": false,
+  "show_purchase_stats": true,
+  "automatic_feedback": true,
+  "purchase_alerts": true,
+  "allow_vpn_checkout": true,
+  "agent_access": true,
+  "maintenance_notice": {},
+  "store_announcement": "Free shipping this week",
+  "announcement_icon": "Bell",
+  "announcement_size": "md",
+  "announcement_color": "#065cff",
+  "announcement_position": "top",
+  "announcement_motion": "none",
+  "announcement_messages": [
+    "Winter collection is available."
+  ],
+  "banner_social_link": "https://example.com/profile",
+  "banner_social_icon": "discord",
+  "discord_link": "https://discord.gg/example",
+  "google_site_verification": "verification_code",
+  "slug": "winter-collection",
+  "currency_code": "USD",
+  "updated_at": "2027-01-18T12:00:00Z"
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
 Requires `store_settings:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
 
 [Rate limits](/api/rate-limits) · `1000` / `1h`

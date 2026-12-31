@@ -486,6 +486,8 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 | [`POST /v1/gift-cards`](/api/finance/create-gift-card) | `gift_issuance:write` | Create gift card |
 | [`PATCH /v1/gift-cards/{card_id}`](/api/finance/edit-gift-card) | `gift_issuance:write` | Edit gift card |
 | [`DELETE /v1/gift-cards/{card_id}`](/api/finance/delete-gift-card) | `gift_issuance:write` | Delete gift card |
+| [`GET /v1/payment-providers/custom/worker`](/api/finance/get-worker-settings) | `payment_setup:read` | Get worker settings |
+| [`PUT /v1/payment-providers/custom/worker`](/api/finance/set-worker-settings) | `provider_setup:write` | Set worker settings |
 | [`GET /v1/payment-methods`](/api/finance/list-payment-methods) | `payment_setup:read` | List payment methods |
 | [`PATCH /v1/payment-methods/{method}`](/api/finance/update-payment-method) | `payment_setup:write` | Update payment method |
 | [`GET /v1/payment-providers`](/api/finance/list-payment-providers) | `payment_setup:read` | List payment providers |
@@ -517,6 +519,9 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 | [`GET /v1/buyer-login/google`](/api/customers/get-google-sign-in) | `buyer_identity:read` | Get Google sign in |
 | [`PUT /v1/buyer-login/google`](/api/customers/set-google-sign-in) | `buyer_identity:write` | Set Google sign in |
 | [`DELETE /v1/buyer-login/google`](/api/customers/disable-google-sign-in) | `buyer_identity:write` | Disable Google sign in |
+| [`GET /v1/buyers`](/api/customers/search-buyers) | `buyer_directory:read` | Search buyers |
+| [`GET /v1/buyers/history`](/api/customers/get-buyer-history) | `buyer_directory:read` | Get buyer history |
+| [`GET /v1/buyers/balance-activity`](/api/customers/list-balance-activity) | `buyer_directory:read` | List balance activity |
 
 ## Owner permissions · Store
 

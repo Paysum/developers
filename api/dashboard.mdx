@@ -4,11 +4,15 @@ description: "Find the API calls behind dashboard tasks and learn which steps ne
 icon: "list"
 ---
 
-Pick a dashboard path in the table or open the [Store API directory](/api/operations) for the full list. Each reference page has the permission, request examples in cURL, JavaScript and Python, and sample JSON responses.
+Find your dashboard page in the table below. Each link opens a reference with the required permission, requests in cURL, JavaScript and Python, and JSON responses.
+
+[Store API directory](/api/operations)
 
 ## Choose a key
 
-In [API keys](https://dashboard.paysum.io/api-keys), search for the permission shown on the endpoint. Choose only the grants you need. A write permission includes the matching read permission.
+[API keys](https://dashboard.paysum.io/api-keys)
+
+Search by the permission shown on the endpoint. Choose only the grants you need. A write permission includes the matching read permission.
 
 An owner permission must be selected individually. Only the current owner can grant it to a first-party key. Full access, OAuth and MCP exclude these grants. Account-wide permissions can affect several stores. Keep keys on the server.
 
@@ -26,7 +30,11 @@ curl --fail-with-body --silent --show-error \
     [(.key | ascii_upcase), $path, .value["x-required-permission"]] | @tsv'
 ```
 
-`x-owner-only` · `x-store-operation` · `x-mcp-tool`
+Use the OpenAPI extensions to distinguish REST actions from MCP tools.
+
+- `x-owner-only` · Only a first-party key from the current store owner can call this operation.
+- `x-store-operation` · The stable name of the owner action.
+- `x-mcp-tool` · The name of the corresponding tool when the operation also supports MCP.
 
 ## Change one variant price
 
@@ -60,8 +68,8 @@ console.log(saved.id, saved.price)
 
 ## Handle sensitive changes
 
-- Use [List inventory](/api/products/list-inventory) for counts. Only grant `stock_items:read` when you need the actual unsold items. Keep them out of logs.
-- [Create managed key](/api/team/create-managed-key) can issue a limited child key. The parent must explicitly hold every requested permission, including `groups:read` in the example. Read [List managed keys](/api/team/list-managed-keys) first. Save the new value once.
+- [List inventory](/api/products/list-inventory) · Read counts without exposing inventory. Grant access to unsold items only when needed. Keep them out of logs. `stock_items:read`
+- [List managed keys](/api/team/list-managed-keys) → [Create managed key](/api/team/create-managed-key) · The parent must explicitly hold every permission requested for a child key. Save the new key when it appears. The example uses `groups:read`.
 - For a timeout during an import, payment, delivery or campaign, check the saved state before retrying. An unknown outcome can still mean the change took effect.
 - For large changes, try a separate test store first. The examples use fictional IDs. Replace them with values from the same store.
 
@@ -88,7 +96,7 @@ console.log(saved.id, saved.price)
 | `/coupons` | [List coupons](/api/coupons/list-coupons) · [Create coupon](/api/coupons/create-coupon) · [Update coupon](/api/coupons/update-coupon) · [Delete coupon](/api/coupons/delete-coupon) |
 | `/custom-domain` | [Connect domain](/api/domains/connect-domain) · [Get domain setup](/api/domains/get-domain-setup) · [Refresh domain status](/api/domains/refresh-domain-status) · [Disconnect domain](/api/domains/disconnect-domain) |
 | `/custom-pages` | [List pages](/api/content/list-pages) · [Create page](/api/content/create-page) · [Update page](/api/content/update-page) · [Delete page](/api/content/delete-page) |
-| `/customers` | [List customers](/api/customers/list-customers) · [Get customer](/api/customers/get-customer) · [Update customer VIP](/api/customers/update-customer-vip) · [Add balance](/api/customer-balance/add-balance) · [Deduct balance](/api/customer-balance/deduct-balance) |
+| `/customers` | [Search buyers](/api/customers/search-buyers) · [Get buyer history](/api/customers/get-buyer-history) · [List balance activity](/api/customers/list-balance-activity) · [List customers](/api/customers/list-customers) · [Get customer](/api/customers/get-customer) · [Update customer VIP](/api/customers/update-customer-vip) · [Add balance](/api/customer-balance/add-balance) · [Deduct balance](/api/customer-balance/deduct-balance) |
 | `/customization` | [Get visual style](/api/storefront/get-visual-style) · [Update visual style](/api/storefront/update-visual-style) · [Create store link](/api/storefront/create-store-link) · [Upload store media](/api/products/upload-store-media) |
 | `/discord-bots` | [Create Discord bot](/api/discord/create-discord-bot) · [Configure Discord bot](/api/discord/configure-discord-bot) · [Get Discord bot status](/api/discord/get-discord-bot-status) · [Restart Discord bot](/api/discord/restart-discord-bot) · [List Discord bot logs](/api/discord/list-discord-bot-logs) |
 | `/discord/integration` | [Connect Discord server](/api/discord/connect-discord-server) · [Set Discord sign in](/api/discord/set-discord-sign-in) · [Replace Discord mappings](/api/discord/replace-discord-mappings) · [Grant Discord role](/api/discord/grant-discord-role) · [Revoke Discord role](/api/discord/revoke-discord-role) |
@@ -96,7 +104,7 @@ console.log(saved.id, saved.price)
 | `/email` | [Create campaign](/api/marketing/create-campaign) · [Preview campaign](/api/marketing/preview-campaign) · [Test campaign](/api/marketing/test-campaign) · [Send campaign](/api/marketing/send-campaign) · [Cancel campaign](/api/marketing/cancel-campaign) |
 | `/email-editor` | [Get order emails](/api/checkout-settings/get-order-emails) · [Update order emails](/api/checkout-settings/update-order-emails) · [Preview delivery email](/api/notifications/preview-delivery-email) · [Test order email](/api/notifications/test-order-email) |
 | `/email/audience` | [List marketing contacts](/api/marketing/list-marketing-contacts) · [Import customer contacts](/api/marketing/import-customer-contacts) · [Import marketing contacts](/api/marketing/import-marketing-contacts) · [Export marketing contacts](/api/marketing/export-marketing-contacts) |
-| `/email/recovery` | [List cart recoveries](/api/marketing/list-cart-recoveries) · [Get cart recovery](/api/marketing/get-cart-recovery) |
+| `/email/recovery` | [Get marketing settings](/api/marketing/get-marketing-settings) · [Update marketing settings](/api/marketing/update-marketing-settings) · [List cart recoveries](/api/marketing/list-cart-recoveries) · [Get cart recovery](/api/marketing/get-cart-recovery) |
 | `/email/settings` | [Get marketing settings](/api/marketing/get-marketing-settings) · [Update marketing settings](/api/marketing/update-marketing-settings) |
 | `/external-services` | [List integration providers](/api/integrations/list-integration-providers) · [Set store integration](/api/integrations/set-store-integration) · [Create store script](/api/integrations/create-store-script) · [Toggle store script](/api/integrations/toggle-store-script) |
 | `/feedback-management` | [Create review dispute](/api/reviews/create-review-dispute) · [Resolve review dispute](/api/reviews/resolve-review-dispute) · [Create review email block](/api/reviews/create-review-email-block) · [Create review ip block](/api/reviews/create-review-ip-block) · [Update review reward](/api/reviews/update-review-reward) |
@@ -113,7 +121,7 @@ console.log(saved.id, saved.price)
 | `/oauth/authorize` | [List app connections](/api/team/list-app-connections) · [Disconnect app](/api/team/disconnect-app) |
 | `/orders` | [List orders](/api/orders/list-orders) · [Get order](/api/orders/get-order) · [Get order version](/api/orders/get-order-version) · [Reject pending order](/api/orders/reject-pending-order) · [Resend order delivery](/api/orders/resend-order-delivery) |
 | `/payment-links` | [List payment link products](/api/finance/list-payment-link-products) · [Create payment link](/api/finance/create-payment-link) · [List payment links](/api/finance/list-payment-links) · [Update payment link](/api/finance/update-payment-link) |
-| `/payment-plugins` | [List payment providers](/api/finance/list-payment-providers) · [Set payment provider](/api/finance/set-payment-provider) · [Test payment provider](/api/finance/test-payment-provider) · [Get payment worker](/api/finance/get-payment-worker) |
+| `/payment-plugins` | [List payment providers](/api/finance/list-payment-providers) · [Set payment provider](/api/finance/set-payment-provider) · [Test payment provider](/api/finance/test-payment-provider) · [Get payment worker](/api/finance/get-payment-worker) · [Get worker settings](/api/finance/get-worker-settings) · [Set worker settings](/api/finance/set-worker-settings) |
 | `/payments` | [List payment methods](/api/finance/list-payment-methods) · [Update payment method](/api/finance/update-payment-method) · [Set crypto settlement](/api/finance/set-crypto-settlement) · [List crypto receipts](/api/finance/list-crypto-receipts) |
 | `/premium` | [Get account plan](/api/account/get-account-plan) · [List Premium invoices](/api/account/list-premium-invoices) |
 | `/product-reports` | [Search product reports](/api/reviews/search-product-reports) · [Get product issue](/api/reviews/get-product-issue) · [Update product report](/api/reviews/update-product-report) |
@@ -157,8 +165,9 @@ console.log(saved.id, saved.price)
 
 ## Steps that need a person
 
-- Sign in to [Account](https://dashboard.paysum.io/account) to change a password, verify an email, manage two-factor authentication, sign out a device or delete the account. Store keys cannot authenticate as a person.
-- Create the first key for a store in [API keys](https://dashboard.paysum.io/api-keys). Existing secrets cannot be retrieved by another key. [Store deletion](/api/store/delete-store) requires its own permission and an emailed code.
-- A seller must approve [OAuth access](/oauth-apps). External providers may require their own sign-in or DNS change. Device enrollment and notification permission happen on the device.
-- Use [Plans and billing](https://dashboard.paysum.io/premium) to authorize a subscription, manage payment details or download a personal invoice. An API request can start a marketplace checkout. The buyer completes payment.
+- [Account](https://dashboard.paysum.io/account) · Sign in to change a password, verify an email, manage two-factor authentication, sign out a device or delete the account. Store keys cannot authenticate as a person.
+- [API keys](https://dashboard.paysum.io/api-keys) · The owner creates the first key in the dashboard. Other keys cannot retrieve existing secrets.
+- [Store deletion](/api/store/delete-store) · Use the separate deletion permission and the code sent by email.
+- [OAuth access](/oauth-apps) · The seller must approve each app. External providers may require their own sign-in or DNS change. Device enrollment and notification permission happen on the device.
+- [Plans and billing](https://dashboard.paysum.io/premium) · Sign in to authorize a subscription, manage payment details or download a personal invoice. An API request can start a marketplace checkout. The buyer completes payment.
 - Interactive editing, file selection and assistant conversations run in the dashboard. Use the layout, theme and upload endpoints for saved content.

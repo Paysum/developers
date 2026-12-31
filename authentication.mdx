@@ -99,7 +99,7 @@ Each key carries a list of permissions. Grant only what an integration needs. Wh
 | `workflows:read` | [List automations](/api/workflows/list-automations) · [Get automation](/api/workflows/get-automation) · [List automation runs](/api/workflows/list-automation-runs) |
 | `workflows:write` | [Create automation](/api/workflows/create-automation) · [Delete automation](/api/workflows/delete-automation) · [Delete webhook](/api/webhooks/delete-webhook) |
 | `store:delete` | [Delete one store](/api#delete-a-store) with an emailed confirmation code. Only the owner can select **Delete Stores** when creating the key. |
-| `all` | Full store access. Excludes store deletion and separately granted account permissions. |
+| `all` | Full store access includes withdrawals. Store deletion, owner permissions and other grants marked as separate still require individual selection. |
 
 Existing catalog permissions include the matching group permissions.
 
@@ -132,6 +132,7 @@ Permissions under Account-wide apply to the owner across stores. Keep the key on
 | `bot_controls:read` | [List Discord bot settings](/api/discord/list-discord-bot-settings) · [Get Discord bot status](/api/discord/get-discord-bot-status) · [List Discord bot commands](/api/discord/list-discord-bot-commands) · [List Discord bot logs](/api/discord/list-discord-bot-logs) |
 | `bot_controls:write` | [Start Discord bot](/api/discord/start-discord-bot) · [Stop Discord bot](/api/discord/stop-discord-bot) · [Restart Discord bot](/api/discord/restart-discord-bot) |
 | `bot_setup:write` | [Create Discord bot](/api/discord/create-discord-bot) · [Configure Discord bot](/api/discord/configure-discord-bot) · [Delete Discord bot](/api/discord/delete-discord-bot) |
+| `buyer_directory:read` | [Search buyers](/api/customers/search-buyers) · [Get buyer history](/api/customers/get-buyer-history) · [List balance activity](/api/customers/list-balance-activity) |
 | `buyer_identity:read` | [Get Google sign in](/api/customers/get-google-sign-in) |
 | `buyer_identity:write` | [Set Google sign in](/api/customers/set-google-sign-in) · [Disable Google sign in](/api/customers/disable-google-sign-in) |
 | `campaign_delivery:write` | [Test campaign](/api/marketing/test-campaign) · [Send campaign](/api/marketing/send-campaign) · [Cancel campaign](/api/marketing/cancel-campaign) |
@@ -196,10 +197,10 @@ Permissions under Account-wide apply to the owner across stores. Keep the key on
 | `owner_stores:write` | [Create store](/api/account/create-store) |
 | `payment_links:read` | [List payment links](/api/finance/list-payment-links) · [List payment link products](/api/finance/list-payment-link-products) |
 | `payment_links:write` | [Create payment link](/api/finance/create-payment-link) · [Update payment link](/api/finance/update-payment-link) |
-| `payment_setup:read` | [List payment methods](/api/finance/list-payment-methods) · [List payment providers](/api/finance/list-payment-providers) · [Get crypto methods](/api/finance/get-crypto-methods) · [Get crypto prices](/api/finance/get-crypto-prices) |
+| `payment_setup:read` | [Get worker settings](/api/finance/get-worker-settings) · [List payment methods](/api/finance/list-payment-methods) · [List payment providers](/api/finance/list-payment-providers) · [Get crypto methods](/api/finance/get-crypto-methods) · [Get crypto prices](/api/finance/get-crypto-prices) |
 | `payment_setup:write` | [Update payment method](/api/finance/update-payment-method) |
 | `payout_setup:write` | [Set wallet destination](/api/finance/set-wallet-destination) |
-| `provider_setup:write` | [Set payment provider](/api/finance/set-payment-provider) · [Disconnect payment provider](/api/finance/disconnect-payment-provider) · [Test payment provider](/api/finance/test-payment-provider) |
+| `provider_setup:write` | [Set worker settings](/api/finance/set-worker-settings) · [Set payment provider](/api/finance/set-payment-provider) · [Disconnect payment provider](/api/finance/disconnect-payment-provider) · [Test payment provider](/api/finance/test-payment-provider) |
 | `recordings:read` | [List visit recordings](/api/analytics/list-visit-recordings) · [Get visit recording](/api/analytics/get-visit-recording) |
 | `recordings:write` | [Set recording sample](/api/analytics/set-recording-sample) · [Delete visit recording](/api/analytics/delete-visit-recording) |
 | `referral_codes:write` | [Create referral code](/api/customers/create-referral-code) · [Delete referral code](/api/customers/delete-referral-code) |

@@ -502,7 +502,10 @@
               "api/customers/replace-loyalty-rewards",
               "api/customers/get-google-sign-in",
               "api/customers/set-google-sign-in",
-              "api/customers/disable-google-sign-in"
+              "api/customers/disable-google-sign-in",
+              "api/customers/search-buyers",
+              "api/customers/get-buyer-history",
+              "api/customers/list-balance-activity"
             ]
           },
           {
@@ -935,7 +938,9 @@
               "api/finance/set-crypto-settlement",
               "api/finance/list-crypto-receipts",
               "api/finance/get-crypto-methods",
-              "api/finance/get-crypto-prices"
+              "api/finance/get-crypto-prices",
+              "api/finance/get-worker-settings",
+              "api/finance/set-worker-settings"
             ]
           },
           {
