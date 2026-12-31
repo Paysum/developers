@@ -1,0 +1,115 @@
+---
+title: "Get webhook"
+description: "Read one record by ID. The response includes the same fields as the list."
+icon: "webhook"
+---
+
+`GET /v1/dashboard/webhooks/{id}`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/dashboard/webhooks/8f0d861d-9535-4f52-8c0a-159cb83ce7b0' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/dashboard/webhooks/8f0d861d-9535-4f52-8c0a-159cb83ce7b0", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/dashboard/webhooks/8f0d861d-9535-4f52-8c0a-159cb83ce7b0",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "webhook": {
+    "id": "8f0d861d-9535-4f52-8c0a-159cb83ce7b0",
+    "events": [
+      "checkout.session.completed"
+    ],
+    "is_active": true,
+    "retry_count": 3,
+    "timeout_ms": 5000,
+    "created_at": "2026-03-04T18:20:00.000Z"
+  }
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `workflows:read`.
+
+[MCP tools](/mcp/tools) · `get_webhook` · [Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `id` | path | `UUID` | yes | `8f0d861d-9535-4f52-8c0a-159cb83ce7b0` |
+
+## Response
+
+| Name | Type |
+| --- | --- |
+| `webhook.id` | `string` |
+| `webhook.events` | `array, null` |
+| `webhook.is_active` | `boolean, null` |
+| `webhook.retry_count` | `integer, null` |
+| `webhook.timeout_ms` | `integer, null` |
+| `webhook.created_at` | `string, null` |
+
+[List webhooks](/api/webhooks/list-webhooks) · [Delete webhook](/api/webhooks/delete-webhook) · [Update webhook](/api/webhooks/update-webhook)
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

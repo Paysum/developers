@@ -45,7 +45,29 @@ const response = await fetch("https://api.paysum.io/v1/products", {
   })
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/products",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "title": "Lifetime license",
+      "price": 19.99,
+      "use_product_keys": True,
+      "digital_keys": [
+        "AAAA-BBBB-CCCC",
+        "DDDD-EEEE-FFFF"
+      ]
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -103,6 +125,21 @@ console.log(response.status, data)
 {
   "error": "permission_denied",
   "message": "API key does not have products:create permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
 }
 ```
 

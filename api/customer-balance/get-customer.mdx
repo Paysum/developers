@@ -33,7 +33,23 @@ const response = await fetch("https://api.paysum.io/v1/customer-balance/customer
   })
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/customer-balance/customers/info",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "email": "jane@example.com"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -71,7 +87,7 @@ console.log(response.status, data)
 
 Looks up one customer by email. The email goes in the JSON body, never in the URL.
 
-Permission: `customer_balance_api`
+Permission: `customer_balance:read` / `customer_balance_api`
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |

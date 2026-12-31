@@ -33,7 +33,23 @@ const response = await fetch("https://api.paysum.io/v1/theme/port", {
   })
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/theme/port",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "archive_base64": "YOUR_BASE64_ZIP"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -63,6 +79,21 @@ console.log(response.status, data)
 {
   "error": "permission_denied",
   "message": "API key does not have themes:read permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
 }
 ```
 

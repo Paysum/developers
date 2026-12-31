@@ -29,7 +29,7 @@ function constraints(value) {
   return result
 }
 const entries = new Map()
-const catalog = new Set()
+const missing = new Set()
 for (const [path, methods] of Object.entries(store.paths)) {
   for (const [method, operation] of Object.entries(methods)) {
     const name = operation.operationId
@@ -37,7 +37,7 @@ for (const [path, methods] of Object.entries(store.paths)) {
     assert.ok(!entries.has(name), name)
     const endpoint = method.toUpperCase() + ' /v1' + path
     entries.set(name, { endpoint, permission: operation['x-required-permission'] })
-    if (/^\/(groups|categories)(\/|$)/.test(path)) catalog.add(name)
+    missing.add(name)
   }
 }
 let shared = 0
@@ -52,13 +52,19 @@ for (const [path, methods] of Object.entries(reference.paths)) {
     assert.deepEqual(operation.security, page.security, name)
     const status = Object.keys(operation.responses).find(code => code.startsWith('2'))
     assert.ok(page.responses[status], name + ' must document ' + status)
-    if (!catalog.delete(name)) continue
+    assert.ok(missing.delete(name), 'Duplicate or unknown Store API operation ' + name)
+    entries.get(name).href = new URL(page.externalDocs.url).pathname
     assert.deepEqual(constraints(page.parameters), constraints(operation.parameters), name)
     assert.deepEqual(constraints(media(page.requestBody)?.schema), constraints(media(operation.requestBody)?.schema), name)
     assert.deepEqual(media(page.responses[status]).schema, media(operation.responses[status]).schema, name)
+    assert.deepEqual(media(page.requestBody)?.example, media(operation.requestBody)?.example, name)
+    assert.deepEqual(media(page.responses[status]).example, media(operation.responses[status]).example, name)
+    for (const field of operation.parameters.filter(p => p.required))
+      assert.notEqual(field.example, undefined, name + ' requires an example for ' + field.name)
+    if (operation.requestBody) assert.ok(media(page.requestBody).example, name + ' needs a JSON example')
   }
 }
-assert.deepEqual([...catalog], [], 'Missing catalog reference pages')
+assert.deepEqual([...missing], [], 'Missing Store API reference pages')
 assert.equal(coverage.shared, shared)
 assert.ok(shared > 0)
 
@@ -78,8 +84,8 @@ const lines = [
   '',
   '[Product groups](/api/groups/list-groups) · [Categories](/api/products/list-categories) · [List products](/api/products/list-products)',
 ]
-// Reuse the reviewed tool descriptions and their translations. Method, path
-// and permission come from the API registry, including tools with no detail page.
+// The API controls method, path and permission. The reviewed tool table
+// supplies translated purposes and must link to the same reference pages.
 let heading = ''
 const tick = String.fromCharCode(96)
 const code = text => tick + text + tick
@@ -91,6 +97,7 @@ for (const line of (await read('mcp/tools.mdx')).split('\n')) {
   const item = entries.get(name)
   assert.ok(item, 'Unknown or duplicate tool ' + name)
   assert.equal(item.permission, permission, name)
+  assert.equal(href, item.href, name + ' must link to its reference page')
   entries.delete(name)
   let link = code(item.endpoint)
   if (href) {
@@ -106,6 +113,27 @@ for (const line of (await read('mcp/tools.mdx')).split('\n')) {
   lines.push('| ' + link + ' | ' + code(permission) + ' | ' + purpose + ' |')
 }
 assert.deepEqual([...entries.keys()], [], 'Document missing operations in mcp/tools.mdx')
+const sections = new Map()
+for (const [path, methods] of Object.entries(reference.paths)) {
+  for (const [method, operation] of Object.entries(methods)) {
+    if (operation['x-mcp-tool']) continue
+    const url = new URL(operation.externalDocs.url)
+    const href = url.pathname
+    assert.ok(docs.includes('"' + href.slice(1) + '"'), href + ' missing from navigation')
+    const endpoint = code(method.toUpperCase() + ' /v1' + path)
+    const page = await read(href.slice(1) + '.mdx')
+    assert.ok(page.split('\n').includes(endpoint), href)
+    const title = JSON.parse(page.match(/^title: (.*)$/m)[1])
+    const label = operation['x-required-permission'] === 'store:delete' ? 'Delete a store'
+      : path.startsWith('/native-licenses') ? 'Native Licensing'
+      : path.startsWith('/catalog') ? 'Public catalog' : 'Payments API'
+    if (!sections.has(label)) sections.set(label, [])
+    const scopes = operation['x-accepted-permissions'] ?? [operation['x-required-permission']].filter(Boolean)
+    sections.get(label).push('| [' + endpoint + '](' + href + ') | ' + (scopes.map(code).join(' / ') || '—') + ' | ' + title + ' |')
+  }
+}
+for (const [title, rows] of sections)
+  lines.push('', '## ' + title, '', '| Endpoint | Permission | Purpose |', '| --- | --- | --- |', ...rows)
 const directory = lines.join('\n') + '\n'
 const combined = await fullOpenApi(store, reference)
 const operations = Object.values(combined.paths).flatMap(Object.values).length
@@ -118,5 +146,6 @@ if (process.argv[4]) {
   const web = directory.replaceAll('](/', '](https://docs.paysum.io/')
   await writeFile(process.argv[4] + '/api/operations.mdx', web)
 }
-console.log(lines.filter(line => line.startsWith('| ') && line.includes('/v1/')).length,
-  'scoped operations and', shared, 'shared reference operations verified')
+const linked = lines.filter(line => line.startsWith('| [') && line.includes('/v1/')).length
+assert.equal(linked, operations, 'Every v1 operation must have a linked directory entry')
+console.log(linked, 'linked v1 operations and', shared, 'scoped operations verified')

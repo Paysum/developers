@@ -1,0 +1,106 @@
+---
+title: "Update customer VIP"
+description: "Set either the VIP spend threshold in USD or the VIP status of one customer by email. Use automatic to remove an override."
+icon: "users"
+---
+
+`PATCH /v1/customers/vip/status`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PATCH 'https://api.paysum.io/v1/customers/vip/status' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "minimumUsd": 90
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/customers/vip/status", {
+  method: "PATCH",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "minimumUsd": 90
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.patch(
+    "https://api.paysum.io/v1/customers/vip/status",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "minimumUsd": 90
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `vip:write`.
+
+[MCP tools](/mcp/tools) · `update_customer_vip` · [Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `minimumUsd` | body | `number, null` | no | `90` |
+| `email` | body | `string` | no | — |
+| `mode` | body | `automatic, manual, excluded` | no | — |
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

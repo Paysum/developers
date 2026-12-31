@@ -18,7 +18,7 @@ Run `npm run build:search` when you change the search client and `npm run build:
 
 ## Refresh API previews
 
-Use both OpenAPI files from the same revision. The public reference comes from `/openapi.json`. Download the full Store API registry from `/v1/openapi.json` without a key. An authenticated download only contains the operations available to that key. Run both builds before generating translated Markdown.
+Use both OpenAPI files from the same release. The [public reference](https://api.paysum.io/openapi.json) describes v1, including checkout, licensing, the public catalog and webhook examples. Download the [Store API registry](https://api.paysum.io/v1/openapi.json) without a key. An authenticated download only contains the operations available to that key. When the registry changes, run `node scripts/sync-store-reference.mjs /path/to/store-openapi.json` from the Web repository before exporting the public reference. Append `--check` to validate the saved snapshot. Run both documentation builds before generating translated Markdown.
 
 ```sh
 npm run build:directory -- /path/to/store-openapi.json /path/to/openapi.json ../web/apps/web/content/docs
@@ -26,8 +26,10 @@ npm run build:previews -- /path/to/openapi.json
 node --test scripts/preview-format.test.mjs scripts/check-openapi.test.mjs
 ```
 
-Each operation needs a page listed in `docs.json`. Start the page with its HTTP method and path in inline code. The build updates Mintlify’s `RequestExample` and `ResponseExample` blocks, the quickstart, the webhook payloads and the browser editor. Keep explanatory copy outside the generated blocks. The editor uses sample data locally. Only the checkout demo opens an iframe.
+Each operation needs a unique page listed in `docs.json` and linked through OpenAPI `externalDocs`. Start the page with its HTTP method and path in inline code. The build checks page coverage and updates Mintlify’s cURL, JavaScript, Python and JSON examples, the quickstart, webhook payloads and the browser editor. Keep explanatory copy outside the generated blocks. The editor uses sample data locally. The two owner-only store deletion requests have no editor. Only the checkout demo opens an iframe.
 
-The [Store API directory](api/operations.mdx) covers all scoped operations. Edit the purpose and the optional reference link in [the tool table](mcp/tools.mdx). The directory build validates both OpenAPI documents offline. It checks the examples against their JSON schemas, compares the shared requests and responses with the API registry and checks the group and category schemas for agreement. It verifies the tool table before writing any Markdown. Omit the final Web content path when generating only the Mintlify directory.
+The [Store API directory](api/operations.mdx) covers all scoped operations. Keep the tool name, scope, purpose and reference link current in [the tool table](mcp/tools.mdx). The directory build validates both OpenAPI documents offline. It checks the examples against their JSON schemas, compares the shared requests and responses with the API registry and checks the group and category schemas for agreement. It verifies the tool table before writing any Markdown. Omit the final Web content path when generating only the Mintlify directory.
+
+The [product groups walkthrough](api/group-quickstart.mdx) includes a [Node 24 TypeScript example](examples/product-groups.zip). When refreshing the zip, replace its `paysum-openapi.json` with the full export and run `npx openapi-typescript@7.13.0 paysum-openapi.json -o paysum-api.d.ts`. Check the example with `npm ci` and `npm run check`. Include just the README, manifests, tsconfig, client, declarations and OpenAPI file.
 
 To create a single file for an API client, append an output filename such as `../paysum-openapi.json` after the Web content path in `build:directory`. Use `""` for the Web path to skip the Web copy. This export includes scoped store operations, payments, licensing and webhook examples. Published operation IDs stay stable. The `x-mcp-tool` field identifies the corresponding seller tool where one exists.

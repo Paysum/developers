@@ -28,8 +28,14 @@ export async function fullOpenApi(store, reference) {
       operation['x-mcp-tool'] = operation.operationId
       if (page) {
         assert.equal(page['x-mcp-tool'], operation.operationId)
-        for (const field of ['operationId', 'tags', 'summary', 'description'])
-          operation[field] = page[field]
+        for (const field of ['operationId', 'tags', 'summary', 'description', 'externalDocs'])
+          if (page[field] !== undefined) operation[field] = page[field]
+        if (page.parameters) {
+          for (const field of operation.parameters ?? []) {
+            const guide = page.parameters.find(p => p.name === field.name && p.in === field.in)
+            if (guide?.description) field.description = guide.description
+          }
+        }
         const request = json(page.requestBody)
         if (request?.example !== undefined) json(operation.requestBody).example = request.example
         for (const [code, response] of Object.entries(page.responses)) {

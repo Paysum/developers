@@ -1,0 +1,128 @@
+---
+title: "Update marketing settings"
+description: "Change marketing sender details, opt-in and abandoned cart settings. Confirm before enabling automated messages. Scheduling requires Premium."
+icon: "mail"
+---
+
+`PATCH /v1/dashboard/marketing_settings`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PATCH 'https://api.paysum.io/v1/dashboard/marketing_settings' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "reply_to": "hello@example.org"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/dashboard/marketing_settings", {
+  method: "PATCH",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "reply_to": "hello@example.org"
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.patch(
+    "https://api.paysum.io/v1/dashboard/marketing_settings",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "reply_to": "hello@example.org"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "settings": {
+    "from_name": "Studio",
+    "reply_to": "hello@example.org",
+    "address": "Studio 3",
+    "checkout_opt_in": false,
+    "cart_recovery": false,
+    "cart_recovery_available": false,
+    "cart_recovery_stats": {
+      "sent": 0,
+      "recovered": 0,
+      "revenue": 0,
+      "currency": "USD"
+    }
+  }
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `mail_settings:write`.
+
+[MCP tools](/mcp/tools) · `update_marketing_settings` · [Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `from_name` | body | `string` | no | — |
+| `reply_to` | body | `string` | no | `hello@example.org` |
+| `address` | body | `string` | no | — |
+| `checkout_opt_in` | body | `boolean` | no | — |
+| `cart_recovery` | body | `boolean` | no | — |
+| `cart_recovery_schedule` | body | `object` | no | — |
+| `cart_recovery_schedule.unit` | body | `minutes, hours, days` | yes | — |
+| `cart_recovery_schedule.delay` | body | `integer` | yes | — |
+| `cart_recovery_schedule.until` | body | `integer, null` | yes | — |
+| `cart_recovery_schedule.minimum` | body | `number` | yes | — |
+
+[Get marketing settings](/api/marketing/get-marketing-settings)
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

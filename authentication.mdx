@@ -4,11 +4,15 @@ description: "How store API keys work, which permissions they carry and how to k
 icon: "key-round"
 ---
 
-Send a store API key as a bearer token on Store API, checkout, withdrawal, and customer balance requests. Each key belongs to one store. You do not need to put the store ID in these request URLs.
+Send a bearer key from your server for authenticated requests. Each key belongs to one store.
 
 ```http
 Authorization: Bearer sk_your_secret_key
 ```
+
+[Public catalog](/api/products/public-catalog) · [Read a hosted checkout](/api/checkout/public-session) · [Check hosted checkout status](/api/checkout/session-status)
+
+No API key is required. Omit the Authorization header.
 
 [Native Licensing](/native-licensing) uses the buyer’s license key in the request body. Omit the bearer token for all three device endpoints.
 
@@ -26,9 +30,9 @@ Each key carries a list of permissions. Grant only what an integration needs. Wh
 | `products:create` | [Create product](/api/products/create-product) |
 | `coupons:create` | [Create coupon](/api/coupons/create-coupon) |
 | `groups:read` | [List groups](/api/groups/list-groups) · [List group products](/api/groups/list-group-products) |
-| `groups:write` | [Create group](/api/groups/create-group) · [Update group](/api/groups/update-group) · [Delete group](/api/groups/delete-group) · [Replace group products](/api/groups/replace-group-products) |
+| `groups:write` | [Create group](/api/groups/create-group) · [Update group](/api/groups/update-group) · [Delete group](/api/groups/delete-group) · [Replace group products](/api/groups/replace-group-products) · [Add product to group](/api/groups/add-group-product) · [Remove product from group](/api/groups/remove-group-product) |
 | `categories:read` | [List categories](/api/products/list-categories) · [List category products](/api/categories/list-category-products) |
-| `categories:write` | [Create category](/api/categories/create-category) · [Update category](/api/categories/update-category) · [Replace category products](/api/categories/replace-category-products) |
+| `categories:write` | [Create category](/api/categories/create-category) · [Update category](/api/categories/update-category) · [Replace category products](/api/categories/replace-category-products) · [Add product to category](/api/categories/add-category-product) · [Remove product from category](/api/categories/remove-category-product) |
 | `categories:delete` | [Delete category](/api/categories/delete-category) |
 | `orders:read` | [Orders and deliveries](https://docs.paysum.io/api/orders/list-orders) |
 | `customers:read` | [Customers](https://docs.paysum.io/api/customers/list-customers) |
@@ -39,6 +43,61 @@ Each key carries a list of permissions. Grant only what an integration needs. Wh
 | `checkout_api` | [Checkout sessions](https://docs.paysum.io/api/checkout/create-session) |
 | `withdrawal_api` | [Withdrawals](https://docs.paysum.io/api/withdrawals/list-wallets) |
 | `customer_balance_api` | [Customer balance](https://docs.paysum.io/api/customer-balance/list-customers) |
+| `access:read` | [List access grants](/api/team/list-access-grants) · [List editor access](/api/team/list-editor-access) |
+| `access:write` | [Disable access grant](/api/team/disable-access-grant) · [Restrict editor access](/api/team/restrict-editor-access) |
+| `alerts:read` | [Get alert preferences](/api/notifications/get-alert-preferences) |
+| `alerts:write` | [Update alert preference](/api/notifications/update-alert-preference) |
+| `analytics:read` | [Chart sales](/api/analytics/chart-sales) |
+| `audience:write` | [Unsubscribe contact](/api/marketing/unsubscribe-contact) |
+| `checkout_refunds` | [Refund a checkout session](/api/checkout/refund-session) |
+| `checkout_settings:read` | [Get checkout appearance](/api/checkout-settings/get-checkout-appearance) · [Get embed appearance](/api/checkout-settings/get-embed-appearance) |
+| `checkout_settings:write` | [Update checkout appearance](/api/checkout-settings/update-checkout-appearance) · [Update embed appearance](/api/checkout-settings/update-embed-appearance) |
+| `content:read` | [List pages](/api/content/list-pages) · [Get page](/api/content/get-page) · [List blog posts](/api/content/list-blog-posts) |
+| `content:write` | [Create page](/api/content/create-page) · [Update page](/api/content/update-page) · [Delete page](/api/content/delete-page) |
+| `customer_balance:read` | [List customers](/api/customer-balance/list-customers) · [Retrieve customer](/api/customer-balance/get-customer) · [List transactions](/api/customer-balance/list-transactions) |
+| `delivery:write` | [Replace delivery](/api/orders/replace-delivery) |
+| `discord_settings:write` | [Update Discord bot](/api/discord/update-discord-bot) · [Update Discord revocation](/api/discord/update-discord-revocation) |
+| `disputes:write` | [Create review dispute](/api/reviews/create-review-dispute) · [Resolve review dispute](/api/reviews/resolve-review-dispute) |
+| `domain_checks:write` | [Refresh domain status](/api/domains/refresh-domain-status) |
+| `finance:read` | [List payment connections](/api/finance/list-payment-connections) · [Get payment connection](/api/finance/get-payment-connection) · [List gift cards](/api/finance/list-gift-cards) |
+| `fraud:read` | [List fraud rules](/api/fraud/list-fraud-rules) · [Get fraud rule](/api/fraud/get-fraud-rule) · [List fraud alerts](/api/fraud/list-fraud-alerts) · [Get fraud alert](/api/fraud/get-fraud-alert) |
+| `fraud:write` | [Delete fraud rule](/api/fraud/delete-fraud-rule) · [Create fraud rule](/api/fraud/create-fraud-rule) · [Update fraud rule](/api/fraud/update-fraud-rule) |
+| `gift_cards:write` | [Update gift card](/api/finance/update-gift-card) |
+| `integrations:write` | [Update integration](/api/integrations/update-integration) |
+| `mail_settings:read` | [Get marketing settings](/api/marketing/get-marketing-settings) |
+| `mail_settings:write` | [Update marketing settings](/api/marketing/update-marketing-settings) |
+| `manual_payments:read` | [List manual payments](/api/finance/list-manual-payments) |
+| `manual_payments:write` | [Create manual payment](/api/finance/create-manual-payment) · [Update manual payment](/api/finance/update-manual-payment) · [Delete manual payment](/api/finance/delete-manual-payment) |
+| `marketing:read` | [List campaigns](/api/marketing/list-campaigns) · [Get campaign](/api/marketing/get-campaign) · [List cart recoveries](/api/marketing/list-cart-recoveries) |
+| `marketing:write` | [Create campaign draft](/api/marketing/create-campaign-draft) · [Update campaign draft](/api/marketing/update-campaign-draft) · [Update referral](/api/marketing/update-referral) |
+| `mobile_sound:write` | [Update mobile sound](/api/account/update-mobile-sound) |
+| `operations:read` | [List domains](/api/domains/list-domains) · [Get domain](/api/domains/get-domain) · [List Discord roles](/api/discord/list-discord-roles) |
+| `operations:write` | [Update social link](/api/storefront/update-social-link) · [Update notification](/api/notifications/update-notification) |
+| `order_emails:read` | [Get order emails](/api/checkout-settings/get-order-emails) |
+| `order_emails:write` | [Update order emails](/api/checkout-settings/update-order-emails) |
+| `order_events:write` | [Add order event](/api/orders/create-order-event) |
+| `owner_profile:write` | [Update owner display name](/api/account/update-owner-display-name) |
+| `owner_summary:read` | [Get account plan](/api/account/get-account-plan) · [List mobile devices](/api/account/list-mobile-devices) · [List import history](/api/account/list-import-history) |
+| `partners:read` | [List marketplace themes](/api/resellers/list-marketplace-themes) · [List reseller marketplace](/api/resellers/list-reseller-marketplace) · [List suppliers](/api/resellers/list-suppliers) · [List reseller accounts](/api/resellers/list-reseller-accounts) |
+| `partners:write` | [Update wholesale price](/api/resellers/update-wholesale-price) |
+| `reports:write` | [Update product report](/api/reviews/update-product-report) |
+| `review_rewards:read` | [Get review reward](/api/reviews/get-review-reward) |
+| `review_rewards:write` | [Update review reward](/api/reviews/update-review-reward) · [Delete review reward](/api/reviews/delete-review-reward) |
+| `reviews:read` | [List reviews](/api/reviews/list-reviews) · [Get review](/api/reviews/get-review) · [List review disputes](/api/reviews/list-review-disputes) |
+| `reviews:write` | [Update review reply](/api/reviews/update-review-reply) |
+| `shipments:read` | [List shipments](/api/shipments/list-shipments) · [Get shipment](/api/shipments/get-shipment) |
+| `shipments:write` | [Update shipment](/api/shipments/update-shipment) |
+| `sourcing:read` | [Get supplier catalog](/api/resellers/get-supplier-catalog) |
+| `sourcing:write` | [Import supplier product](/api/resellers/import-supplier-product) |
+| `store:write` | [Update store profile](/api/store/update-store-profile) |
+| `storefront:read` | [Get storefront settings](/api/storefront/get-storefront-settings) · [Get status page](/api/storefront/get-status-page) · [List visual versions](/api/storefront/list-visual-versions) · [Get visual style](/api/storefront/get-visual-style) |
+| `storefront:write` | [Update storefront settings](/api/storefront/update-storefront-settings) · [Update status page](/api/storefront/update-status-page) · [Create store link](/api/storefront/create-store-link) |
+| `support:read` | [List support tickets](/api/support/list-support-tickets) · [Get support ticket](/api/support/get-support-ticket) |
+| `support:write` | [Reply support ticket](/api/support/reply-support-ticket) · [Update support ticket](/api/support/update-support-ticket) |
+| `team_invites:write` | [Cancel team invite](/api/team/cancel-team-invite) |
+| `vip:write` | [Update customer VIP](/api/customers/update-customer-vip) |
+| `workflows:read` | [List automations](/api/workflows/list-automations) · [Get automation](/api/workflows/get-automation) · [List automation runs](/api/workflows/list-automation-runs) |
+| `workflows:write` | [Create automation](/api/workflows/create-automation) · [Delete automation](/api/workflows/delete-automation) · [Delete webhook](/api/webhooks/delete-webhook) |
 | `store:delete` | [Delete one store](/api#delete-a-store) with an emailed confirmation code. Only the owner can select **Delete Stores** when creating the key. |
 | `all` | Full store access. Excludes store deletion and separately granted account permissions. |
 
@@ -50,6 +109,8 @@ Existing catalog permissions include the matching group permissions.
 | `catalog:write` | `groups:write`, `groups:read` |
 
 [Store API directory](/api/operations) · [Store API specification](https://api.paysum.io/v1/openapi.json)
+
+[Work with product groups](/api/group-quickstart)
 
 ## Key lifecycle
 

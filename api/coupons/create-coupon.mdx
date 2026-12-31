@@ -39,7 +39,26 @@ const response = await fetch("https://api.paysum.io/v1/coupons", {
   })
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/coupons",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "code": "spring10",
+      "discount_type": "percentage",
+      "discount_value": 10,
+      "usage_limit": 500
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -97,6 +116,21 @@ console.log(response.status, data)
 {
   "error": "conflict",
   "message": "A coupon with this code already exists"
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
 }
 ```
 

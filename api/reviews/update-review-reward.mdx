@@ -1,0 +1,120 @@
+---
+title: "Update review reward"
+description: "Configure review coupon rewards. New rules default to four stars and disabled. Confirm before enabling."
+icon: "message-square"
+---
+
+`PATCH /v1/dashboard/review_reward`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PATCH 'https://api.paysum.io/v1/dashboard/review_reward' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "couponPrefix": "thanks",
+    "discountPercent": 10,
+    "maxUses": 1,
+    "expiresInDays": 7
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/dashboard/review_reward", {
+  method: "PATCH",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "couponPrefix": "thanks",
+    "discountPercent": 10,
+    "maxUses": 1,
+    "expiresInDays": 7
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.patch(
+    "https://api.paysum.io/v1/dashboard/review_reward",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "couponPrefix": "thanks",
+      "discountPercent": 10,
+      "maxUses": 1,
+      "expiresInDays": 7
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "updated": true
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `review_rewards:write`.
+
+[MCP tools](/mcp/tools) · `update_review_reward` · [Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `ratingRequirement` | body | `integer` | no | — |
+| `couponPrefix` | body | `string` | no | `thanks` |
+| `discountPercent` | body | `number` | no | `10` |
+| `maxUses` | body | `integer` | no | `1` |
+| `expiresInDays` | body | `integer` | no | `7` |
+| `enabled` | body | `boolean` | no | — |
+
+[Get review reward](/api/reviews/get-review-reward) · [Delete review reward](/api/reviews/delete-review-reward)
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

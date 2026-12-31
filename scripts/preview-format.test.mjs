@@ -82,8 +82,16 @@ test('published endpoint pages have native copyable requests and JSON status exa
     assert.ok(!requests.includes('/v1/v1/'),file)
     assert.match(requests,/```bash cURL\ncurl -X /,file)
     assert.match(requests,/```javascript JavaScript\nconst response = await fetch\(/,file)
+    assert.match(requests,/```python Python\n[\s\S]*?response\.raise_for_status\(\)/,file)
+    assert.doesNotMatch(requests, /json=json\.loads\(/,file)
+    if (['categories/add-category-product.mdx','categories/remove-category-product.mdx'].includes(file))
+      assert.match(md, /\[Rate limits\].*?`1000` \/ `1h`/,file)
     const catalog = file === 'products/public-catalog.mdx'
-    assert.equal(requests.includes('Authorization'), !catalog && !file.startsWith('native-licensing/'),file)
+    const guest = catalog || file.startsWith('native-licensing/') ||
+      ['checkout/public-session.mdx','checkout/session-status.mdx'].includes(file)
+    assert.equal(requests.includes('Authorization'), !guest,file)
+    assert.equal((requests.match(/PAYSUM_API_KEY/g) ?? []).length,guest ? 0 : 3,file)
+    if (['store/deletion-code.mdx','store/delete-store.mdx'].includes(file)) assert.doesNotMatch(md,/paysum-preview-editor/)
     if (catalog) {
       assert.match(requests, /\/v1\/catalog\/demo-store\?include=groups/)
       assert.doesNotMatch(requests, /PAYSUM_API_KEY|license_key/)

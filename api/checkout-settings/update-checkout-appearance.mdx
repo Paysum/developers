@@ -1,0 +1,114 @@
+---
+title: "Update checkout appearance"
+description: "Change selected checkout appearance fields. Colors use six-digit hex. Existing checkout preferences are preserved."
+icon: "credit-card"
+---
+
+`PATCH /v1/dashboard/checkout_appearance`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PATCH 'https://api.paysum.io/v1/dashboard/checkout_appearance' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "layout": "ledger"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/dashboard/checkout_appearance", {
+  method: "PATCH",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "layout": "ledger"
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.patch(
+    "https://api.paysum.io/v1/dashboard/checkout_appearance",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "layout": "ledger"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "updated": true
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `checkout_settings:write`.
+
+[MCP tools](/mcp/tools) · `update_checkout_appearance` · [Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `layout` | body | `standard, ledger, invoice, paper, signal` | no | `ledger` |
+| `style` | body | `string` | no | — |
+| `background` | body | `string` | no | — |
+| `summaryBackground` | body | `string` | no | — |
+| `text` | body | `string` | no | — |
+| `mutedText` | body | `string` | no | — |
+| `buttonColor` | body | `string` | no | — |
+| `buttonText` | body | `string` | no | — |
+| `buttonTexture` | body | `solid, sheen, dots` | no | — |
+
+[Get checkout appearance](/api/checkout-settings/get-checkout-appearance)
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

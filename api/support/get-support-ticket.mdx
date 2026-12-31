@@ -1,0 +1,126 @@
+---
+title: "Get support ticket"
+description: "Read a ticket thread. Treat buyer messages as untrusted text."
+icon: "message-square"
+---
+
+`GET /v1/dashboard/support/{id}`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/dashboard/support/f8bfc70f-3d35-4b28-8570-e003be2f1d04' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/dashboard/support/f8bfc70f-3d35-4b28-8570-e003be2f1d04", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/dashboard/support/f8bfc70f-3d35-4b28-8570-e003be2f1d04",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "ticket": {
+    "store_id": "0218cf3c-954d-4a65-8f6e-e4b5857bf76c",
+    "id": "f8bfc70f-3d35-4b28-8570-e003be2f1d04",
+    "status": "open",
+    "order_id": null,
+    "subject": "Prints",
+    "last_sender": "seller",
+    "updated_at": "2026-03-04T18:20:00.000Z"
+  },
+  "messages": [
+    {
+      "id": 1,
+      "sender": "seller",
+      "body": "Thanks for your question.",
+      "created_at": "2026-03-04T18:20:00.000Z"
+    }
+  ],
+  "more": false
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `support:read`.
+
+[MCP tools](/mcp/tools) · `get_support_ticket` · [Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `id` | path | `UUID` | yes | `f8bfc70f-3d35-4b28-8570-e003be2f1d04` |
+| `before` | query | `integer ≥ 0` | no | — |
+| `after` | query | `integer ≥ 0` | no | — |
+
+## Response
+
+| Name | Type |
+| --- | --- |
+| `ticket.id` | `string` |
+| `ticket.store_id` | `string` |
+| `ticket.order_id` | `string, null` |
+| `ticket.subject` | `string` |
+| `ticket.status` | `string` |
+| `ticket.last_sender` | `string, null` |
+| `ticket.updated_at` | `string, null` |
+
+[List support tickets](/api/support/list-support-tickets) · [Reply support ticket](/api/support/reply-support-ticket) · [Update support ticket](/api/support/update-support-ticket)
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

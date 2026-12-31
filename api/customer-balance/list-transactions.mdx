@@ -35,7 +35,24 @@ const response = await fetch("https://api.paysum.io/v1/customer-balance/customer
   })
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/customer-balance/customers/transactions",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "email": "jane@example.com",
+      "limit": 20
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -78,7 +95,7 @@ console.log(response.status, data)
 
 Returns a customer’s balance history. Pagination parameters go in the body for this endpoint.
 
-Permission: `customer_balance_api`
+Permission: `customer_balance:read` / `customer_balance_api`
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |

@@ -35,7 +35,23 @@ const response = await fetch("https://api.paysum.io/v1/native-licenses/devices/v
   })
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/native-licenses/devices/validate",
+    json={
+      "product_id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
+      "license_key": "pys_lic_0123456789abcdef0123456789abcdef",
+      "device_id": "a31e8b34-8df0-479b-b799-6e9a1d0ca713"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>

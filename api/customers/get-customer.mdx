@@ -25,7 +25,20 @@ const response = await fetch("https://api.paysum.io/v1/customers/6f1d3c2a-0b4e-4
   }
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/customers/6f1d3c2a-0b4e-4c8d-9a7f-2e5b1c0d9a8e",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -60,10 +73,32 @@ console.log(response.status, data)
 }
 ```
 
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
 ```json 404
 {
   "error": "not_found",
   "message": "Customer not found"
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
 }
 ```
 

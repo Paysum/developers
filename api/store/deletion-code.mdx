@@ -1,0 +1,105 @@
+---
+title: "Request a store deletion code"
+description: "Email a ten-minute confirmation code to the store owner."
+icon: "store"
+---
+
+`POST /v1/store/deletion-code`
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://api.paysum.io/v1/store/deletion-code' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "confirm": "your-store-slug"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/store/deletion-code", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "confirm": "your-store-slug"
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/store/deletion-code",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "confirm": "your-store-slug"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "success": true,
+  "expiresIn": 600
+}
+```
+
+```json 400
+{
+  "error": "error",
+  "message": "Enter the exact store slug."
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "error",
+  "message": "Only the current owner can delete an active store."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 10 requests per hour.",
+  "retry_after": 1260
+}
+```
+
+</ResponseExample>
+
+Requires `store:delete`.
+
+[Rate limits](/api/rate-limits) · `10` / `1h`
+
+Only the current owner can use a key with explicit store:delete permission. Full access, OAuth and MCP exclude deletion.
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `confirm` | body | `string` | yes | Exact current store slug. |
+
+[Delete a store](/api/store/delete-store)
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

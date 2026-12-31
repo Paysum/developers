@@ -1,0 +1,96 @@
+---
+title: "List editor access"
+description: "Inspect individual code editor permissions for this store."
+icon: "key"
+---
+
+`GET /v1/dashboard/list_editor_access`
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/dashboard/list_editor_access' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/dashboard/list_editor_access", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/dashboard/list_editor_access",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "editors": [
+    {
+      "id": "90fd457e-521f-4a94-8638-53007ce4b11a",
+      "status": "active",
+      "rights": [
+        "edit_css",
+        "publish"
+      ]
+    }
+  ]
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `access:read`.
+
+[MCP tools](/mcp/tools) · `list_editor_access` · [Rate limits](/api/rate-limits) · `1000` / `1h`
+
+[Restrict editor access](/api/team/restrict-editor-access)
+
+[Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

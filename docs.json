@@ -338,38 +338,33 @@
             "pages": [
               "api",
               "api/operations",
+              "api/group-quickstart",
               "api/migration",
               "api/errors",
               "api/rate-limits"
             ]
           },
           {
-            "group": "Store API",
+            "group": "Store",
+            "expanded": false,
             "pages": [
               "api/store/get-store",
+              "api/store/update-store-profile",
+              "api/store/dashboard-sections",
+              "api/store/deletion-code",
+              "api/store/delete-store"
+            ]
+          },
+          {
+            "group": "Products",
+            "pages": [
               "api/products/list-products",
               "api/products/public-catalog",
               "api/products/get-product",
               "api/products/create-product",
               "api/products/update-product",
               "api/products/delete-product",
-              "api/orders/list-orders",
-              "api/orders/get-order",
-              "api/orders/create-order-event",
-              "api/customers/list-customers",
-              "api/customers/get-customer",
-              "api/coupons/list-coupons",
-              "api/coupons/get-coupon",
-              "api/coupons/create-coupon",
-              "api/coupons/update-coupon",
-              "api/coupons/delete-coupon",
-              "api/theme/port",
-              "api/theme/list-files",
-              "api/theme/get-file",
-              "api/theme/write-files",
-              "api/theme/preview",
-              "api/theme/publish",
-              "api/theme/list-versions"
+              "api/products/get-product-links"
             ]
           },
           {
@@ -388,6 +383,7 @@
           },
           {
             "group": "Categories",
+            "expanded": false,
             "pages": [
               "api/products/list-categories",
               "api/categories/get-category",
@@ -395,20 +391,101 @@
               "api/categories/update-category",
               "api/categories/delete-category",
               "api/categories/list-category-products",
-              "api/categories/replace-category-products"
+              "api/categories/replace-category-products",
+              "api/categories/add-category-product",
+              "api/categories/remove-category-product"
             ]
           },
           {
-            "group": "Payments API",
+            "group": "Catalog",
+            "expanded": false,
+            "pages": [
+              "api/catalog/list-addons",
+              "api/catalog/create-addon",
+              "api/catalog/get-addon",
+              "api/catalog/update-addon",
+              "api/catalog/delete-addon",
+              "api/catalog/list-bundles",
+              "api/catalog/create-bundle",
+              "api/catalog/get-bundle",
+              "api/catalog/update-bundle",
+              "api/catalog/delete-bundle"
+            ]
+          },
+          {
+            "group": "Orders",
+            "expanded": false,
+            "pages": [
+              "api/orders/list-orders",
+              "api/orders/get-order",
+              "api/orders/create-order-event",
+              "api/orders/replace-delivery"
+            ]
+          },
+          {
+            "group": "Shipments",
+            "expanded": false,
+            "pages": [
+              "api/shipments/list-shipments",
+              "api/shipments/get-shipment",
+              "api/shipments/update-shipment"
+            ]
+          },
+          {
+            "group": "Customers",
+            "expanded": false,
+            "pages": [
+              "api/customers/list-customers",
+              "api/customers/get-customer",
+              "api/customers/update-customer-vip"
+            ]
+          },
+          {
+            "group": "Coupons",
+            "expanded": false,
+            "pages": [
+              "api/coupons/list-coupons",
+              "api/coupons/get-coupon",
+              "api/coupons/create-coupon",
+              "api/coupons/update-coupon",
+              "api/coupons/delete-coupon"
+            ]
+          },
+          {
+            "group": "Analytics",
+            "expanded": false,
+            "pages": [
+              "api/analytics/chart-sales"
+            ]
+          },
+          {
+            "group": "Checkout sessions",
+            "expanded": false,
             "pages": [
               "api/checkout/create-session",
               "api/checkout/list-sessions",
               "api/checkout/get-session",
               "api/checkout/cancel-session",
+              "api/checkout/inline-payment",
+              "api/checkout/refund-session",
+              "api/checkout/public-session",
+              "api/checkout/session-status"
+            ]
+          },
+          {
+            "group": "Withdrawals",
+            "expanded": false,
+            "pages": [
               "api/withdrawals/list-wallets",
               "api/withdrawals/create-withdrawal",
               "api/withdrawals/list-withdrawals",
-              "api/withdrawals/get-withdrawal",
+              "api/withdrawals/get-withdrawal"
+            ]
+          },
+          {
+            "group": "Customer balance",
+            "expanded": false,
+            "pages": [
               "api/customer-balance/list-customers",
               "api/customer-balance/get-customer",
               "api/customer-balance/add-balance",
@@ -418,10 +495,269 @@
           },
           {
             "group": "Native Licensing",
+            "expanded": false,
             "pages": [
               "api/native-licensing/activate",
               "api/native-licensing/validate",
               "api/native-licensing/deactivate"
+            ]
+          },
+          {
+            "group": "Content",
+            "expanded": false,
+            "pages": [
+              "api/content/list-pages",
+              "api/content/create-page",
+              "api/content/get-page",
+              "api/content/update-page",
+              "api/content/delete-page",
+              "api/content/list-blog-posts",
+              "api/content/create-blog-post",
+              "api/content/get-blog-post",
+              "api/content/update-blog-post",
+              "api/content/delete-blog-post",
+              "api/content/list-popups",
+              "api/content/create-popup",
+              "api/content/get-popup",
+              "api/content/update-popup",
+              "api/content/delete-popup"
+            ]
+          },
+          {
+            "group": "Storefront",
+            "expanded": false,
+            "pages": [
+              "api/storefront/get-storefront-settings",
+              "api/storefront/update-storefront-settings",
+              "api/storefront/list-social-links",
+              "api/storefront/get-social-link",
+              "api/storefront/update-social-link",
+              "api/storefront/get-status-page",
+              "api/storefront/update-status-page",
+              "api/storefront/create-store-link",
+              "api/storefront/update-store-link",
+              "api/storefront/delete-store-link",
+              "api/storefront/list-visual-versions",
+              "api/storefront/get-visual-style",
+              "api/storefront/update-visual-style"
+            ]
+          },
+          {
+            "group": "Theme",
+            "expanded": false,
+            "pages": [
+              "api/theme/port",
+              "api/theme/list-files",
+              "api/theme/get-file",
+              "api/theme/write-files",
+              "api/theme/preview",
+              "api/theme/publish",
+              "api/theme/list-versions",
+              "api/theme/publish-theme-snapshot"
+            ]
+          },
+          {
+            "group": "Checkout settings",
+            "expanded": false,
+            "pages": [
+              "api/checkout-settings/get-checkout-appearance",
+              "api/checkout-settings/update-checkout-appearance",
+              "api/checkout-settings/get-embed-appearance",
+              "api/checkout-settings/update-embed-appearance",
+              "api/checkout-settings/get-order-emails",
+              "api/checkout-settings/update-order-emails"
+            ]
+          },
+          {
+            "group": "Automations",
+            "expanded": false,
+            "pages": [
+              "api/workflows/list-automations",
+              "api/workflows/create-automation",
+              "api/workflows/get-automation",
+              "api/workflows/delete-automation",
+              "api/workflows/list-automation-runs",
+              "api/workflows/get-automation-run",
+              "api/workflows/update-automation",
+              "api/workflows/list-automation-templates",
+              "api/workflows/replace-disabled-automation"
+            ]
+          },
+          {
+            "group": "Webhooks",
+            "expanded": false,
+            "pages": [
+              "api/webhooks/list-webhooks",
+              "api/webhooks/get-webhook",
+              "api/webhooks/delete-webhook",
+              "api/webhooks/list-webhook-deliveries",
+              "api/webhooks/get-webhook-delivery",
+              "api/webhooks/update-webhook"
+            ]
+          },
+          {
+            "group": "Reviews",
+            "expanded": false,
+            "pages": [
+              "api/reviews/list-reviews",
+              "api/reviews/get-review",
+              "api/reviews/list-review-disputes",
+              "api/reviews/get-review-dispute",
+              "api/reviews/list-product-issues",
+              "api/reviews/get-product-issue",
+              "api/reviews/update-review-reply",
+              "api/reviews/get-review-reward",
+              "api/reviews/update-review-reward",
+              "api/reviews/delete-review-reward",
+              "api/reviews/update-product-report",
+              "api/reviews/create-review-dispute",
+              "api/reviews/resolve-review-dispute"
+            ]
+          },
+          {
+            "group": "Fraud",
+            "expanded": false,
+            "pages": [
+              "api/fraud/list-fraud-rules",
+              "api/fraud/get-fraud-rule",
+              "api/fraud/delete-fraud-rule",
+              "api/fraud/list-fraud-alerts",
+              "api/fraud/get-fraud-alert",
+              "api/fraud/create-fraud-rule",
+              "api/fraud/update-fraud-rule"
+            ]
+          },
+          {
+            "group": "Marketing",
+            "expanded": false,
+            "pages": [
+              "api/marketing/list-campaigns",
+              "api/marketing/create-campaign-draft",
+              "api/marketing/get-campaign",
+              "api/marketing/update-campaign-draft",
+              "api/marketing/list-cart-recoveries",
+              "api/marketing/get-cart-recovery",
+              "api/marketing/list-referrals",
+              "api/marketing/get-referral",
+              "api/marketing/list-commissions",
+              "api/marketing/get-commission",
+              "api/marketing/update-referral",
+              "api/marketing/get-audience-counts",
+              "api/marketing/get-marketing-settings",
+              "api/marketing/update-marketing-settings",
+              "api/marketing/unsubscribe-contact"
+            ]
+          },
+          {
+            "group": "Support",
+            "expanded": false,
+            "pages": [
+              "api/support/list-support-tickets",
+              "api/support/get-support-ticket",
+              "api/support/reply-support-ticket",
+              "api/support/update-support-ticket"
+            ]
+          },
+          {
+            "group": "Notifications",
+            "expanded": false,
+            "pages": [
+              "api/notifications/list-notifications",
+              "api/notifications/get-notification",
+              "api/notifications/update-notification",
+              "api/notifications/get-alert-preferences",
+              "api/notifications/update-alert-preference"
+            ]
+          },
+          {
+            "group": "Custom domains",
+            "expanded": false,
+            "pages": [
+              "api/domains/list-domains",
+              "api/domains/get-domain",
+              "api/domains/refresh-domain-status"
+            ]
+          },
+          {
+            "group": "Discord",
+            "expanded": false,
+            "pages": [
+              "api/discord/list-discord-roles",
+              "api/discord/get-discord-role",
+              "api/discord/list-discord-bots",
+              "api/discord/get-discord-bot",
+              "api/discord/update-discord-bot",
+              "api/discord/update-discord-revocation"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "expanded": false,
+            "pages": [
+              "api/integrations/list-integrations",
+              "api/integrations/get-integration",
+              "api/integrations/update-integration"
+            ]
+          },
+          {
+            "group": "Finance",
+            "expanded": false,
+            "pages": [
+              "api/finance/list-payment-connections",
+              "api/finance/get-payment-connection",
+              "api/finance/list-gift-cards",
+              "api/finance/get-gift-card",
+              "api/finance/list-wallets",
+              "api/finance/get-wallet",
+              "api/finance/list-wallet-transactions",
+              "api/finance/get-wallet-transaction",
+              "api/finance/list-manual-payments",
+              "api/finance/create-manual-payment",
+              "api/finance/update-manual-payment",
+              "api/finance/delete-manual-payment",
+              "api/finance/update-gift-card",
+              "api/finance/get-payment-worker"
+            ]
+          },
+          {
+            "group": "Resellers",
+            "expanded": false,
+            "pages": [
+              "api/resellers/list-reseller-prices",
+              "api/resellers/get-reseller-price",
+              "api/resellers/list-marketplace-themes",
+              "api/resellers/list-reseller-marketplace",
+              "api/resellers/list-suppliers",
+              "api/resellers/list-reseller-accounts",
+              "api/resellers/update-wholesale-price",
+              "api/resellers/get-supplier-catalog",
+              "api/resellers/import-supplier-product"
+            ]
+          },
+          {
+            "group": "Access",
+            "expanded": false,
+            "pages": [
+              "api/team/list-team-members",
+              "api/team/get-team-member",
+              "api/team/list-audit-logs",
+              "api/team/get-audit-log",
+              "api/team/list-access-grants",
+              "api/team/disable-access-grant",
+              "api/team/list-editor-access",
+              "api/team/restrict-editor-access",
+              "api/team/cancel-team-invite"
+            ]
+          },
+          {
+            "group": "Account",
+            "expanded": false,
+            "pages": [
+              "api/account/get-account-plan",
+              "api/account/list-mobile-devices",
+              "api/account/update-mobile-sound",
+              "api/account/list-import-history",
+              "api/account/update-owner-display-name"
             ]
           }
         ]

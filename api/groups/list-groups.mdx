@@ -13,19 +13,32 @@ icon: "layers"
 <RequestExample>
 
 ```bash cURL
-curl -X GET 'https://api.paysum.io/v1/groups?limit=10&offset=0' \
+curl -X GET 'https://api.paysum.io/v1/groups?limit=20&offset=0' \
   -H "Authorization: Bearer $PAYSUM_API_KEY"
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://api.paysum.io/v1/groups?limit=10&offset=0", {
+const response = await fetch("https://api.paysum.io/v1/groups?limit=20&offset=0", {
   method: "GET",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY
   }
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/groups?limit=20&offset=0",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -85,6 +98,13 @@ console.log(response.status, data)
 }
 ```
 
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
 </ResponseExample>
 
 List product groups in display order with the number of assigned products.
@@ -108,3 +128,5 @@ Each product can belong to several groups. Use the group ID to look up full prod
 [Get group](/api/groups/get-group) · [Create group](/api/groups/create-group) · [List group products](/api/groups/list-group-products)
 
 [Public catalog](/api/products/public-catalog) · `GET /v1/catalog/{store_slug}?include=groups`
+
+[Work with product groups](/api/group-quickstart)

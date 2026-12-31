@@ -1,0 +1,109 @@
+---
+title: "Work with product groups"
+description: "Create a private group, assign products and verify the result."
+icon: "layers"
+---
+
+[Authentication](/authentication) · `groups:write` + `products:read`
+
+[Download the Node 24 example](https://raw.githubusercontent.com/Paysum/developers/main/examples/product-groups.zip) · `TypeScript` · `openapi-fetch`
+
+Keep the key on your server. Use a test store for this example.
+
+## List products
+
+```bash
+curl --fail-with-body 'https://api.paysum.io/v1/products?active=true&limit=10' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+[List products](/api/products/list-products) → `data[].id` → `PAYSUM_PRODUCT_ID`
+
+## Create group
+
+Choose a unique request ID for this import. Keep it unchanged if you retry the same request within 24 hours.
+
+```bash
+export PAYSUM_PRODUCT_ID='448a2454-5f8e-4fc2-8e88-80bb8014a27e'
+export PAYSUM_REQUEST_ID='catalog-import-42'
+node group.mjs
+```
+
+```javascript
+// group.mjs · Node.js 24
+const { PAYSUM_API_KEY, PAYSUM_PRODUCT_ID, PAYSUM_REQUEST_ID } = process.env
+if (!PAYSUM_API_KEY || !PAYSUM_PRODUCT_ID || !PAYSUM_REQUEST_ID) {
+  throw new Error("Missing environment variable")
+}
+const productId = PAYSUM_PRODUCT_ID.toLowerCase()
+const api = "https://api.paysum.io/v1"
+const auth = { Authorization: "Bearer " + PAYSUM_API_KEY }
+
+async function request(path, options = {}) {
+  const response = await fetch(api + path, {
+    ...options,
+    headers: { ...auth, ...options.headers }
+  })
+  const data = await response.json()
+  if (!response.ok) throw new Error(response.status + " " + data.error)
+  return data
+}
+
+const { group } = await request("/groups", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Idempotency-Key": PAYSUM_REQUEST_ID
+  },
+  body: JSON.stringify({
+    name: "Spring collection",
+    visibility: "private",
+    product_ids: [productId]
+  })
+})
+const { group: saved } = await request("/groups/" + group.id)
+if (saved.visibility !== "private" || !saved.product_ids.includes(productId)) {
+  throw new Error("Check the current group before continuing")
+}
+console.log(saved.id, saved.slug, saved.product_count)
+```
+
+[Create group](/api/groups/create-group) · [Get group](/api/groups/get-group) · `409 idempotency_conflict`
+
+## Add product to group
+
+`group.id` → `GROUP_ID` · `data[].id` → `PRODUCT_ID`
+
+Use a single link to keep the other products in the group. Repeating the request is safe.
+
+```bash
+curl --fail-with-body -X PUT \
+  "https://api.paysum.io/v1/groups/$GROUP_ID/products/$PRODUCT_ID" \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+[Add product to group](/api/groups/add-group-product) · [Remove product from group](/api/groups/remove-group-product) · [Replace group products](/api/groups/replace-group-products)
+
+## List group products
+
+```bash
+curl --fail-with-body \
+  "https://api.paysum.io/v1/products?group_id=$GROUP_ID&limit=20&offset=0" \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+[List group products](/api/groups/list-group-products) · `GET /v1/groups/{group_id}/products` · `groups:read`
+
+[List products](/api/products/list-products) · `GET /v1/products?group_id={group_id}` · `products:read` + `groups:read`
+
+## Public catalog
+
+`store.slug` → `STORE_SLUG`
+
+Groups are visible by default. Unlisted groups open by direct link. Private groups stay hidden.
+
+```bash
+curl --fail-with-body "https://api.paysum.io/v1/catalog/$STORE_SLUG?include=groups"
+```
+
+[Update group](/api/groups/update-group) · [Public catalog](/api/products/public-catalog) · [Store API directory](/api/operations)

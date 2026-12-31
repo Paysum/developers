@@ -10,15 +10,7 @@ assert.equal(base.href, apiOrigin+'/v1', 'Use the public v1 OpenAPI specificatio
 const routes = {}
 const operations = {}
 const example = media => media?.content?.['application/json']?.example
-// Reuse IDs from the corresponding GET responses, including nested resources.
-const ids = {}
-for (const [path, methods] of Object.entries(spec.paths)) {
-  const key = path.match(/\{(\w+_id)\}$/)?.[1]
-  if (!key || !methods.get) continue
-  const data = example(methods.get.responses[200])
-  ids[key] = data.id ?? data[key.slice(0,-3)]?.id
-  assert.ok(ids[key], 'Missing sample ID in ' + path)
-}
+const resolve = part => part.$ref ? spec.components.responses[part.$ref.split('/').at(-1)] : part
 for (const [suffix, methods] of Object.entries(spec.paths)) {
   const path = base.pathname + suffix
   for (const [verb, operation] of Object.entries(methods)) {
@@ -36,23 +28,27 @@ for (const [suffix, methods] of Object.entries(spec.paths)) {
       // not literal parameter names (e.g. created_at[gte]).
       // Do not constrain a list to a sample ID or require a second grant
       // just because a matching resource has a detail example.
-      const value = p.example ?? (p.in === 'path' || p.required ? ids[p.name] : undefined) ?? ({
-        limit:10, offset:0, active:true, content:true, status:'completed', path:'assets/locales/fr.json',
-      })[p.name]
+      const value = p.example ?? (operation['x-mcp-tool'] ? undefined : ({ limit: 10, offset: 0 })[p.name])
       if (value === undefined && !p.required) continue
       assert.notEqual(value, undefined, 'Missing sample for '+p.name)
       sample[p.in] ??= {}
       sample[p.in][p.name] = value
     }
     const body = example(operation.requestBody)
+    if (operation.requestBody) assert.ok(body, 'Missing JSON request for ' + method + ' ' + path)
     if (body) sample.body = body
-    if (path.endsWith('/theme/port')) sample.body = {archive_base64:'YOUR_BASE64_ZIP'}
-    if (method === 'PUT' && path.endsWith('/theme/files')) {
-      sample.body = {files:[{path:'assets/locales/fr.json',content:JSON.stringify({storefront:{text:{Home:'Accueil'},pages:{'/':{title:'Ma boutique'}}}})}]}
+    const responses = {}
+    for (const [code, part] of Object.entries(operation.responses)) {
+      const value = example(resolve(part))
+      if (code.startsWith('2')) assert.ok(value, 'Missing success example for ' + method + ' ' + path)
+      if (value) responses[code] = value
     }
-    const responses = Object.fromEntries(Object.entries(operation.responses).map(([code, value]) =>
-      [code, example(value) ?? value.description]))
-    operations[method + ' ' + path] = {method,path,auth:!!operation.security?.length,sample,responses}
+    assert.ok(Object.keys(responses).some(code => code.startsWith('4')), method + ' ' + path)
+    operations[method + ' ' + path] = {
+      method,path,auth:!!operation.security?.length,sample,responses,
+      reference: new URL(operation.externalDocs.url).pathname,
+      editable: operation['x-required-permission'] !== 'store:delete',
+    }
   }
 }
 // These are ordinary Mintlify components. Only the optional editor requires
@@ -72,13 +68,33 @@ function javascript(op) {
   if (headers.length) options.push('  headers: {\n'+headers.join(',\n')+'\n  }')
   if (op.sample.body) options.push('  body: JSON.stringify('+json(op.sample.body).replaceAll('\n', '\n  ')+')')
   return 'const response = await fetch('+JSON.stringify(requestUrl(op,op.sample))+', {\n'+
-    options.join(',\n')+'\n})\nconst data = await response.json()\nconsole.log(response.status, data)'
+    options.join(',\n')+'\n})\nconst data = await response.json()\n'+
+    'if (!response.ok) throw new Error(data.message || data.error || String(response.status))'
+}
+function python(op) {
+  const lines = []
+  if (op.auth) lines.push('import os')
+  lines.push('import requests', '', 'response = requests.' + op.method.toLowerCase() + '(',
+    '    ' + JSON.stringify(requestUrl(op,op.sample)) + ',')
+  if (op.auth) lines.push('    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},')
+  if (op.sample.body) {
+    // Translate literals outside strings so the sample stays editable as a Python dictionary.
+    const body = json(op.sample.body).replace(/"(?:\\.|[^"\\])*"|true|false|null/g, token => {
+      if (token === 'null') return 'None'
+      if (token === 'true') return 'True'
+      if (token === 'false') return 'False'
+      return token
+    })
+    lines.push('    json=' + body.replaceAll('\n', '\n    ') + ',')
+  }
+  lines.push('    timeout=30,', ')', 'response.raise_for_status()', 'data = response.json()')
+  return lines.join('\n')
 }
 function panels(op) {
   const curl = request(op,op.sample).replace("'Authorization: Bearer YOUR_STORE_API_KEY'",'"Authorization: Bearer $PAYSUM_API_KEY"')
-  const requests = [block('bash','cURL',curl),block('javascript','JavaScript',javascript(op))]
+  const requests = [block('bash','cURL',curl),block('javascript','JavaScript',javascript(op)),block('python','Python',python(op))]
   const responses = Object.entries(op.responses).map(([code, value])=>block('json',code,json(value)))
-  const editor = Object.keys(op.sample).length
+  const editor = op.editable && Object.keys(op.sample).length
     ? '<Accordion title="'+(op.path==='/v1/checkout/sessions' && op.method==='POST'?'Preview checkout':'Edit JSON')+
       '" icon="pen-to-square">\n  <div id="paysum-preview-editor" />\n</Accordion>\n\n'
     : ''
@@ -93,10 +109,11 @@ for (const file of await readdir('api',{recursive:true})) {
   const operation = md.match(/^`((?:GET|POST|DELETE|PUT|PATCH) [^\s`]+)`/m)?.[1] ||
     (path==='/api/theme/port' && 'POST /v1/theme/port')
   if (!operation) {
-    assert.ok(['/api/errors','/api/rate-limits','/api/migration','/api/operations'].includes(path),path)
+    assert.ok(['/api/errors','/api/rate-limits','/api/migration','/api/operations','/api/group-quickstart'].includes(path),path)
     continue
   }
   assert.ok(operations[operation],operation)
+  assert.equal(operations[operation].reference, path, operation + ' reference page')
   routes[path]=operation
   const content = panels(operations[operation])
   const updated = generated.test(md) ? md.replace(generated,()=>content)

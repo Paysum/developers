@@ -19,9 +19,12 @@ curl -X PUT 'https://api.paysum.io/v1/theme/files' \
   --data '{
     "files": [
       {
-        "path": "assets/locales/fr.json",
-        "content": "{\"storefront\":{\"text\":{\"Home\":\"Accueil\"},\"pages\":{\"/\":{\"title\":\"Ma boutique\"}}}}"
+        "path": "assets/theme.css",
+        "content": ":root { --accent: #6571ff; }"
       }
+    ],
+    "deleted": [
+      "snippets/old-banner.liquid"
     ]
   }'
 ```
@@ -36,14 +39,41 @@ const response = await fetch("https://api.paysum.io/v1/theme/files", {
   body: JSON.stringify({
     "files": [
       {
-        "path": "assets/locales/fr.json",
-        "content": "{\"storefront\":{\"text\":{\"Home\":\"Accueil\"},\"pages\":{\"/\":{\"title\":\"Ma boutique\"}}}}"
+        "path": "assets/theme.css",
+        "content": ":root { --accent: #6571ff; }"
       }
+    ],
+    "deleted": [
+      "snippets/old-banner.liquid"
     ]
   })
 })
 const data = await response.json()
-console.log(response.status, data)
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.put(
+    "https://api.paysum.io/v1/theme/files",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "files": [
+        {
+          "path": "assets/theme.css",
+          "content": ":root { --accent: #6571ff; }"
+        }
+      ],
+      "deleted": [
+        "snippets/old-banner.liquid"
+      ]
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
 ```
 
 </RequestExample>
@@ -76,6 +106,21 @@ console.log(response.status, data)
 {
   "error": "permission_denied",
   "message": "API key does not have themes:write permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
 }
 ```
 

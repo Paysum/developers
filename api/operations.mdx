@@ -16,44 +16,44 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/disable_access_grant` | `access:write` | Disable another API key or OAuth connection after confirming its exact ID. Disconnects dependent clients. |
-| `GET /v1/dashboard/list_access_grants` | `access:read` | Inspect up to 100 store API keys and OAuth connections. Returns metadata only. The current credential is marked. |
-| `GET /v1/dashboard/list_editor_access` | `access:read` | Inspect individual code editor permissions for this store. |
-| `PATCH /v1/dashboard/restrict_editor_access` | `access:write` | Remove a single existing code editor right after confirming member and permission. Cannot grant new access. |
+| [`PATCH /v1/dashboard/disable_access_grant`](/api/team/disable-access-grant) | `access:write` | Disable another API key or OAuth connection after confirming its exact ID. Disconnects dependent clients. |
+| [`GET /v1/dashboard/list_access_grants`](/api/team/list-access-grants) | `access:read` | Inspect up to 100 store API keys and OAuth connections. Returns metadata only. The current credential is marked. |
+| [`GET /v1/dashboard/list_editor_access`](/api/team/list-editor-access) | `access:read` | Inspect individual code editor permissions for this store. |
+| [`PATCH /v1/dashboard/restrict_editor_access`](/api/team/restrict-editor-access) | `access:write` | Remove a single existing code editor right after confirming member and permission. Cannot grant new access. |
 
 ## Alerts
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/get_alert_preferences` | `alerts:read` | Read store event delivery preferences without exposing webhook URLs or bot tokens. |
-| `PATCH /v1/dashboard/update_alert_preference` | `alerts:write` | Set a single sale or inventory event channel. This affects the whole store. Delivery requires a configured channel. |
+| [`GET /v1/dashboard/get_alert_preferences`](/api/notifications/get-alert-preferences) | `alerts:read` | Read store event delivery preferences without exposing webhook URLs or bot tokens. |
+| [`PATCH /v1/dashboard/update_alert_preference`](/api/notifications/update-alert-preference) | `alerts:write` | Set a single sale or inventory event channel. This affects the whole store. Delivery requires a configured channel. |
 
 ## Analytics
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/analytics/sales` | `analytics:read` | Graph paid revenue, order counts and average order value by period. Includes top products, payment methods and prior totals. UTC by default. Check truncated and sources before quoting numbers. |
+| [`GET /v1/analytics/sales`](/api/analytics/chart-sales) | `analytics:read` | Graph paid revenue, order counts and average order value by period. Includes top products, payment methods and prior totals. UTC by default. Check truncated and sources before quoting numbers. |
 
 ## Audience
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/unsubscribe_contact` | `audience:write` | Stop marketing emails to one existing store contact. Confirm the exact address first. Preserves complaints and bounces. |
+| [`PATCH /v1/dashboard/unsubscribe_contact`](/api/marketing/unsubscribe-contact) | `audience:write` | Stop marketing emails to one existing store contact. Confirm the exact address first. Preserves complaints and bounces. |
 
 ## Catalog
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/addons` | `catalog:write` | Create a store addon. Confirm live changes first. |
-| `POST /v1/bundles` | `catalog:write` | Create a store bundle. Confirm live changes first. Supplying products replaces all bundle items. |
-| `DELETE /v1/addons/{id}` | `catalog:write` | Delete a store addon. Confirm live changes first. |
-| `DELETE /v1/bundles/{id}` | `catalog:write` | Delete a store bundle. Confirm live changes first. |
-| `GET /v1/addons/{id}` | `catalog:read` | Get one add-on by ID. |
-| `GET /v1/bundles/{id}` | `catalog:read` | Get one bundle by ID. |
-| `GET /v1/addons` | `catalog:read` | List addons for this store. Use id for a single record. |
-| `GET /v1/bundles` | `catalog:read` | List bundles for this store. Use id for a single record. |
-| `PATCH /v1/addons/{id}` | `catalog:write` | Update a store addon. Confirm live changes first. |
-| `PATCH /v1/bundles/{id}` | `catalog:write` | Update a store bundle. Confirm live changes first. Supplying products replaces all bundle items. |
+| [`POST /v1/addons`](/api/catalog/create-addon) | `catalog:write` | Create a store addon. Confirm live changes first. |
+| [`POST /v1/bundles`](/api/catalog/create-bundle) | `catalog:write` | Create a store bundle. Confirm live changes first. Supplying products replaces all bundle items. |
+| [`DELETE /v1/addons/{id}`](/api/catalog/delete-addon) | `catalog:write` | Delete a store addon. Confirm live changes first. |
+| [`DELETE /v1/bundles/{id}`](/api/catalog/delete-bundle) | `catalog:write` | Delete a store bundle. Confirm live changes first. |
+| [`GET /v1/addons/{id}`](/api/catalog/get-addon) | `catalog:read` | Get one add-on by ID. |
+| [`GET /v1/bundles/{id}`](/api/catalog/get-bundle) | `catalog:read` | Get one bundle by ID. |
+| [`GET /v1/addons`](/api/catalog/list-addons) | `catalog:read` | List addons for this store. Use id for a single record. |
+| [`GET /v1/bundles`](/api/catalog/list-bundles) | `catalog:read` | List bundles for this store. Use id for a single record. |
+| [`PATCH /v1/addons/{id}`](/api/catalog/update-addon) | `catalog:write` | Update a store addon. Confirm live changes first. |
+| [`PATCH /v1/bundles/{id}`](/api/catalog/update-bundle) | `catalog:write` | Update a store bundle. Confirm live changes first. Supplying products replaces all bundle items. |
 
 ## Product groups
 
@@ -80,35 +80,37 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 | [`DELETE /v1/categories/{category_id}`](/api/categories/delete-category) | `categories:delete` | Delete the category and its assignments. Products and child categories remain. |
 | [`GET /v1/categories/{category_id}/products`](/api/categories/list-category-products) | `categories:read` | List product IDs explicitly assigned to this category in UUID order. |
 | [`PUT /v1/categories/{category_id}/products`](/api/categories/replace-category-products) | `categories:write` | Replace every product assignment in this category. An empty array clears the category. |
+| [`PUT /v1/categories/{category_id}/products/{product_id}`](/api/categories/add-category-product) | `categories:write` | Link one product without changing other assignments. Repeating the request is safe. |
+| [`DELETE /v1/categories/{category_id}/products/{product_id}`](/api/categories/remove-category-product) | `categories:write` | Remove one assignment. The product and its other categories remain. |
 
 ## Checkout settings
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/checkout_appearance` | `checkout_settings:read` | Read the current checkout appearance. Returns null when unset. |
-| `GET /v1/dashboard/embed_appearance` | `checkout_settings:read` | Read the current embed appearance. Returns null when unset. |
-| `PATCH /v1/dashboard/checkout_appearance` | `checkout_settings:write` | Change selected checkout appearance fields. Colors use six-digit hex. Existing checkout preferences are preserved. |
-| `PATCH /v1/dashboard/embed_appearance` | `checkout_settings:write` | Change selected embed appearance fields. Colors use six-digit hex. Existing checkout preferences are preserved. |
+| [`GET /v1/dashboard/checkout_appearance`](/api/checkout-settings/get-checkout-appearance) | `checkout_settings:read` | Read the current checkout appearance. Returns null when unset. |
+| [`GET /v1/dashboard/embed_appearance`](/api/checkout-settings/get-embed-appearance) | `checkout_settings:read` | Read the current embed appearance. Returns null when unset. |
+| [`PATCH /v1/dashboard/checkout_appearance`](/api/checkout-settings/update-checkout-appearance) | `checkout_settings:write` | Change selected checkout appearance fields. Colors use six-digit hex. Existing checkout preferences are preserved. |
+| [`PATCH /v1/dashboard/embed_appearance`](/api/checkout-settings/update-embed-appearance) | `checkout_settings:write` | Change selected embed appearance fields. Colors use six-digit hex. Existing checkout preferences are preserved. |
 
 ## Content
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/blog-posts` | `content:write` | Create a store post. Confirm live changes first. |
-| `POST /v1/custom-pages` | `content:write` | Create a store page. Confirm live changes first. |
-| `POST /v1/store-popups` | `content:write` | Create a store popup. Confirm live changes first. |
-| `DELETE /v1/blog-posts/{id}` | `content:write` | Delete a store post. Confirm live changes first. |
-| `DELETE /v1/custom-pages/{id}` | `content:write` | Delete a store page. Confirm live changes first. |
-| `DELETE /v1/store-popups/{id}` | `content:write` | Delete a store popup. Confirm live changes first. |
-| `GET /v1/blog-posts/{id}` | `content:read` | Get one blog post by ID. |
-| `GET /v1/custom-pages/{id}` | `content:read` | Get one page by ID. |
-| `GET /v1/store-popups/{id}` | `content:read` | Get one popup by ID. |
-| `GET /v1/blog-posts` | `content:read` | List blog-posts for this store. Use id for a single record. |
-| `GET /v1/custom-pages` | `content:read` | List custom-pages for this store. Use id for a single record. |
-| `GET /v1/store-popups` | `content:read` | List store-popups for this store. Use id for a single record. |
-| `PATCH /v1/blog-posts/{id}` | `content:write` | Update a store post. Confirm live changes first. |
-| `PATCH /v1/custom-pages/{id}` | `content:write` | Update a store page. Confirm live changes first. |
-| `PATCH /v1/store-popups/{id}` | `content:write` | Update a store popup. Confirm live changes first. |
+| [`POST /v1/blog-posts`](/api/content/create-blog-post) | `content:write` | Create a store post. Confirm live changes first. |
+| [`POST /v1/custom-pages`](/api/content/create-page) | `content:write` | Create a store page. Confirm live changes first. |
+| [`POST /v1/store-popups`](/api/content/create-popup) | `content:write` | Create a store popup. Confirm live changes first. |
+| [`DELETE /v1/blog-posts/{id}`](/api/content/delete-blog-post) | `content:write` | Delete a store post. Confirm live changes first. |
+| [`DELETE /v1/custom-pages/{id}`](/api/content/delete-page) | `content:write` | Delete a store page. Confirm live changes first. |
+| [`DELETE /v1/store-popups/{id}`](/api/content/delete-popup) | `content:write` | Delete a store popup. Confirm live changes first. |
+| [`GET /v1/blog-posts/{id}`](/api/content/get-blog-post) | `content:read` | Get one blog post by ID. |
+| [`GET /v1/custom-pages/{id}`](/api/content/get-page) | `content:read` | Get one page by ID. |
+| [`GET /v1/store-popups/{id}`](/api/content/get-popup) | `content:read` | Get one popup by ID. |
+| [`GET /v1/blog-posts`](/api/content/list-blog-posts) | `content:read` | List blog-posts for this store. Use id for a single record. |
+| [`GET /v1/custom-pages`](/api/content/list-pages) | `content:read` | List custom-pages for this store. Use id for a single record. |
+| [`GET /v1/store-popups`](/api/content/list-popups) | `content:read` | List store-popups for this store. Use id for a single record. |
+| [`PATCH /v1/blog-posts/{id}`](/api/content/update-blog-post) | `content:write` | Update a store post. Confirm live changes first. |
+| [`PATCH /v1/custom-pages/{id}`](/api/content/update-page) | `content:write` | Update a store page. Confirm live changes first. |
+| [`PATCH /v1/store-popups/{id}`](/api/content/update-popup) | `content:write` | Update a store popup. Confirm live changes first. |
 
 ## Coupons
 
@@ -131,123 +133,142 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/orders/{order_id}/delivery` | `delivery:write` | Replace delivery for one paid digital order line. Confirm the order, line and replacement with the merchant first. Does not revoke old licenses or send mail. |
+| [`PATCH /v1/orders/{order_id}/delivery`](/api/orders/replace-delivery) | `delivery:write` | Replace delivery for one paid digital order line. Confirm the order, line and replacement with the merchant first. Does not revoke old licenses or send mail. |
 
 ## Discord settings
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/update_discord_bot` | `discord_settings:write` | Change one existing bot automation setting. Confirm bot, setting and value first. |
-| `PATCH /v1/dashboard/update_discord_revocation` | `discord_settings:write` | Set how Discord access ends for future revocations. Confirm whether to remove members, remove roles only or leave access unchanged. |
+| [`PATCH /v1/dashboard/update_discord_bot`](/api/discord/update-discord-bot) | `discord_settings:write` | Change one existing bot automation setting. Confirm bot, setting and value first. |
+| [`PATCH /v1/dashboard/update_discord_revocation`](/api/discord/update-discord-revocation) | `discord_settings:write` | Set how Discord access ends for future revocations. Confirm whether to remove members, remove roles only or leave access unchanged. |
 
 ## Disputes
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/create_review_dispute` | `disputes:write` | File a pending dispute for a product review. Confirm the review ID, reason and explanation first. |
-| `PATCH /v1/dashboard/resolve_review_dispute` | `disputes:write` | Mark a pending review dispute approved or rejected after confirmation. The review stays unchanged. |
+| [`PATCH /v1/dashboard/create_review_dispute`](/api/reviews/create-review-dispute) | `disputes:write` | File a pending dispute for a product review. Confirm the review ID, reason and explanation first. |
+| [`PATCH /v1/dashboard/resolve_review_dispute`](/api/reviews/resolve-review-dispute) | `disputes:write` | Mark a pending review dispute approved or rejected after confirmation. The review stays unchanged. |
 
 ## Domain checks
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/refresh_domain_status` | `domain_checks:write` | Recheck an existing store domain and save its DNS and certificate status. Recently checked domains may return cached results. |
+| [`PATCH /v1/dashboard/refresh_domain_status`](/api/domains/refresh-domain-status) | `domain_checks:write` | Recheck an existing store domain and save its DNS and certificate status. Recently checked domains may return cached results. |
 
 ## Finance
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/get_payment_worker` | `finance:read` | Check the custom payment worker connection and get official starter files and the store webhook address. Excludes signing credentials. |
-| `GET /v1/dashboard/gift_cards` | `finance:read` | List store gift cards. Returns id, initial_value, current_value, is_active, currency, expires_at, created_at. |
-| `GET /v1/dashboard/payment_connections` | `finance:read` | List store payment connections. Returns provider, connected_at, updated_at. |
-| `GET /v1/dashboard/reseller_prices` | `finance:read` | List store reseller prices. Returns product_id, wholesale_price, created_at. |
-| `GET /v1/dashboard/wallet_transactions` | `finance:read` | List store wallet transactions. Returns id, type, amount, fee_amount, net_amount, currency, status. |
-| `GET /v1/dashboard/wallets` | `finance:read` | List store wallets. Returns id, currency, balance, available_balance, pending_balance, created_at. |
+| [`GET /v1/dashboard/get_payment_worker`](/api/finance/get-payment-worker) | `finance:read` | Check the custom payment worker connection and get official starter files and the store webhook address. Excludes signing credentials. |
+| [`GET /v1/dashboard/gift_cards`](/api/finance/list-gift-cards) | `finance:read` | List store gift cards. Returns id, initial_value, current_value, is_active, currency, expires_at, created_at. |
+| [`GET /v1/dashboard/gift_cards/{id}`](/api/finance/get-gift-card) | `finance:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/payment_connections`](/api/finance/list-payment-connections) | `finance:read` | List store payment connections. Returns provider, connected_at, updated_at. |
+| [`GET /v1/dashboard/payment_connections/{provider}`](/api/finance/get-payment-connection) | `finance:read` | Read the connection for one provider. Credentials are excluded. |
+| [`GET /v1/dashboard/reseller_prices`](/api/resellers/list-reseller-prices) | `finance:read` | List store reseller prices. Returns product_id, wholesale_price, created_at. |
+| [`GET /v1/dashboard/reseller_prices/{product_id}`](/api/resellers/get-reseller-price) | `finance:read` | Read the wholesale price for one product by product ID. |
+| [`GET /v1/dashboard/wallet_transactions`](/api/finance/list-wallet-transactions) | `finance:read` | List store wallet transactions. Returns id, type, amount, fee_amount, net_amount, currency, status. |
+| [`GET /v1/dashboard/wallet_transactions/{id}`](/api/finance/get-wallet-transaction) | `finance:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/wallets`](/api/finance/list-wallets) | `finance:read` | List store wallets. Returns id, currency, balance, available_balance, pending_balance, created_at. |
+| [`GET /v1/dashboard/wallets/{id}`](/api/finance/get-wallet) | `finance:read` | Read one record by ID. The response includes the same fields as the list. |
 
 ## Fraud
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/dashboard/rules` | `fraud:write` | Configure checkout screening. For amount_threshold use conditions.max_amount. New rules start disabled unless explicitly enabled. |
-| `DELETE /v1/dashboard/fraud_rules/{id}` | `fraud:write` | Permanently remove one fraud rule. Confirm its ID before deleting. |
-| `GET /v1/dashboard/fraud_alerts` | `fraud:read` | List store fraud alerts. Returns id, order_id, risk_level, reason, status, reviewed_at, created_at. |
-| `GET /v1/dashboard/fraud_rules` | `fraud:read` | List store fraud rules. Returns id, name, rule_type, action, enabled, priority, created_at. |
-| `PATCH /v1/dashboard/rules/{id}` | `fraud:write` | Configure checkout screening. For amount_threshold use conditions.max_amount. New rules start disabled unless explicitly enabled. |
+| [`POST /v1/dashboard/rules`](/api/fraud/create-fraud-rule) | `fraud:write` | Configure checkout screening. For amount_threshold use conditions.max_amount. New rules start disabled unless explicitly enabled. |
+| [`DELETE /v1/dashboard/fraud_rules/{id}`](/api/fraud/delete-fraud-rule) | `fraud:write` | Permanently remove one fraud rule. Confirm its ID before deleting. |
+| [`GET /v1/dashboard/fraud_alerts`](/api/fraud/list-fraud-alerts) | `fraud:read` | List store fraud alerts. Returns id, order_id, risk_level, reason, status, reviewed_at, created_at. |
+| [`GET /v1/dashboard/fraud_alerts/{id}`](/api/fraud/get-fraud-alert) | `fraud:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/fraud_rules`](/api/fraud/list-fraud-rules) | `fraud:read` | List store fraud rules. Returns id, name, rule_type, action, enabled, priority, created_at. |
+| [`GET /v1/dashboard/fraud_rules/{id}`](/api/fraud/get-fraud-rule) | `fraud:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`PATCH /v1/dashboard/rules/{id}`](/api/fraud/update-fraud-rule) | `fraud:write` | Configure checkout screening. For amount_threshold use conditions.max_amount. New rules start disabled unless explicitly enabled. |
 
 ## Gift cards
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/gift_card/{id}` | `gift_cards:write` | Activate or deactivate an existing gift card. Confirm with the merchant first. Does not return the code or modify balances. |
+| [`PATCH /v1/dashboard/gift_card/{id}`](/api/finance/update-gift-card) | `gift_cards:write` | Activate or deactivate an existing gift card. Confirm with the merchant first. Does not return the code or modify balances. |
 
 ## Integrations
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/integration/{id}` | `integrations:write` | Enable or disable an already configured integration. Does not expose credentials. Confirm before enabling external data sharing. |
+| [`PATCH /v1/dashboard/integration/{id}`](/api/integrations/update-integration) | `integrations:write` | Enable or disable an already configured integration. Does not expose credentials. Confirm before enabling external data sharing. |
 
 ## Mail settings
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/marketing_settings` | `mail_settings:read` | Read the sender details, checkout opt-in, recovery schedule, availability and cart recovery stats. |
-| `PATCH /v1/dashboard/marketing_settings` | `mail_settings:write` | Change marketing sender details, opt-in and abandoned cart settings. Confirm before enabling automated messages. Scheduling requires Premium. |
+| [`GET /v1/dashboard/marketing_settings`](/api/marketing/get-marketing-settings) | `mail_settings:read` | Read the sender details, checkout opt-in, recovery schedule, availability and cart recovery stats. |
+| [`PATCH /v1/dashboard/marketing_settings`](/api/marketing/update-marketing-settings) | `mail_settings:write` | Change marketing sender details, opt-in and abandoned cart settings. Confirm before enabling automated messages. Scheduling requires Premium. |
 
 ## Manual payments
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/dashboard/manual_payments` | `manual_payments:write` | Create a manual payment method. Disabled by default. Confirm the instructions with the merchant before activation. |
-| `DELETE /v1/dashboard/manual_payments/{id}` | `manual_payments:write` | Remove a manual payment method from checkout. Confirm first. |
-| `GET /v1/dashboard/manual_payments` | `manual_payments:read` | List configured manual checkout methods, including disabled ones and their public instructions. |
-| `PATCH /v1/dashboard/manual_payments/{id}` | `manual_payments:write` | Change manual payment instructions or availability. Confirm changes with the merchant. |
+| [`POST /v1/dashboard/manual_payments`](/api/finance/create-manual-payment) | `manual_payments:write` | Create a manual payment method. Disabled by default. Confirm the instructions with the merchant before activation. |
+| [`DELETE /v1/dashboard/manual_payments/{id}`](/api/finance/delete-manual-payment) | `manual_payments:write` | Remove a manual payment method from checkout. Confirm first. |
+| [`GET /v1/dashboard/manual_payments`](/api/finance/list-manual-payments) | `manual_payments:read` | List configured manual checkout methods, including disabled ones and their public instructions. |
+| [`PATCH /v1/dashboard/manual_payments/{id}`](/api/finance/update-manual-payment) | `manual_payments:write` | Change manual payment instructions or availability. Confirm changes with the merchant. |
 
 ## Marketing
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/dashboard/campaigns` | `marketing:write` | Save an unsent marketing draft. Passing blocks replaces the body. Review the audience and send in Paysum. |
-| `GET /v1/dashboard/audience_counts` | `marketing:read` | Count email contacts by subscription status without returning addresses or sending mail. |
-| `GET /v1/dashboard/campaigns` | `marketing:read` | List store campaigns. Returns id, name, subject, status, scheduled_at, sent_at, recipient_count, created_at. |
-| `GET /v1/dashboard/cart_recoveries` | `marketing:read` | List store cart recoveries. Returns id, order_id, amount, currency, status, recovered_amount, created_at. |
-| `GET /v1/dashboard/commissions` | `marketing:read` | List store commissions. Returns id, referral_code_id, order_id, amount, currency, status, created_at. |
-| `GET /v1/dashboard/referrals` | `marketing:read` | List store referrals. Returns id, code, discount_percent, max_uses, uses, expires_at, is_active, created_at. |
-| `PATCH /v1/dashboard/campaigns/{id}` | `marketing:write` | Save an unsent marketing draft. Passing blocks replaces the body. Review the audience and send in Paysum. |
-| `PATCH /v1/dashboard/referral/{id}` | `marketing:write` | Change referral flags. Confirm before changing live behavior. |
+| [`POST /v1/dashboard/campaigns`](/api/marketing/create-campaign-draft) | `marketing:write` | Save an unsent marketing draft. Passing blocks replaces the body. Review the audience and send in Paysum. |
+| [`GET /v1/dashboard/audience_counts`](/api/marketing/get-audience-counts) | `marketing:read` | Count email contacts by subscription status without returning addresses or sending mail. |
+| [`GET /v1/dashboard/campaigns`](/api/marketing/list-campaigns) | `marketing:read` | List store campaigns. Returns id, name, subject, status, scheduled_at, sent_at, recipient_count, created_at. |
+| [`GET /v1/dashboard/campaigns/{id}`](/api/marketing/get-campaign) | `marketing:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/cart_recoveries`](/api/marketing/list-cart-recoveries) | `marketing:read` | List store cart recoveries. Returns id, order_id, amount, currency, status, recovered_amount, created_at. |
+| [`GET /v1/dashboard/cart_recoveries/{id}`](/api/marketing/get-cart-recovery) | `marketing:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/commissions`](/api/marketing/list-commissions) | `marketing:read` | List store commissions. Returns id, referral_code_id, order_id, amount, currency, status, created_at. |
+| [`GET /v1/dashboard/commissions/{id}`](/api/marketing/get-commission) | `marketing:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/referrals`](/api/marketing/list-referrals) | `marketing:read` | List store referrals. Returns id, code, discount_percent, max_uses, uses, expires_at, is_active, created_at. |
+| [`GET /v1/dashboard/referrals/{id}`](/api/marketing/get-referral) | `marketing:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`PATCH /v1/dashboard/campaigns/{id}`](/api/marketing/update-campaign-draft) | `marketing:write` | Save an unsent marketing draft. Passing blocks replaces the body. Review the audience and send in Paysum. |
+| [`PATCH /v1/dashboard/referral/{id}`](/api/marketing/update-referral) | `marketing:write` | Change referral flags. Confirm before changing live behavior. |
 
 ## Mobile sound
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/update_mobile_sound` | `mobile_sound:write` | Change alert sound on all of the owner’s registered devices across stores. Confirm the account-wide change first. |
+| [`PATCH /v1/dashboard/update_mobile_sound`](/api/account/update-mobile-sound) | `mobile_sound:write` | Change alert sound on all of the owner’s registered devices across stores. Confirm the account-wide change first. |
 
 ## Operations
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/audit_logs` | `operations:read` | List store audit logs. Returns id, action, resource_type, resource_id, created_at. |
-| `GET /v1/dashboard/discord_bots` | `operations:read` | List store discord bots. Returns id, bot_name, guild_name, auto_role, auto_redeem, dm_on_purchase. |
-| `GET /v1/dashboard/discord_roles` | `operations:read` | List store discord roles. Returns id, product_id, variant_id, role_id, role_name, created_at. |
-| `GET /v1/dashboard/domains` | `operations:read` | List store domains. Returns id, domain, status, ssl_status, verified_at, created_at. |
-| `GET /v1/dashboard/integrations` | `operations:read` | List store integrations. Returns id, provider, is_active, created_at. |
-| `GET /v1/dashboard/notifications` | `operations:read` | List store notifications. Returns id, type, title, read, pinned, archived, created_at. |
-| `GET /v1/dashboard/social_links` | `operations:read` | List store social links. Returns id, platform, url, is_active, display_order, created_at. |
-| `GET /v1/dashboard/team_members` | `operations:read` | List store team members. Returns id, role, status, joined_at, created_at. |
-| `PATCH /v1/dashboard/notification/{id}` | `operations:write` | Change notification flags. Confirm before changing live behavior. |
-| `PATCH /v1/dashboard/social_link/{id}` | `operations:write` | Change social link flags. Confirm before changing live behavior. |
+| [`GET /v1/dashboard/audit_logs`](/api/team/list-audit-logs) | `operations:read` | List store audit logs. Returns id, action, resource_type, resource_id, created_at. |
+| [`GET /v1/dashboard/audit_logs/{id}`](/api/team/get-audit-log) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/discord_bots`](/api/discord/list-discord-bots) | `operations:read` | List store discord bots. Returns id, bot_name, guild_name, auto_role, auto_redeem, dm_on_purchase. |
+| [`GET /v1/dashboard/discord_bots/{id}`](/api/discord/get-discord-bot) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/discord_roles`](/api/discord/list-discord-roles) | `operations:read` | List store discord roles. Returns id, product_id, variant_id, role_id, role_name, created_at. |
+| [`GET /v1/dashboard/discord_roles/{id}`](/api/discord/get-discord-role) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/domains`](/api/domains/list-domains) | `operations:read` | List store domains. Returns id, domain, status, ssl_status, verified_at, created_at. |
+| [`GET /v1/dashboard/domains/{id}`](/api/domains/get-domain) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/integrations`](/api/integrations/list-integrations) | `operations:read` | List store integrations. Returns id, provider, is_active, created_at. |
+| [`GET /v1/dashboard/integrations/{id}`](/api/integrations/get-integration) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/notifications`](/api/notifications/list-notifications) | `operations:read` | List store notifications. Returns id, type, title, read, pinned, archived, created_at. |
+| [`GET /v1/dashboard/notifications/{id}`](/api/notifications/get-notification) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/social_links`](/api/storefront/list-social-links) | `operations:read` | List store social links. Returns id, platform, url, is_active, display_order, created_at. |
+| [`GET /v1/dashboard/social_links/{id}`](/api/storefront/get-social-link) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/team_members`](/api/team/list-team-members) | `operations:read` | List store team members. Returns id, role, status, joined_at, created_at. |
+| [`GET /v1/dashboard/team_members/{id}`](/api/team/get-team-member) | `operations:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`PATCH /v1/dashboard/notification/{id}`](/api/notifications/update-notification) | `operations:write` | Change notification flags. Confirm before changing live behavior. |
+| [`PATCH /v1/dashboard/social_link/{id}`](/api/storefront/update-social-link) | `operations:write` | Change social link flags. Confirm before changing live behavior. |
 
 ## Order emails
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/order_emails` | `order_emails:read` | Read the current order emails. Returns null when unset. |
-| `PATCH /v1/dashboard/order_emails` | `order_emails:write` | Replace the order email template including confirmation, receipt and refund messages. Read the current template first and confirm changes. |
+| [`GET /v1/dashboard/order_emails`](/api/checkout-settings/get-order-emails) | `order_emails:read` | Read the current order emails. Returns null when unset. |
+| [`PATCH /v1/dashboard/order_emails`](/api/checkout-settings/update-order-emails) | `order_emails:write` | Replace the order email template including confirmation, receipt and refund messages. Read the current template first and confirm changes. |
 
 ## Order events
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/orders/{order_id}/events` | `order_events:write` | Record activity such as license activation on the merchant invoice timeline. |
+| [`POST /v1/orders/{order_id}/events`](/api/orders/create-order-event) | `order_events:write` | Record activity such as license activation on the merchant invoice timeline. |
 
 ## Orders
 
@@ -260,25 +281,25 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/update_owner_display_name` | `owner_profile:write` | Change the owner’s display name across all stores after confirming the account-wide change. Does not change login details. |
+| [`PATCH /v1/dashboard/update_owner_display_name`](/api/account/update-owner-display-name) | `owner_profile:write` | Change the owner’s display name across all stores after confirming the account-wide change. Does not change login details. |
 
 ## Owner summary
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/get_account_plan` | `owner_summary:read` | Read the signed-in store owner’s effective plan and subscription status. Excludes billing credentials. |
-| `GET /v1/dashboard/list_import_history` | `owner_summary:read` | Read the owner’s last 50 imports across stores. Counts exclude raw provider errors and credentials. |
-| `GET /v1/dashboard/list_mobile_devices` | `owner_summary:read` | List the owner’s registered mobile platforms, app versions, sounds and last activity. No push tokens. |
+| [`GET /v1/dashboard/get_account_plan`](/api/account/get-account-plan) | `owner_summary:read` | Read the signed-in store owner’s effective plan and subscription status. Excludes billing credentials. |
+| [`GET /v1/dashboard/list_import_history`](/api/account/list-import-history) | `owner_summary:read` | Read the owner’s last 50 imports across stores. Counts exclude raw provider errors and credentials. |
+| [`GET /v1/dashboard/list_mobile_devices`](/api/account/list-mobile-devices) | `owner_summary:read` | List the owner’s registered mobile platforms, app versions, sounds and last activity. No push tokens. |
 
 ## Partners
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/list_marketplace_themes` | `partners:read` | Browse approved theme listings with prices and preview URLs. Does not purchase or install themes. |
-| `GET /v1/dashboard/list_reseller_accounts` | `partners:read` | List this store’s reseller agreements, balances and discounts. |
-| `GET /v1/dashboard/list_reseller_marketplace` | `partners:read` | Browse available reseller offers and check eligibility using the dashboard marketplace rules. |
-| `GET /v1/dashboard/list_suppliers` | `partners:read` | List this store’s supplier agreements, balances and discounts. |
-| `PATCH /v1/dashboard/update_wholesale_price` | `partners:write` | Set a wholesale price for a product already released to resellers. Confirm the price and currency before changing live offers. |
+| [`GET /v1/dashboard/list_marketplace_themes`](/api/resellers/list-marketplace-themes) | `partners:read` | Browse approved theme listings with prices and preview URLs. Does not purchase or install themes. |
+| [`GET /v1/dashboard/list_reseller_accounts`](/api/resellers/list-reseller-accounts) | `partners:read` | List this store’s reseller agreements, balances and discounts. |
+| [`GET /v1/dashboard/list_reseller_marketplace`](/api/resellers/list-reseller-marketplace) | `partners:read` | Browse available reseller offers and check eligibility using the dashboard marketplace rules. |
+| [`GET /v1/dashboard/list_suppliers`](/api/resellers/list-suppliers) | `partners:read` | List this store’s supplier agreements, balances and discounts. |
+| [`PATCH /v1/dashboard/update_wholesale_price`](/api/resellers/update-wholesale-price) | `partners:write` | Set a wholesale price for a product already released to resellers. Confirm the price and currency before changing live offers. |
 
 ## Products
 
@@ -287,7 +308,7 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 | [`POST /v1/products`](/api/products/create-product) | `products:create` | Create a product. title and price are required. |
 | [`DELETE /v1/products/{product_id}`](/api/products/delete-product) | `products:write` | Permanently delete a product. |
 | [`GET /v1/products/{product_id}`](/api/products/get-product) | `products:read` | Get one product by ID. Delivery keys are never returned, only key_count. |
-| `GET /v1/products/{product_id}/links` | `products:read` | Get a signed storefront link and a shareable checkout link. Choose a variant ID if applicable. Does not create a charge. |
+| [`GET /v1/products/{product_id}/links`](/api/products/get-product-links) | `products:read` | Get a signed storefront link and a shareable checkout link. Choose a variant ID if applicable. Does not create a charge. |
 | [`GET /v1/products`](/api/products/list-products) | `products:read` | List products, newest first. Filter by search text, category, group ID or active state. |
 | [`PATCH /v1/products/{product_id}`](/api/products/update-product) | `products:write` | Update a product. Only the fields you send change. |
 
@@ -295,76 +316,80 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/update_product_report` | `reports:write` | Resolve or reopen an existing product issue report. |
+| [`PATCH /v1/dashboard/update_product_report`](/api/reviews/update-product-report) | `reports:write` | Resolve or reopen an existing product issue report. |
 
 ## Review rewards
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `DELETE /v1/dashboard/review_reward` | `review_rewards:write` | Remove the review coupon rule. Does not revoke issued coupons. |
-| `GET /v1/dashboard/review_reward` | `review_rewards:read` | Read review reward settings. |
-| `PATCH /v1/dashboard/review_reward` | `review_rewards:write` | Configure review coupon rewards. New rules default to four stars and disabled. Confirm before enabling. |
+| [`DELETE /v1/dashboard/review_reward`](/api/reviews/delete-review-reward) | `review_rewards:write` | Remove the review coupon rule. Does not revoke issued coupons. |
+| [`GET /v1/dashboard/review_reward`](/api/reviews/get-review-reward) | `review_rewards:read` | Read review reward settings. |
+| [`PATCH /v1/dashboard/review_reward`](/api/reviews/update-review-reward) | `review_rewards:write` | Configure review coupon rewards. New rules default to four stars and disabled. Confirm before enabling. |
 
 ## Reviews
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/product_issues` | `reviews:read` | List store product issues. Returns id, product_id, reason, status, created_at. |
-| `GET /v1/dashboard/review_disputes` | `reviews:read` | List store review disputes. Returns id, review_id, status, created_at, resolved_at. |
-| `GET /v1/dashboard/reviews` | `reviews:read` | List store reviews. Returns id, product_id, rating, title, comment, verified_purchase, created_at. |
-| `PATCH /v1/dashboard/review_reply/{id}` | `reviews:write` | Publish a public reply to a review. An empty string clears the reply. |
+| [`GET /v1/dashboard/product_issues`](/api/reviews/list-product-issues) | `reviews:read` | List store product issues. Returns id, product_id, reason, status, created_at. |
+| [`GET /v1/dashboard/product_issues/{id}`](/api/reviews/get-product-issue) | `reviews:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/review_disputes`](/api/reviews/list-review-disputes) | `reviews:read` | List store review disputes. Returns id, review_id, status, created_at, resolved_at. |
+| [`GET /v1/dashboard/review_disputes/{id}`](/api/reviews/get-review-dispute) | `reviews:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/reviews`](/api/reviews/list-reviews) | `reviews:read` | List store reviews. Returns id, product_id, rating, title, comment, verified_purchase, created_at. |
+| [`GET /v1/dashboard/reviews/{id}`](/api/reviews/get-review) | `reviews:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`PATCH /v1/dashboard/review_reply/{id}`](/api/reviews/update-review-reply) | `reviews:write` | Publish a public reply to a review. An empty string clears the reply. |
 
 ## Shipments
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/shipments` | `shipments:read` | View the paid shipping queue, including buyer addresses and tracking. Filter by status. |
-| `PATCH /v1/shipments/{id}` | `shipments:write` | Ship a paid order, mark it delivered or reset tracking. Shipping triggers configured webhooks. Only set notify to true with explicit buyer email approval. |
+| [`GET /v1/shipments`](/api/shipments/list-shipments) | `shipments:read` | View the paid shipping queue, including buyer addresses and tracking. Filter by status. |
+| [`GET /v1/shipments/{id}`](/api/shipments/get-shipment) | `shipments:read` | Read the shipping address, items and tracking for one paid order by order ID. |
+| [`PATCH /v1/shipments/{id}`](/api/shipments/update-shipment) | `shipments:write` | Ship a paid order, mark it delivered or reset tracking. Shipping triggers configured webhooks. Only set notify to true with explicit buyer email approval. |
 
 ## Sourcing
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/get_supplier_catalog` | `sourcing:read` | Read an approved supplier catalog by agreement ID, including stock and wholesale prices. |
-| `PATCH /v1/dashboard/import_supplier_product` | `sourcing:write` | Publish a sourced product from an approved supplier. Confirm agreement ID, product ID and retail price first. |
+| [`GET /v1/dashboard/get_supplier_catalog`](/api/resellers/get-supplier-catalog) | `sourcing:read` | Read an approved supplier catalog by agreement ID, including stock and wholesale prices. |
+| [`PATCH /v1/dashboard/import_supplier_product`](/api/resellers/import-supplier-product) | `sourcing:write` | Publish a sourced product from an approved supplier. Confirm agreement ID, product ID and retail price first. |
 
 ## Store
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/sections` | `store:read` | Find the signed-in dashboard page for tasks requiring merchant interaction, such as payment credentials, team access or a withdrawal. This only provides navigation. |
+| [`GET /v1/dashboard/sections`](/api/store/dashboard-sections) | `store:read` | Find the signed-in dashboard page for tasks requiring merchant interaction, such as payment credentials, team access or a withdrawal. This only provides navigation. |
 | [`GET /v1/store`](/api/store/get-store) | `store:read` | Get the store this API key belongs to, including its URL, currency and key permissions. |
-| `PATCH /v1/store/profile` | `store:write` | Update only the public store name, description or six-digit hex accent color. Changes are live. |
+| [`PATCH /v1/store/profile`](/api/store/update-store-profile) | `store:write` | Update only the public store name, description or six-digit hex accent color. Changes are live. |
 
 ## Storefront
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/dashboard/store_links` | `storefront:write` | Add a public HTTPS social link to the storefront. |
-| `DELETE /v1/dashboard/store_links/{id}` | `storefront:write` | Remove a storefront social link. |
-| `GET /v1/dashboard/status_page` | `storefront:read` | Read the current status page. Returns null when unset. |
-| `GET /v1/storefront/settings` | `storefront:read` | Read storefront SEO, images, fonts, announcements, maintenance, policies and visibility. |
-| `GET /v1/dashboard/get_visual_style` | `storefront:read` | Read visual builder button, card, radius and image settings. |
-| `GET /v1/dashboard/list_visual_versions` | `storefront:read` | List the last 50 visual builder snapshots. Use update_storefront_settings for announcement, branding, hero and visibility changes. |
-| `PATCH /v1/dashboard/status_page` | `storefront:write` | Update the public status page title, description or category labels. Supplied category titles replace the map. |
-| `PATCH /v1/dashboard/store_links/{id}` | `storefront:write` | Replace a storefront social link URL. |
-| `PATCH /v1/storefront/settings` | `storefront:write` | Change public storefront settings. Confirm changes including policies or maintenance mode with the merchant first. Use HTTPS for images. |
-| `PATCH /v1/dashboard/visual_style` | `storefront:write` | Publish selected visual builder style changes to the store. Confirm before publishing. Other style fields are retained. |
+| [`POST /v1/dashboard/store_links`](/api/storefront/create-store-link) | `storefront:write` | Add a public HTTPS social link to the storefront. |
+| [`DELETE /v1/dashboard/store_links/{id}`](/api/storefront/delete-store-link) | `storefront:write` | Remove a storefront social link. |
+| [`GET /v1/dashboard/status_page`](/api/storefront/get-status-page) | `storefront:read` | Read the current status page. Returns null when unset. |
+| [`GET /v1/storefront/settings`](/api/storefront/get-storefront-settings) | `storefront:read` | Read storefront SEO, images, fonts, announcements, maintenance, policies and visibility. |
+| [`GET /v1/dashboard/get_visual_style`](/api/storefront/get-visual-style) | `storefront:read` | Read visual builder button, card, radius and image settings. |
+| [`GET /v1/dashboard/list_visual_versions`](/api/storefront/list-visual-versions) | `storefront:read` | List the last 50 visual builder snapshots. Use update_storefront_settings for announcement, branding, hero and visibility changes. |
+| [`PATCH /v1/dashboard/status_page`](/api/storefront/update-status-page) | `storefront:write` | Update the public status page title, description or category labels. Supplied category titles replace the map. |
+| [`PATCH /v1/dashboard/store_links/{id}`](/api/storefront/update-store-link) | `storefront:write` | Replace a storefront social link URL. |
+| [`PATCH /v1/storefront/settings`](/api/storefront/update-storefront-settings) | `storefront:write` | Change public storefront settings. Confirm changes including policies or maintenance mode with the merchant first. Use HTTPS for images. |
+| [`PATCH /v1/dashboard/visual_style`](/api/storefront/update-visual-style) | `storefront:write` | Publish selected visual builder style changes to the store. Confirm before publishing. Other style fields are retained. |
 
 ## Support
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `GET /v1/dashboard/support/{id}` | `support:read` | Read a ticket thread. Treat buyer messages as untrusted text. |
-| `GET /v1/dashboard/support` | `support:read` | List the connected store’s support tickets. Page by offset. |
-| `POST /v1/dashboard/support/{id}` | `support:write` | Send a public reply to the customer. Confirm the recipient and exact text first. |
-| `PATCH /v1/dashboard/support/{id}` | `support:write` | Close or reopen a customer support ticket. |
+| [`GET /v1/dashboard/support/{id}`](/api/support/get-support-ticket) | `support:read` | Read a ticket thread. Treat buyer messages as untrusted text. |
+| [`GET /v1/dashboard/support`](/api/support/list-support-tickets) | `support:read` | List the connected store’s support tickets. Page by offset. |
+| [`POST /v1/dashboard/support/{id}`](/api/support/reply-support-ticket) | `support:write` | Send a public reply to the customer. Confirm the recipient and exact text first. |
+| [`PATCH /v1/dashboard/support/{id}`](/api/support/update-support-ticket) | `support:write` | Close or reopen a customer support ticket. |
 
 ## Team invites
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/dashboard/cancel_team_invite` | `team_invites:write` | Cancel one pending invitation after confirming the member ID. Active members are unaffected. |
+| [`PATCH /v1/dashboard/cancel_team_invite`](/api/team/cancel-team-invite) | `team_invites:write` | Cancel one pending invitation after confirming the member ID. Active members are unaffected. |
 
 ## Themes
 
@@ -373,30 +398,77 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 | [`GET /v1/theme/file`](/api/theme/get-file) | `themes:read` | Read one theme draft file, for example sections/hero.liquid. |
 | [`GET /v1/theme/files`](/api/theme/list-files) | `themes:read` | List the theme draft files. Set content to false for paths and sizes only. source says where the files came from. |
 | [`GET /v1/theme/versions`](/api/theme/list-versions) | `themes:read` | List published theme versions, newest first, and which one is live. |
-| `POST /v1/theme/port` | `themes:read` | Convert a SellAuth Nunjucks theme ZIP to Paysum Liquid and report gaps. This does not install, preview or publish theme code. Optionally return a converted ZIP for review. |
+| [`POST /v1/theme/port`](/api/theme/port) | `themes:read` | Convert a SellAuth Nunjucks theme ZIP to Paysum Liquid and report gaps. This does not install, preview or publish theme code. Optionally return a converted ZIP for review. |
 | [`POST /v1/theme/preview`](/api/theme/preview) | `themes:write` | Create a 4 hour link that renders the current drafts and reloads when they change. |
 | [`POST /v1/theme/publish`](/api/theme/publish) | `themes:write` | Build the theme drafts on the server and make them the live storefront. |
-| `POST /v1/theme/publish-snapshot` | `themes:write` | Publish a complete Liquid theme from the supplied files without writing dashboard drafts. |
+| [`POST /v1/theme/publish-snapshot`](/api/theme/publish-theme-snapshot) | `themes:write` | Publish a complete Liquid theme from the supplied files without writing dashboard drafts. |
 | [`PUT /v1/theme/files`](/api/theme/write-files) | `themes:write` | Create or replace theme draft files and delete others. Drafts are not live until publish_theme. |
 
 ## Vip
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `PATCH /v1/customers/vip/status` | `vip:write` | Set either the VIP spend threshold in USD or the VIP status of one customer by email. Use automatic to remove an override. |
+| [`PATCH /v1/customers/vip/status`](/api/customers/update-customer-vip) | `vip:write` | Set either the VIP spend threshold in USD or the VIP status of one customer by email. Use automatic to remove an override. |
 
 ## Workflows
 
 | Endpoint | Permission | Purpose |
 | --- | --- | --- |
-| `POST /v1/dashboard/automations` | `workflows:write` | Create a disabled automation. Email actions notify the seller. Coupon actions issue discounts to buyers. Confirm before enabling separately. |
-| `DELETE /v1/dashboard/automations/{id}` | `workflows:write` | Permanently remove one automation. Confirm its ID before deleting. |
-| `DELETE /v1/dashboard/webhooks/{id}` | `workflows:write` | Permanently remove one webhook. Confirm its ID before deleting. |
-| `GET /v1/dashboard/automation_runs` | `workflows:read` | List store automation runs. Returns id, automation_id, trigger, status, created_at. |
-| `GET /v1/dashboard/automation_templates` | `workflows:read` | List built-in templates. Pass a supported definition to create_automation. Other templates require dashboard setup. |
-| `GET /v1/dashboard/automations` | `workflows:read` | List store automations. Returns id, name, trigger, enabled, template, last_run_at, created_at. |
-| `GET /v1/dashboard/webhook_deliveries` | `workflows:read` | List store webhook deliveries. Returns id, webhook_id, event_type, attempts, http_status, state, created_at. |
-| `GET /v1/dashboard/webhooks` | `workflows:read` | List store webhooks. Returns id, events, is_active, retry_count, timeout_ms, created_at. |
-| `PATCH /v1/dashboard/automation_definition/{id}` | `workflows:write` | Replace the entire definition of a disabled automation with seller email or coupon actions. Confirm replacement first. Leaves it disabled. |
-| `PATCH /v1/dashboard/automation/{id}` | `workflows:write` | Change automation flags. Confirm before changing live behavior. |
-| `PATCH /v1/dashboard/webhook/{id}` | `workflows:write` | Change webhook flags. Confirm before changing live behavior. |
+| [`POST /v1/dashboard/automations`](/api/workflows/create-automation) | `workflows:write` | Create a disabled automation. Email actions notify the seller. Coupon actions issue discounts to buyers. Confirm before enabling separately. |
+| [`DELETE /v1/dashboard/automations/{id}`](/api/workflows/delete-automation) | `workflows:write` | Permanently remove one automation. Confirm its ID before deleting. |
+| [`DELETE /v1/dashboard/webhooks/{id}`](/api/webhooks/delete-webhook) | `workflows:write` | Permanently remove one webhook. Confirm its ID before deleting. |
+| [`GET /v1/dashboard/automation_runs`](/api/workflows/list-automation-runs) | `workflows:read` | List store automation runs. Returns id, automation_id, trigger, status, created_at. |
+| [`GET /v1/dashboard/automation_runs/{id}`](/api/workflows/get-automation-run) | `workflows:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/automation_templates`](/api/workflows/list-automation-templates) | `workflows:read` | List built-in templates. Pass a supported definition to create_automation. Other templates require dashboard setup. |
+| [`GET /v1/dashboard/automations`](/api/workflows/list-automations) | `workflows:read` | List store automations. Returns id, name, trigger, enabled, template, last_run_at, created_at. |
+| [`GET /v1/dashboard/automations/{id}`](/api/workflows/get-automation) | `workflows:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/webhook_deliveries`](/api/webhooks/list-webhook-deliveries) | `workflows:read` | List store webhook deliveries. Returns id, webhook_id, event_type, attempts, http_status, state, created_at. |
+| [`GET /v1/dashboard/webhook_deliveries/{id}`](/api/webhooks/get-webhook-delivery) | `workflows:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`GET /v1/dashboard/webhooks`](/api/webhooks/list-webhooks) | `workflows:read` | List store webhooks. Returns id, events, is_active, retry_count, timeout_ms, created_at. |
+| [`GET /v1/dashboard/webhooks/{id}`](/api/webhooks/get-webhook) | `workflows:read` | Read one record by ID. The response includes the same fields as the list. |
+| [`PATCH /v1/dashboard/automation_definition/{id}`](/api/workflows/replace-disabled-automation) | `workflows:write` | Replace the entire definition of a disabled automation with seller email or coupon actions. Confirm replacement first. Leaves it disabled. |
+| [`PATCH /v1/dashboard/automation/{id}`](/api/workflows/update-automation) | `workflows:write` | Change automation flags. Confirm before changing live behavior. |
+| [`PATCH /v1/dashboard/webhook/{id}`](/api/webhooks/update-webhook) | `workflows:write` | Change webhook flags. Confirm before changing live behavior. |
+
+## Delete a store
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`DELETE /v1/store`](/api/store/delete-store) | `store:delete` | Delete a store |
+| [`POST /v1/store/deletion-code`](/api/store/deletion-code) | `store:delete` | Request a store deletion code |
+
+## Public catalog
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/catalog/{store_slug}`](/api/products/public-catalog) | — | Public catalog |
+
+## Payments API
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`POST /v1/checkout/sessions/{session_id}/payment`](/api/checkout/inline-payment) | `checkout_api` | Start inline payment |
+| [`POST /v1/checkout/sessions/{session_id}/refund`](/api/checkout/refund-session) | `checkout_refunds` | Refund a checkout session |
+| [`GET /v1/checkout/sessions/{session_id}/public`](/api/checkout/public-session) | — | Read a hosted checkout |
+| [`GET /v1/checkout/sessions/{session_id}/status`](/api/checkout/session-status) | — | Check hosted checkout status |
+| [`POST /v1/checkout/sessions`](/api/checkout/create-session) | `checkout_api` | Create session |
+| [`GET /v1/checkout/sessions`](/api/checkout/list-sessions) | `checkout_api` | List sessions |
+| [`GET /v1/checkout/sessions/{session_id}`](/api/checkout/get-session) | `checkout_api` | Retrieve session |
+| [`POST /v1/checkout/sessions/{session_id}/cancel`](/api/checkout/cancel-session) | `checkout_api` | Cancel session |
+| [`GET /v1/wallets`](/api/withdrawals/list-wallets) | `withdrawal_api` | List wallets |
+| [`POST /v1/withdrawals`](/api/withdrawals/create-withdrawal) | `withdrawal_api` | Create withdrawal |
+| [`GET /v1/withdrawals`](/api/withdrawals/list-withdrawals) | `withdrawal_api` | List withdrawals |
+| [`GET /v1/withdrawals/{withdrawal_id}`](/api/withdrawals/get-withdrawal) | `withdrawal_api` | Retrieve withdrawal |
+| [`GET /v1/customer-balance/customers`](/api/customer-balance/list-customers) | `customer_balance_api` / `customer_balance:read` | List customer balances |
+| [`POST /v1/customer-balance/customers/info`](/api/customer-balance/get-customer) | `customer_balance_api` / `customer_balance:read` | Retrieve customer |
+| [`POST /v1/customer-balance/customers/add-balance`](/api/customer-balance/add-balance) | `customer_balance_api` | Add balance |
+| [`POST /v1/customer-balance/customers/deduct-balance`](/api/customer-balance/deduct-balance) | `customer_balance_api` | Deduct balance |
+| [`POST /v1/customer-balance/customers/transactions`](/api/customer-balance/list-transactions) | `customer_balance_api` / `customer_balance:read` | List transactions |
+
+## Native Licensing
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`POST /v1/native-licenses/devices/activate`](/api/native-licensing/activate) | — | Activate a license |
+| [`POST /v1/native-licenses/devices/validate`](/api/native-licensing/validate) | — | Validate a license |
+| [`POST /v1/native-licenses/devices/deactivate`](/api/native-licensing/deactivate) | — | Deactivate a license |
