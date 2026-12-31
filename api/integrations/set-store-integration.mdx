@@ -1,0 +1,161 @@
+---
+title: "Set store integration"
+description: "Connect or replace a built-in chat, analytics or marketing integration. Use the provider directory to choose configuration fields. Saving enables the integration."
+icon: "blocks"
+---
+
+`PUT /v1/integrations/providers/{provider}`
+
+<RequestExample>
+
+```bash cURL
+curl -X PUT 'https://api.paysum.io/v1/integrations/providers/google_analytics' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "config": {
+      "measurement_id": "G-EXAMPLE123"
+    },
+    "confirm": true
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/integrations/providers/google_analytics", {
+  method: "PUT",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "config": {
+      "measurement_id": "G-EXAMPLE123"
+    },
+    "confirm": true
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.put(
+    "https://api.paysum.io/v1/integrations/providers/google_analytics",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "config": {
+        "measurement_id": "G-EXAMPLE123"
+      },
+      "confirm": True
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "id": "c61e0dba-d006-4ca6-933c-11455e4677a4",
+  "provider": "google_analytics",
+  "is_active": true,
+  "config": {
+    "measurement_id": "G-EXAMPLE123"
+  }
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `integrations_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `provider` | path | `monolith, ticketcord, tawk, intercom, google_analytics, google_tag, microsoft_clarity, meta_pixel, hotjar, trustpilot, plausible, fathom, umami, cloudflare_analytics, matomo, livechat, chatwoot, zendesk, tidio, hubspot, whatsapp_chat, telegram_chat, tiktok_pixel, google_ads, pinterest_tag, snapchat_pixel, reddit_pixel, twitter_pixel, linkedin_insight, microsoft_ads, klaviyo` | yes | `"google_analytics"` |
+| `config` | body | `object` | yes | — |
+| `config.workspace` | body | `string (≤ 4096)` | no | — |
+| `config.accent` | body | `string (≤ 4096)` | no | — |
+| `config.side` | body | `string (≤ 4096)` | no | — |
+| `config.widget_key` | body | `string (≤ 4096)` | no | — |
+| `config.widget_id` | body | `string (≤ 4096)` | no | — |
+| `config.app_id` | body | `string (≤ 4096)` | no | — |
+| `config.region` | body | `string (≤ 4096)` | no | — |
+| `config.measurement_id` | body | `string (≤ 4096)` | no | `"G-EXAMPLE123"` |
+| `config.container_id` | body | `string (≤ 4096)` | no | — |
+| `config.project_id` | body | `string (≤ 4096)` | no | — |
+| `config.pixel_id` | body | `string (≤ 4096)` | no | — |
+| `config.hotjar_site_id` | body | `string (≤ 4096)` | no | — |
+| `config.script_url` | body | `string (≤ 20000)` | no | `writeOnly` |
+| `config.contentsquare_tag` | body | `string (≤ 4096)` | no | — |
+| `config.site_id` | body | `string (≤ 4096)` | no | — |
+| `config.bcc_email` | body | `string (≤ 20000)` | no | `writeOnly` |
+| `config.widget_code` | body | `string (≤ 20000)` | no | `writeOnly` |
+| `config.business_unit_id` | body | `string (≤ 4096)` | no | — |
+| `config.template_id` | body | `string (≤ 4096)` | no | — |
+| `config.token` | body | `string (≤ 4096)` | no | — |
+| `config.style_height` | body | `string (≤ 4096)` | no | — |
+| `config.theme` | body | `string (≤ 4096)` | no | — |
+| `config.locale` | body | `string (≤ 4096)` | no | — |
+| `config.review_url` | body | `string (≤ 4096)` | no | — |
+| `config.domain` | body | `string (≤ 4096)` | no | — |
+| `config.website_id` | body | `string (≤ 4096)` | no | — |
+| `config.host` | body | `string (≤ 4096)` | no | — |
+| `config.url` | body | `string (≤ 4096)` | no | — |
+| `config.license` | body | `string (≤ 4096)` | no | — |
+| `config.website_token` | body | `string (≤ 4096)` | no | — |
+| `config.key` | body | `string (≤ 4096)` | no | — |
+| `config.public_key` | body | `string (≤ 4096)` | no | — |
+| `config.portal_id` | body | `string (≤ 4096)` | no | — |
+| `config.phone` | body | `string (≤ 4096)` | no | — |
+| `config.message` | body | `string (≤ 4096)` | no | — |
+| `config.username` | body | `string (≤ 4096)` | no | — |
+| `config.conversion_id` | body | `string (≤ 4096)` | no | — |
+| `config.conversion_label` | body | `string (≤ 4096)` | no | — |
+| `config.tag_id` | body | `string (≤ 4096)` | no | — |
+| `config.partner_id` | body | `string (≤ 4096)` | no | — |
+| `config.company_id` | body | `string (≤ 4096)` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+
+[List integration providers](/api/integrations/list-integration-providers) · [List store integrations](/api/integrations/list-store-integrations)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,101 @@
+---
+title: "List Premium invoices"
+description: "List Premium invoices for the owner in minor currency units. The created field is Unix time in seconds. Open billing in the dashboard to download a receipt."
+icon: "users"
+---
+
+`GET /v1/owner/billing/invoices`
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/owner/billing/invoices' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/owner/billing/invoices", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/owner/billing/invoices",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "invoices": [
+    {
+      "id": "in_example",
+      "number": "INV-001",
+      "status": "paid",
+      "created": 1800273600,
+      "currency": "usd",
+      "amount": 1500,
+      "paid": 1500,
+      "remaining": 0
+    }
+  ],
+  "next": null
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `owner_billing:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `30` / `1h` · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `after` | query | `string (≤ 153)` | no | — |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

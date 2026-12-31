@@ -14,6 +14,13 @@ test('merchant input stays in a quoted cURL argument and never changes the origi
   assert.throws(() => request(op,{...input,body:null}))
 })
 
+test('a zero-based stock index is preserved in the example URL', () => {
+  const operation = { path: '/v1/products/{id}/stock-items/{index}' }
+  const link = index => requestUrl(operation, { path: { id: 'test', index } })
+  assert.equal(link(0), 'https://api.paysum.io/v1/products/test/stock-items/0')
+  for (const invalid of [-1, 0.1, null, {}, ['0']]) assert.throws(() => link(invalid))
+})
+
 test('the group creation editor only adds a user-supplied retry key', () => {
   const body = { name: 'New arrivals' }
   const sample = { headers: { 'Idempotency-Key': '' }, body }

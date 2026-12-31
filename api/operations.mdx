@@ -6,6 +6,8 @@ icon: "list"
 
 [Store API specification](https://api.paysum.io/v1/openapi.json) · [Authentication](/authentication) · [MCP tools](/mcp/tools)
 
+[Dashboard actions in v1](/api/dashboard) maps the dashboard to API calls. Owner permissions require an explicit grant on a first-party key.
+
 The Store API specification lists every scoped store operation. Send your bearer key with the request to see only the operations it allows.
 
 Send filters in the query string and changes in a JSON body. Replace path parameters with IDs from your store.
@@ -472,3 +474,379 @@ Send filters in the query string and changes in a JSON body. Replace path parame
 | [`POST /v1/native-licenses/devices/activate`](/api/native-licensing/activate) | — | Activate a license |
 | [`POST /v1/native-licenses/devices/validate`](/api/native-licensing/validate) | — | Validate a license |
 | [`POST /v1/native-licenses/devices/deactivate`](/api/native-licensing/deactivate) | — | Deactivate a license |
+
+## Owner permissions · Finance
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/payment-links`](/api/finance/list-payment-links) | `payment_links:read` | List payment links |
+| [`POST /v1/payment-links`](/api/finance/create-payment-link) | `payment_links:write` | Create payment link |
+| [`GET /v1/payment-links/products`](/api/finance/list-payment-link-products) | `payment_links:read` | List payment link products |
+| [`PATCH /v1/payment-links/{link_id}`](/api/finance/update-payment-link) | `payment_links:write` | Update payment link |
+| [`POST /v1/gift-cards`](/api/finance/create-gift-card) | `gift_issuance:write` | Create gift card |
+| [`PATCH /v1/gift-cards/{card_id}`](/api/finance/edit-gift-card) | `gift_issuance:write` | Edit gift card |
+| [`DELETE /v1/gift-cards/{card_id}`](/api/finance/delete-gift-card) | `gift_issuance:write` | Delete gift card |
+| [`GET /v1/payment-providers/custom/worker`](/api/finance/get-worker-settings) | `payment_setup:read` | Get worker settings |
+| [`PUT /v1/payment-providers/custom/worker`](/api/finance/set-worker-settings) | `provider_setup:write` | Set worker settings |
+| [`GET /v1/payment-methods`](/api/finance/list-payment-methods) | `payment_setup:read` | List payment methods |
+| [`PATCH /v1/payment-methods/{method}`](/api/finance/update-payment-method) | `payment_setup:write` | Update payment method |
+| [`GET /v1/payment-providers`](/api/finance/list-payment-providers) | `payment_setup:read` | List payment providers |
+| [`PUT /v1/payment-providers/{provider}`](/api/finance/set-payment-provider) | `provider_setup:write` | Set payment provider |
+| [`DELETE /v1/payment-providers/{provider}`](/api/finance/disconnect-payment-provider) | `provider_setup:write` | Disconnect payment provider |
+| [`POST /v1/payment-providers/{provider}/test`](/api/finance/test-payment-provider) | `provider_setup:write` | Test payment provider |
+| [`GET /v1/wallet-settings`](/api/finance/get-wallet-settings) | `wallet_setup:read` | Get wallet settings |
+| [`POST /v1/wallet-settings/provision`](/api/finance/provision-store-wallets) | `wallet_setup:write` | Provision store wallets |
+| [`POST /v1/wallet-settings/sync`](/api/finance/sync-store-wallets) | `wallet_setup:write` | Sync store wallets |
+| [`PUT /v1/wallet-settings/{wallet_id}/destination`](/api/finance/set-wallet-destination) | `payout_setup:write` | Set wallet destination |
+| [`PUT /v1/payment-methods/crypto/{currency}`](/api/finance/set-crypto-settlement) | `settlement:write` | Set crypto settlement |
+| [`GET /v1/wallet-settings/receipts`](/api/finance/list-crypto-receipts) | `wallet_setup:read` | List crypto receipts |
+| [`GET /v1/payment-methods/crypto/options`](/api/finance/get-crypto-methods) | `payment_setup:read` | Get crypto methods |
+| [`GET /v1/payment-methods/crypto/prices`](/api/finance/get-crypto-prices) | `payment_setup:read` | Get crypto prices |
+
+## Owner permissions · Customers
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`POST /v1/referral-codes`](/api/customers/create-referral-code) | `referral_codes:write` | Create referral code |
+| [`DELETE /v1/referral-codes/{referral_id}`](/api/customers/delete-referral-code) | `referral_codes:write` | Delete referral code |
+| [`GET /v1/affiliates/program`](/api/customers/get-affiliate-program) | `affiliates:read` | Get affiliate program |
+| [`PUT /v1/affiliates/program`](/api/customers/replace-affiliate-program) | `affiliates:write` | Replace affiliate program |
+| [`POST /v1/affiliates/applications/{application_id}/decision`](/api/customers/decide-affiliate-application) | `affiliates:write` | Decide affiliate application |
+| [`POST /v1/affiliates/payouts/{payout_id}/settle`](/api/customers/record-affiliate-payout) | `affiliate_payouts:write` | Record affiliate payout |
+| [`POST /v1/affiliates/payouts/{payout_id}/cancel`](/api/customers/cancel-affiliate-payout) | `affiliate_payouts:write` | Cancel affiliate payout |
+| [`GET /v1/loyalty`](/api/customers/get-loyalty-rewards) | `loyalty:read` | Get loyalty rewards |
+| [`PUT /v1/loyalty`](/api/customers/replace-loyalty-rewards) | `loyalty:write` | Replace loyalty rewards |
+| [`GET /v1/buyer-login/google`](/api/customers/get-google-sign-in) | `buyer_identity:read` | Get Google sign in |
+| [`PUT /v1/buyer-login/google`](/api/customers/set-google-sign-in) | `buyer_identity:write` | Set Google sign in |
+| [`DELETE /v1/buyer-login/google`](/api/customers/disable-google-sign-in) | `buyer_identity:write` | Disable Google sign in |
+| [`GET /v1/buyers`](/api/customers/search-buyers) | `buyer_directory:read` | Search buyers |
+| [`GET /v1/buyers/history`](/api/customers/get-buyer-history) | `buyer_directory:read` | Get buyer history |
+| [`GET /v1/buyers/balance-activity`](/api/customers/list-balance-activity) | `buyer_directory:read` | List balance activity |
+
+## Owner permissions · Store
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/store/checkout-support`](/api/storefront/get-checkout-support) | `offers:read` | Get checkout support |
+| [`PUT /v1/store/checkout-support`](/api/storefront/replace-checkout-support) | `offers:write` | Replace checkout support |
+| [`GET /v1/store/post-purchase-offer`](/api/storefront/get-post-purchase-offer) | `offers:read` | Get post purchase offer |
+| [`PUT /v1/store/post-purchase-offer`](/api/storefront/replace-post-purchase-offer) | `offers:write` | Replace post purchase offer |
+| [`GET /v1/store/seo`](/api/storefront/scan-store-seo) | `discovery:read` | Scan store SEO |
+| [`GET /v1/store/redirects`](/api/storefront/get-store-redirects) | `discovery:read` | Get store redirects |
+| [`PUT /v1/store/redirects`](/api/storefront/replace-store-redirects) | `discovery:write` | Replace store redirects |
+| [`GET /v1/store/notifications`](/api/notifications/get-notification-settings) | `notifications_admin:read` | Get notification settings |
+| [`PATCH /v1/store/notifications`](/api/notifications/update-notification-settings) | `notifications_admin:write` | Update notification settings |
+| [`POST /v1/store/notifications/test`](/api/notifications/test-notification) | `notifications_admin:write` | Test notification |
+| [`GET /v1/store/email/preview`](/api/notifications/preview-delivery-email) | `email_tests:read` | Preview delivery email |
+| [`POST /v1/store/email/test`](/api/notifications/test-order-email) | `email_tests:write` | Test order email |
+| [`GET /v1/store/settings`](/api/store/get-store-settings) | `store_settings:read` | Get store settings |
+| [`PATCH /v1/store/settings`](/api/store/update-store-settings) | `store_settings:write` | Update store settings |
+| [`GET /v1/store/address/availability`](/api/store/check-store-address) | `store_settings:read` | Check store address |
+| [`PUT /v1/store/address`](/api/store/rename-store-address) | `store_address:write` | Rename store address |
+| [`GET /v1/store/export`](/api/store/export-store-data) | `store_exports:read` | Export store data |
+| [`GET /v1/store/currencies`](/api/store/list-store-currencies) | `store_currency:read` | List store currencies |
+| [`GET /v1/store/currency/quote`](/api/store/quote-store-currency) | `store_currency:read` | Quote store currency |
+| [`PUT /v1/store/currency`](/api/store/change-store-currency) | `store_currency:write` | Change store currency |
+
+## Owner permissions · Reviews
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/reviews/blocks/emails`](/api/reviews/list-review-email-blocks) | `moderation:read` | List review email blocks |
+| [`POST /v1/reviews/blocks/emails`](/api/reviews/create-review-email-block) | `moderation:write` | Create review email block |
+| [`DELETE /v1/reviews/blocks/emails/{block_id}`](/api/reviews/delete-review-email-block) | `moderation:write` | Delete review email block |
+| [`GET /v1/reviews/blocks/ips`](/api/reviews/list-review-ip-blocks) | `moderation:read` | List review ip blocks |
+| [`POST /v1/reviews/blocks/ips`](/api/reviews/create-review-ip-block) | `moderation:write` | Create review ip block |
+| [`DELETE /v1/reviews/blocks/ips/{block_id}`](/api/reviews/delete-review-ip-block) | `moderation:write` | Delete review ip block |
+| [`GET /v1/reviews/stats`](/api/reviews/get-review-stats) | `feedback:read` | Get review stats |
+| [`GET /v1/reviews`](/api/reviews/list-review-details) | `feedback:read` | List review details |
+| [`DELETE /v1/reviews/{review_id}`](/api/reviews/delete-customer-review) | `review_removal:write` | Delete customer review |
+| [`GET /v1/product-reports`](/api/reviews/search-product-reports) | `feedback:read` | Search product reports |
+
+## Owner permissions · Fraud
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`POST /v1/fraud/test`](/api/fraud/test-fraud-rules) | `fraud_checks:write` | Test fraud rules |
+| [`POST /v1/fraud/blocklist`](/api/fraud/add-fraud-block) | `fraud_checks:write` | Add fraud block |
+| [`PATCH /v1/fraud/alerts/{alert_id}`](/api/fraud/review-fraud-alert) | `fraud_checks:write` | Review fraud alert |
+
+## Owner permissions · Webhooks
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`POST /v1/webhooks`](/api/webhooks/create-webhook) | `endpoints:write` | Create webhook |
+| [`PATCH /v1/webhooks/{webhook_id}`](/api/webhooks/edit-webhook) | `endpoints:write` | Edit webhook |
+| [`GET /v1/webhooks/{webhook_id}/deliveries`](/api/webhooks/list-webhook-attempts) | `endpoints:read` | List webhook attempts |
+| [`POST /v1/webhooks/{webhook_id}/deliveries/{message_id}/replay`](/api/webhooks/replay-webhook-delivery) | `webhook_replay:write` | Replay webhook delivery |
+| [`GET /v1/webhooks/signing`](/api/webhooks/get-webhook-signing-status) | `webhook_rotation:read` | Get webhook signing status |
+| [`POST /v1/webhooks/signing/rotate`](/api/webhooks/rotate-webhook-signing-secret) | `webhook_rotation:write` | Rotate webhook signing secret |
+
+## Owner permissions · Marketing
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/marketing/contacts`](/api/marketing/list-marketing-contacts) | `mailing_list:read` | List marketing contacts |
+| [`GET /v1/marketing/contacts/export`](/api/marketing/export-marketing-contacts) | `mailing_list:read` | Export marketing contacts |
+| [`POST /v1/marketing/contacts/import`](/api/marketing/import-marketing-contacts) | `contact_admin:write` | Import marketing contacts |
+| [`POST /v1/marketing/contacts/customers`](/api/marketing/import-customer-contacts) | `contact_admin:write` | Import customer contacts |
+| [`DELETE /v1/marketing/contacts/{contact_id}`](/api/marketing/delete-marketing-contact) | `contact_admin:write` | Delete marketing contact |
+| [`POST /v1/marketing/audience`](/api/marketing/count-campaign-audience) | `mailing_list:write` | Count campaign audience |
+| [`POST /v1/marketing/campaigns/preview`](/api/marketing/preview-campaign) | `mailing_list:write` | Preview campaign |
+| [`GET /v1/marketing/campaigns/{campaign_id}`](/api/marketing/get-campaign-results) | `mailing_list:read` | Get campaign results |
+| [`PATCH /v1/marketing/campaigns/{campaign_id}`](/api/marketing/edit-campaign) | `mailing_list:write` | Edit campaign |
+| [`DELETE /v1/marketing/campaigns/{campaign_id}`](/api/marketing/delete-campaign) | `mailing_list:write` | Delete campaign |
+| [`POST /v1/marketing/campaigns`](/api/marketing/create-campaign) | `mailing_list:write` | Create campaign |
+| [`POST /v1/marketing/campaigns/{campaign_id}/test`](/api/marketing/test-campaign) | `campaign_delivery:write` | Test campaign |
+| [`POST /v1/marketing/campaigns/{campaign_id}/send`](/api/marketing/send-campaign) | `campaign_delivery:write` | Send campaign |
+| [`POST /v1/marketing/campaigns/{campaign_id}/cancel`](/api/marketing/cancel-campaign) | `campaign_delivery:write` | Cancel campaign |
+
+## Owner permissions · Team
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/team`](/api/team/list-team-access) | `team_admin:read` | List team access |
+| [`POST /v1/team/invitations`](/api/team/invite-team-member) | `team_admin:write` | Invite team member |
+| [`POST /v1/team/editors`](/api/team/invite-theme-editor) | `team_admin:write` | Invite theme editor |
+| [`POST /v1/team/invitations/{member_id}/resend`](/api/team/resend-team-invite) | `team_admin:write` | Resend team invite |
+| [`PATCH /v1/team/{member_id}/payment-methods`](/api/team/set-team-payment-access) | `team_payments:write` | Set team payment access |
+| [`DELETE /v1/team/{member_id}`](/api/team/remove-team-member) | `team_admin:write` | Remove team member |
+| [`GET /v1/team/activity`](/api/team/search-audit-events) | `team_audit:read` | Search audit events |
+| [`GET /v1/team/activity/stats`](/api/team/get-team-activity-stats) | `team_audit:read` | Get team activity stats |
+| [`GET /v1/managed-keys`](/api/team/list-managed-keys) | `managed_keys:read` | List managed keys |
+| [`POST /v1/managed-keys`](/api/team/create-managed-key) | `managed_keys:write` | Create managed key |
+| [`PATCH /v1/managed-keys/{key_id}`](/api/team/update-managed-key) | `managed_keys:write` | Update managed key |
+| [`DELETE /v1/managed-keys/{key_id}`](/api/team/delete-managed-key) | `managed_keys:write` | Delete managed key |
+| [`POST /v1/managed-keys/{key_id}/rotate`](/api/team/rotate-managed-key) | `managed_keys:write` | Rotate managed key |
+| [`GET /v1/app-connections`](/api/team/list-app-connections) | `app_connections:read` | List app connections |
+| [`DELETE /v1/app-connections/{app_id}`](/api/team/disconnect-app) | `app_connections:write` | Disconnect app |
+
+## Owner permissions · Analytics
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/analytics/checkout-funnel`](/api/analytics/get-checkout-funnel) | `store_reports:read` | Get checkout funnel |
+| [`GET /v1/analytics/overview`](/api/analytics/get-store-performance) | `store_reports:read` | Get store performance |
+| [`GET /v1/analytics/dashboard`](/api/analytics/get-dashboard-totals) | `store_reports:read` | Get dashboard totals |
+| [`GET /v1/analytics/recent-visitors`](/api/analytics/get-recent-visitors) | `store_reports:read` | Get recent visitors |
+| [`GET /v1/analytics/visitors`](/api/analytics/get-visitor-breakdown) | `store_reports:read` | Get visitor breakdown |
+| [`GET /v1/analytics/recordings`](/api/analytics/list-visit-recordings) | `recordings:read` | List visit recordings |
+| [`PATCH /v1/analytics/recordings`](/api/analytics/set-recording-sample) | `recordings:write` | Set recording sample |
+| [`GET /v1/analytics/recordings/{visit_id}`](/api/analytics/get-visit-recording) | `recordings:read` | Get visit recording |
+| [`DELETE /v1/analytics/recordings/{visit_id}`](/api/analytics/delete-visit-recording) | `recordings:write` | Delete visit recording |
+
+## Owner permissions · Orders
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/invoices`](/api/orders/search-invoices) | `order_reports:read` | Search invoices |
+| [`GET /v1/orders/{order_id}/invoice`](/api/orders/get-invoice-activity) | `order_reports:read` | Get invoice activity |
+| [`GET /v1/invoices/stats`](/api/orders/get-invoice-stats) | `order_reports:read` | Get invoice stats |
+| [`GET /v1/invoices/version`](/api/orders/get-order-version) | `order_reports:read` | Get order version |
+| [`GET /v1/invoices/tax-export`](/api/orders/export-stripe-tax) | `order_reports:read` | Export Stripe tax |
+| [`POST /v1/invoices/test`](/api/orders/create-test-checkout) | `order_actions:write` | Create test checkout |
+| [`PATCH /v1/orders/{order_id}/test`](/api/orders/mark-test-order) | `order_actions:write` | Mark test order |
+| [`PATCH /v1/orders/{order_id}/withdrawal`](/api/orders/review-withdrawal-request) | `order_actions:write` | Review withdrawal request |
+| [`POST /v1/orders/{order_id}/resend`](/api/orders/resend-order-delivery) | `order_actions:write` | Resend order delivery |
+| [`POST /v1/orders/{order_id}/confirm-receipt`](/api/orders/confirm-order-receipt) | `manual_approval:write` | Confirm order receipt |
+| [`POST /v1/orders/{order_id}/reject`](/api/orders/reject-pending-order) | `order_actions:write` | Reject pending order |
+| [`POST /v1/orders/{order_id}/gift-card/reconcile`](/api/orders/reconcile-gift-payment) | `gift_returns:write` | Reconcile gift payment |
+| [`POST /v1/orders/{order_id}/gift-card/refund`](/api/orders/refund-gift-payment) | `gift_returns:write` | Refund gift payment |
+
+## Owner permissions · Shipments
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/shipping/rates`](/api/shipments/get-shipping-rates) | `shipping_rules:read` | Get shipping rates |
+| [`PUT /v1/shipping/rates`](/api/shipments/replace-shipping-rates) | `shipping_rules:write` | Replace shipping rates |
+| [`GET /v1/shipping/quote`](/api/shipments/quote-shipping) | `shipping_rules:read` | Quote shipping |
+
+## Owner permissions · Products
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/products/{product_id}/licenses`](/api/products/list-product-licenses) | `licenses:read` | List product licenses |
+| [`PUT /v1/products/{product_id}/licenses`](/api/products/set-license-settings) | `licenses:write` | Set license settings |
+| [`DELETE /v1/products/{product_id}/licenses/{license_id}`](/api/products/revoke-product-license) | `licenses:write` | Revoke product license |
+| [`GET /v1/inventory`](/api/products/list-inventory) | `inventory:read` | List inventory |
+| [`GET /v1/products/{product_id}/key-count`](/api/products/get-product-key-count) | `inventory:read` | Get product key count |
+| [`GET /v1/products/{product_id}/purchase-stats`](/api/products/get-product-activity) | `inventory:read` | Get product activity |
+| [`GET /v1/products/{product_id}/settings`](/api/products/get-product-settings) | `inventory:read` | Get product settings |
+| [`PATCH /v1/products/{product_id}/settings`](/api/products/update-product-settings) | `inventory:write` | Update product settings |
+| [`GET /v1/products/{product_id}/delivery`](/api/products/get-product-delivery) | `inventory:read` | Get product delivery |
+| [`PATCH /v1/products/{product_id}/delivery`](/api/products/update-product-delivery) | `inventory:write` | Update product delivery |
+| [`PUT /v1/products/{product_id}/dynamic-delivery`](/api/products/set-dynamic-delivery) | `delivery_webhooks:write` | Set dynamic delivery |
+| [`POST /v1/products/{product_id}/dynamic-delivery/test`](/api/products/test-dynamic-delivery) | `delivery_webhooks:write` | Test dynamic delivery |
+| [`POST /v1/media`](/api/products/upload-store-media) | `media:write` | Upload store media |
+| [`POST /v1/media/delivery-files`](/api/products/create-delivery-upload) | `media:write` | Create delivery upload |
+| [`GET /v1/products/{product_id}/variants`](/api/products/list-product-variants) | `inventory:read` | List product variants |
+| [`POST /v1/products/{product_id}/variants`](/api/products/create-product-variant) | `inventory:write` | Create product variant |
+| [`PATCH /v1/products/{product_id}/variants/{variant_id}`](/api/products/update-product-variant) | `inventory:write` | Update product variant |
+| [`DELETE /v1/products/{product_id}/variants/{variant_id}`](/api/products/delete-product-variant) | `inventory:write` | Delete product variant |
+| [`GET /v1/products/{product_id}/stock-items`](/api/products/list-stock-items) | `stock_items:read` | List stock items |
+| [`POST /v1/products/{product_id}/stock-items`](/api/products/add-stock-items) | `stock_items:write` | Add stock items |
+| [`PUT /v1/products/{product_id}/stock-items`](/api/products/replace-stock-items) | `stock_items:write` | Replace stock items |
+| [`DELETE /v1/products/{product_id}/stock-items/{index}`](/api/products/remove-stock-item) | `stock_items:write` | Remove stock item |
+
+## Owner permissions · Storefront
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/storefront/layout`](/api/storefront/get-store-layout) | `appearance:read` | Get store layout |
+| [`PATCH /v1/storefront/layout`](/api/storefront/publish-store-layout) | `appearance:write` | Publish store layout |
+| [`GET /v1/storefront/layout/versions/{version_id}`](/api/storefront/get-layout-version) | `appearance:read` | Get layout version |
+| [`POST /v1/storefront/layout/versions/{version_id}/restore`](/api/storefront/restore-store-layout) | `appearance:write` | Restore store layout |
+
+## Owner permissions · Theme
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/theme/editor`](/api/theme/get-theme-draft) | `editor:read` | Get theme draft |
+| [`PUT /v1/theme/editor/files`](/api/theme/commit-theme-draft) | `editor:write` | Commit theme draft |
+| [`GET /v1/theme/versions/{version_id}/files`](/api/theme/get-theme-version-source) | `editor:read` | Get theme version source |
+| [`POST /v1/theme/editor/styles`](/api/theme/compile-theme-styles) | `editor:write` | Compile theme styles |
+| [`POST /v1/theme/editor/update`](/api/theme/stage-theme-update) | `editor:write` | Stage theme update |
+| [`POST /v1/theme/editor/publish`](/api/theme/publish-editor-draft) | `editor_publish:write` | Publish editor draft |
+| [`POST /v1/theme/versions/{version_id}/restore`](/api/theme/restore-theme-version) | `editor_publish:write` | Restore theme version |
+| [`GET /v1/theme/gallery`](/api/theme/list-gallery-themes) | `theme_library:read` | List gallery themes |
+| [`POST /v1/theme/gallery/{theme_slug}/apply`](/api/theme/apply-gallery-theme) | `theme_apply:write` | Apply gallery theme |
+| [`GET /v1/theme/library`](/api/theme/list-saved-themes) | `theme_library:read` | List saved themes |
+| [`POST /v1/theme/library`](/api/theme/create-saved-theme) | `theme_library:write` | Create saved theme |
+| [`POST /v1/theme/library/check`](/api/theme/inspect-theme-package) | `theme_library:write` | Inspect theme package |
+| [`POST /v1/theme/library/from-draft`](/api/theme/save-draft-to-library) | `theme_library:write` | Save draft to library |
+| [`POST /v1/theme/library/{theme_slug}/copy`](/api/theme/duplicate-saved-theme) | `theme_library:write` | Duplicate saved theme |
+| [`PATCH /v1/theme/library/{theme_slug}`](/api/theme/rename-saved-theme) | `theme_library:write` | Rename saved theme |
+| [`POST /v1/theme/library/{theme_slug}/apply`](/api/theme/apply-saved-theme) | `theme_apply:write` | Apply saved theme |
+| [`GET /v1/theme/library/{theme_slug}/export`](/api/theme/export-saved-theme) | `theme_library:read` | Export saved theme |
+| [`GET /v1/theme/export`](/api/theme/export-current-theme) | `editor:read` | Export current theme |
+| [`GET /v1/theme/library/{theme_slug}/preview`](/api/theme/preview-saved-theme) | `theme_library:read` | Preview saved theme |
+| [`GET /v1/theme/github`](/api/theme/get-theme-repository) | `theme_github:read` | Get theme repository |
+| [`PUT /v1/theme/github`](/api/theme/set-theme-repository) | `theme_github:write` | Set theme repository |
+| [`DELETE /v1/theme/github`](/api/theme/disconnect-theme-repository) | `theme_github:write` | Disconnect theme repository |
+| [`GET /v1/theme/marketplace`](/api/theme/get-theme-marketplace) | `theme_library:read` | Get theme marketplace |
+| [`POST /v1/theme/marketplace`](/api/theme/create-theme-submission) | `theme_marketplace:write` | Create theme submission |
+| [`POST /v1/theme/marketplace/{listing_id}/withdraw`](/api/theme/withdraw-theme-submission) | `theme_marketplace:write` | Withdraw theme submission |
+| [`POST /v1/theme/marketplace/{listing_id}/purchase`](/api/theme/start-theme-purchase) | `theme_marketplace:write` | Start theme purchase |
+| [`POST /v1/theme/marketplace/{listing_id}/install`](/api/theme/install-marketplace-theme) | `theme_marketplace:write` | Install marketplace theme |
+| [`GET /v1/theme/marketplace/{listing_id}/reviews`](/api/theme/list-theme-reviews) | `theme_library:read` | List theme reviews |
+| [`POST /v1/theme/marketplace/{listing_id}/reviews`](/api/theme/submit-theme-review) | `theme_marketplace:write` | Submit theme review |
+
+## Owner permissions · Domains
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/domains/setup`](/api/domains/get-domain-setup) | `domain_admin:read` | Get domain setup |
+| [`POST /v1/domains`](/api/domains/connect-domain) | `domain_admin:write` | Connect domain |
+| [`DELETE /v1/domains/{domain_id}`](/api/domains/disconnect-domain) | `domain_admin:write` | Disconnect domain |
+
+## Owner permissions · Resellers
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/resellers/program`](/api/resellers/get-reseller-program) | `reselling:read` | Get reseller program |
+| [`PUT /v1/resellers/program`](/api/resellers/set-reseller-program) | `reselling:write` | Set reseller program |
+| [`PUT /v1/resellers/products/{product_id}`](/api/resellers/set-reseller-product) | `reselling:write` | Set reseller product |
+| [`POST /v1/resellers/invitations`](/api/resellers/invite-reseller) | `reselling:write` | Invite reseller |
+| [`PATCH /v1/resellers/links/{link_id}`](/api/resellers/update-reseller-link) | `reselling:write` | Update reseller link |
+| [`PUT /v1/resellers/links/{link_id}/adjustments/{adjustment_id}`](/api/resellers/adjust-reseller-balance) | `reseller_credit:write` | Adjust reseller balance |
+| [`GET /v1/resellers/links/{link_id}/ledger`](/api/resellers/list-reseller-ledger) | `reselling:read` | List reseller ledger |
+| [`GET /v1/resellers/suppliers`](/api/resellers/get-supplier-activity) | `reselling:read` | Get supplier activity |
+| [`POST /v1/resellers/suppliers`](/api/resellers/connect-supplier) | `reselling:write` | Connect supplier |
+| [`GET /v1/resellers/suppliers/lookup`](/api/resellers/lookup-supplier) | `reselling:read` | Lookup supplier |
+| [`DELETE /v1/resellers/suppliers/{link_id}`](/api/resellers/disconnect-supplier) | `reselling:write` | Disconnect supplier |
+| [`GET /v1/resellers/suppliers/{link_id}/products`](/api/resellers/get-supplier-products) | `reselling:read` | Get supplier products |
+| [`POST /v1/resellers/suppliers/{link_id}/products`](/api/resellers/import-reseller-product) | `reselling:write` | Import reseller product |
+| [`POST /v1/resellers/orders/{order_id}/retry`](/api/resellers/retry-reseller-delivery) | `reseller_retry:write` | Retry reseller delivery |
+| [`GET /v1/resellers/marketplace`](/api/resellers/get-reseller-marketplace) | `reselling:read` | Get reseller marketplace |
+| [`PUT /v1/resellers/marketplace/{product_id}`](/api/resellers/submit-reseller-listing) | `marketplace:write` | Submit reseller listing |
+| [`DELETE /v1/resellers/marketplace/{product_id}`](/api/resellers/withdraw-reseller-listing) | `marketplace:write` | Withdraw reseller listing |
+| [`POST /v1/resellers/marketplace/{product_id}/import`](/api/resellers/import-marketplace-product) | `marketplace:write` | Import marketplace product |
+| [`GET /v1/resellers/marketplace/{product_id}/reviews`](/api/resellers/list-reseller-reviews) | `reselling:read` | List reseller reviews |
+| [`POST /v1/resellers/marketplace/{product_id}/reviews`](/api/resellers/submit-reseller-review) | `marketplace:write` | Submit reseller review |
+
+## Owner permissions · Integrations
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/integrations/providers`](/api/integrations/list-integration-providers) | `integrations_admin:read` | List integration providers |
+| [`GET /v1/integrations`](/api/integrations/list-store-integrations) | `integrations_admin:read` | List store integrations |
+| [`PUT /v1/integrations/providers/{provider}`](/api/integrations/set-store-integration) | `integrations_admin:write` | Set store integration |
+| [`POST /v1/integrations/scripts`](/api/integrations/create-store-script) | `store_scripts:write` | Create store script |
+| [`PUT /v1/integrations/scripts/{integration_id}`](/api/integrations/replace-store-script) | `store_scripts:write` | Replace store script |
+| [`PATCH /v1/integrations/scripts/{integration_id}`](/api/integrations/toggle-store-script) | `store_scripts:write` | Toggle store script |
+| [`DELETE /v1/integrations/scripts/{integration_id}`](/api/integrations/delete-store-script) | `store_scripts:write` | Delete store script |
+| [`PATCH /v1/integrations/{integration_id}`](/api/integrations/toggle-store-integration) | `integrations_admin:write` | Toggle store integration |
+| [`DELETE /v1/integrations/{integration_id}`](/api/integrations/delete-store-integration) | `integrations_admin:write` | Delete store integration |
+| [`GET /v1/extensions`](/api/integrations/list-extensions) | `extensions:read` | List extensions |
+| [`POST /v1/extensions`](/api/integrations/create-extension) | `extensions:write` | Create extension |
+| [`PATCH /v1/extensions/{extension_id}`](/api/integrations/toggle-extension) | `extensions:write` | Toggle extension |
+| [`DELETE /v1/extensions/{extension_id}`](/api/integrations/delete-extension) | `extensions:write` | Delete extension |
+
+## Owner permissions · Discord
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/discord/servers`](/api/discord/list-discord-servers) | `discord_admin:read` | List Discord servers |
+| [`GET /v1/discord/settings`](/api/discord/get-discord-settings) | `discord_admin:read` | Get Discord settings |
+| [`PATCH /v1/discord/settings`](/api/discord/update-discord-settings) | `discord_admin:write` | Update Discord settings |
+| [`POST /v1/discord/connection`](/api/discord/connect-discord-server) | `discord_admin:write` | Connect Discord server |
+| [`DELETE /v1/discord/connection`](/api/discord/disconnect-discord-server) | `discord_admin:write` | Disconnect Discord server |
+| [`PUT /v1/discord/mappings`](/api/discord/replace-discord-mappings) | `discord_admin:write` | Replace Discord mappings |
+| [`GET /v1/discord/servers/{guild_id}/roles`](/api/discord/list-discord-server-roles) | `discord_admin:read` | List Discord server roles |
+| [`GET /v1/discord/sign-in`](/api/discord/get-discord-sign-in) | `discord_admin:read` | Get Discord sign in |
+| [`PUT /v1/discord/sign-in`](/api/discord/set-discord-sign-in) | `discord_identity:write` | Set Discord sign in |
+| [`GET /v1/discord/grants`](/api/discord/list-discord-grants) | `discord_admin:read` | List Discord grants |
+| [`POST /v1/discord/grants`](/api/discord/grant-discord-role) | `discord_members:write` | Grant Discord role |
+| [`POST /v1/discord/revocations`](/api/discord/revoke-discord-role) | `discord_members:write` | Revoke Discord role |
+| [`GET /v1/discord/bots`](/api/discord/list-discord-bot-settings) | `bot_controls:read` | List Discord bot settings |
+| [`POST /v1/discord/bots`](/api/discord/create-discord-bot) | `bot_setup:write` | Create Discord bot |
+| [`PATCH /v1/discord/bots/{bot_id}`](/api/discord/configure-discord-bot) | `bot_setup:write` | Configure Discord bot |
+| [`DELETE /v1/discord/bots/{bot_id}`](/api/discord/delete-discord-bot) | `bot_setup:write` | Delete Discord bot |
+| [`GET /v1/discord/bots/{bot_id}/status`](/api/discord/get-discord-bot-status) | `bot_controls:read` | Get Discord bot status |
+| [`GET /v1/discord/bots/{bot_id}/commands`](/api/discord/list-discord-bot-commands) | `bot_controls:read` | List Discord bot commands |
+| [`GET /v1/discord/bots/{bot_id}/logs`](/api/discord/list-discord-bot-logs) | `bot_controls:read` | List Discord bot logs |
+| [`POST /v1/discord/bots/{bot_id}/start`](/api/discord/start-discord-bot) | `bot_controls:write` | Start Discord bot |
+| [`POST /v1/discord/bots/{bot_id}/stop`](/api/discord/stop-discord-bot) | `bot_controls:write` | Stop Discord bot |
+| [`POST /v1/discord/bots/{bot_id}/restart`](/api/discord/restart-discord-bot) | `bot_controls:write` | Restart Discord bot |
+
+## Owner permissions · Public catalog
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/imports/sources`](/api/catalog/list-import-sources) | `imports:read` | List import sources |
+| [`POST /v1/imports/test`](/api/catalog/test-import-source) | `imports:write` | Test import source |
+| [`POST /v1/imports`](/api/catalog/import-store-data) | `imports:write` | Import store data |
+| [`POST /v1/imports/replace`](/api/catalog/replace-imported-catalog) | `import_replace:write` | Replace imported catalog |
+| [`GET /v1/imports/shopify/sync`](/api/catalog/get-shopify-sync) | `imports:read` | Get Shopify sync |
+| [`PUT /v1/imports/shopify/sync`](/api/catalog/set-shopify-sync) | `shopify_sync:write` | Set Shopify sync |
+
+## Owner permissions · Checkout settings
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/checkout-settings/preferences`](/api/checkout-settings/get-checkout-preferences) | `checkout_preferences:read` | Get checkout preferences |
+| [`PATCH /v1/checkout-settings/preferences`](/api/checkout-settings/update-checkout-preferences) | `checkout_preferences:write` | Update checkout preferences |
+
+## Owner permissions · Notifications
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/inbox`](/api/notifications/list-inbox-messages) | `inbox:read` | List inbox messages |
+| [`POST /v1/inbox`](/api/notifications/create-inbox-message) | `inbox:write` | Create inbox message |
+| [`POST /v1/inbox/mark-read`](/api/notifications/mark-inbox-read) | `inbox:write` | Mark inbox read |
+| [`DELETE /v1/inbox/{message_id}`](/api/notifications/delete-inbox-message) | `inbox:write` | Delete inbox message |
+| [`GET /v1/inbox/notices`](/api/notifications/get-dashboard-notices) | `inbox:read` | Get dashboard notices |
+| [`GET /v1/inbox/status`](/api/notifications/get-platform-status) | `inbox:read` | Get platform status |
+
+## Owner permissions · Account
+
+| Endpoint | Permission | Purpose |
+| --- | --- | --- |
+| [`GET /v1/owner/stores`](/api/account/list-owned-stores) | `owner_stores:read` | List owned stores |
+| [`POST /v1/owner/stores`](/api/account/create-store) | `owner_stores:write` | Create store |
+| [`GET /v1/owner/apps`](/api/account/list-developer-apps) | `developer_apps:read` | List developer apps |
+| [`POST /v1/owner/apps`](/api/account/create-developer-app) | `developer_apps:write` | Create developer app |
+| [`PATCH /v1/owner/apps/{app_id}`](/api/account/update-developer-app) | `developer_apps:write` | Update developer app |
+| [`DELETE /v1/owner/apps/{app_id}`](/api/account/delete-developer-app) | `developer_app_removal:write` | Delete developer app |
+| [`POST /v1/owner/apps/{app_id}/rotate`](/api/account/rotate-developer-app-secret) | `developer_apps:write` | Rotate developer app secret |
+| [`GET /v1/owner/billing/invoices`](/api/account/list-premium-invoices) | `owner_billing:read` | List Premium invoices |

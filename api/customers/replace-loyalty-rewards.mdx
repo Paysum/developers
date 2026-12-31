@@ -1,0 +1,118 @@
+---
+title: "Replace loyalty rewards"
+description: "Set order thresholds. Supply a discount percentage or a private file ID and name for the corresponding reward. Set a threshold to null to disable it."
+icon: "users"
+---
+
+`PUT /v1/loyalty`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PUT 'https://api.paysum.io/v1/loyalty' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "discount_orders": 5,
+    "product_orders": null,
+    "percent_off": 10
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/loyalty", {
+  method: "PUT",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "discount_orders": 5,
+    "product_orders": null,
+    "percent_off": 10
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.put(
+    "https://api.paysum.io/v1/loyalty",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "discount_orders": 5,
+      "product_orders": None,
+      "percent_off": 10
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "saved": true
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `loyalty:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `discount_orders` | body | `integer [1, 100000], null` | yes | `5` |
+| `percent_off` | body | `number [0.01, 100], null` | no | `10` |
+| `product_orders` | body | `integer [1, 100000], null` | yes | `null` |
+| `product_name` | body | `string (≤ 100), null` | no | — |
+| `product_file` | body | `object, null` | no | — |
+| `product_file.id` | body | `UUID` | yes | — |
+| `product_file.name` | body | `string (≤ 200)` | yes | — |
+
+[Get loyalty rewards](/api/customers/get-loyalty-rewards)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

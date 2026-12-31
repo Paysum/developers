@@ -1,0 +1,113 @@
+---
+title: "Get supplier products"
+description: "Read a connected supplier’s product prices, stock and existing imports."
+icon: "users"
+---
+
+`GET /v1/resellers/suppliers/{link_id}/products`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/resellers/suppliers/c61e0dba-d006-4ca6-933c-11455e4677a4/products' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/resellers/suppliers/c61e0dba-d006-4ca6-933c-11455e4677a4/products", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/resellers/suppliers/c61e0dba-d006-4ca6-933c-11455e4677a4/products",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "supplier": {
+    "id": "c61e0dba-d006-4ca6-933c-11455e4677a4",
+    "name": "Winter collection",
+    "slug": "winter",
+    "logoUrl": "https://example.com/logo.png",
+    "currency": "USD"
+  },
+  "products": [
+    {
+      "id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
+      "name": "Winter collection",
+      "image": "https://example.com/item.png",
+      "description": "Series",
+      "retailPrice": 25,
+      "unitPrice": 20,
+      "stock": 3,
+      "importedProductId": "448a2454-5f8e-4fc2-8e88-80bb8014a27e"
+    }
+  ]
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `reselling:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `link_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[List reseller reviews](/api/resellers/list-reseller-reviews) · [List reseller ledger](/api/resellers/list-reseller-ledger) · [Lookup supplier](/api/resellers/lookup-supplier) · [Get reseller marketplace](/api/resellers/get-reseller-marketplace)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,120 @@
+---
+title: "Upload store media"
+description: "Upload a public asset to the owner’s media library. Send up to 1.5 MiB as standard Base64 in JSON or 32 MiB as a single multipart file. Never upload private downloads here."
+icon: "package"
+---
+
+`POST /v1/media`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://api.paysum.io/v1/media' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "name": "sample.txt",
+    "content_type": "text/plain",
+    "base64": "SGVsbG8K"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/media", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "name": "sample.txt",
+    "content_type": "text/plain",
+    "base64": "SGVsbG8K"
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/media",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "name": "sample.txt",
+      "content_type": "text/plain",
+      "base64": "SGVsbG8K"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "url": "https://website-files.mypaysum.io/documents/example.txt",
+  "category": "documents"
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `media:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `60` / `1h` · `1000` / `1h`
+
+Upload a single file as multipart form data or use the JSON example.
+
+~~~bash
+curl --fail-with-body "https://api.paysum.io/v1/media" \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" -F "file=@cover.png"
+~~~
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `name` | body | `string (≤ 200)` | yes | `"sample.txt"` |
+| `content_type` | body | `string (≤ 120)` | yes | `"text/plain"` |
+| `base64` | body | `string (≤ 2097152)` | yes | `"SGVsbG8K"` |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

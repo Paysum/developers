@@ -1,0 +1,111 @@
+---
+title: "List balance activity"
+description: "Page through credits and debits across the store, newest first. Filter by customer_id to read one ledger without profile details."
+icon: "users"
+---
+
+`GET /v1/buyers/balance-activity`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/buyers/balance-activity?limit=20&offset=0' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/buyers/balance-activity?limit=20&offset=0", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/buyers/balance-activity?limit=20&offset=0",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "transactions": [
+    {
+      "id": "c61e0dba-d006-4ca6-933c-11455e4677a4",
+      "customer_id": "c61e0dba-d006-4ca6-933c-11455e4677a4",
+      "type": "credit",
+      "amount": 5,
+      "reason": "Welcome credit",
+      "created_at": "2027-01-18T12:00:00Z",
+      "customers": {
+        "email": "buyer@example.com",
+        "name": "Alex"
+      }
+    }
+  ],
+  "total": 1
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `buyer_directory:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `limit` | query | `integer [1, 100]` | no | `20` |
+| `offset` | query | `integer [0, 1000000]` | no | `0` |
+| `customer_id` | query | `UUID` | no | — |
+
+[Get buyer history](/api/customers/get-buyer-history) · [Search buyers](/api/customers/search-buyers)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)
