@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { spawnSync } from 'node:child_process'
 import { markup, request, requestUrl } from './preview-format.mjs'
 
 test('merchant input stays in a quoted cURL argument and never changes the origin', () => {
@@ -33,7 +37,19 @@ test('published endpoint pages have native copyable requests and JSON status exa
     assert.ok(requests.includes('https://api.paysum.io/v1/'),file)
     assert.ok(!requests.includes('/v1/v1/'),file)
     assert.match(requests,/```bash cURL\ncurl -X /,file)
-    assert.match(requests,/```javascript JavaScript\nconst response = await fetch\(/,file)
+    if (/^customer-balance\/(add|deduct)-balance\.mdx$/.test(file)) {
+      assert.match(requests,/```javascript JavaScript\nconst operationId = process\.env\.PAYSUM_IDEMPOTENCY_KEY/,file)
+      assert.ok(requests.includes('if (!operationId') && requests.includes('const response = await fetch('),file)
+      assert.equal(requests.match(/Idempotency-Key/g)?.length,2,file)
+      assert.ok(requests.includes('"Idempotency-Key": operationId'),file)
+      assert.ok(requests.includes('--fail-with-body') && requests.includes('if (!response.ok)'),file)
+      assert.ok(requests.includes('${PAYSUM_IDEMPOTENCY_KEY:?'),file)
+      assert.match(md,/\| `Idempotency-Key` \| header \| string \| yes \|/,file)
+      assert.match(md,/"error": "idempotency_conflict"/,file)
+    } else {
+      assert.match(requests,/```javascript JavaScript\nconst response = await fetch\(/,file)
+      assert.doesNotMatch(requests,/PAYSUM_IDEMPOTENCY_KEY/,file)
+    }
     assert.equal(requests.includes('Authorization'),!file.startsWith('native-licensing/'),file)
     const responses = md.match(/<ResponseExample>([\s\S]+?)<\/ResponseExample>/)?.[1]
     assert.match(responses,/```json 2\d\d\n/,file)
@@ -41,5 +57,42 @@ test('published endpoint pages have native copyable requests and JSON status exa
     for (const [,body] of responses.matchAll(/```json \d{3}\n([\s\S]*?)\n```/g)) {
       assert.equal(typeof JSON.parse(body),'object',file)
     }
+  }
+})
+
+test('editing a balance example keeps the saved header outside the request body', () => {
+  for (const action of ['add-balance','deduct-balance']) {
+    const op = {method:'POST',path:'/v1/customer-balance/customers/'+action,auth:true,
+      sample:{body:{}},requiresIdempotencyKey:true}
+    const input = {body:{email:'example@example.test',amount:3}}
+    const original = request(op,input)
+    input.body.amount = 7
+    const changed = request(op,input)
+    assert.equal(original.split('--data')[0],changed.split('--data')[0])
+    assert.equal(changed.match(/Idempotency-Key/g)?.length,1)
+    assert.ok(changed.includes('${PAYSUM_IDEMPOTENCY_KEY:?'))
+    assert.ok(changed.includes('Bearer $PAYSUM_API_KEY'))
+    assert.doesNotMatch(changed.split('--data')[1],/Idempotency/)
+  }
+  assert.doesNotMatch(request({method:'GET',path:'/v1/customer-balance/customers',sample:{}},{}),/Idempotency/)
+})
+
+test('stale balance specifications stop regeneration before any publication file is written', t => {
+  const temp = mkdtempSync(join(tmpdir(),'preview-contract-'))
+  t.after(() => rmSync(temp,{recursive:true,force:true}))
+  const script = fileURLToPath(new URL('./build-previews.mjs',import.meta.url))
+  const spec = join(temp,'contract.json')
+  for (const [action,parameters] of [
+    ['add-balance',[]],
+    ['deduct-balance',[{name:'Idempotency-Key',in:'header',required:false}]],
+  ]) {
+    const path = '/customer-balance/customers/'+action
+    writeFileSync(spec,JSON.stringify({servers:[{url:'https://api.paysum.io/v1'}],paths:{
+      [path]:{post:{parameters,responses:{}}},
+    }}))
+    const result = spawnSync(process.execPath,[script,spec],{cwd:temp,encoding:'utf8',timeout:10000})
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/requires Idempotency-Key in the input specification/)
+    assert.deepEqual(readdirSync(temp),['contract.json'])
   }
 })

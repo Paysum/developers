@@ -9,6 +9,10 @@ const base = new URL(spec.servers[0].url)
 assert.equal(base.href, apiOrigin+'/v1', 'Use the public v1 OpenAPI specification')
 const routes = {}
 const operations = {}
+const balanceWrites = new Set([
+  'POST /v1/customer-balance/customers/add-balance',
+  'POST /v1/customer-balance/customers/deduct-balance',
+])
 const example = media => media?.content?.['application/json']?.example
 // Reuse IDs from the corresponding GET responses, including nested resources.
 const ids = {}
@@ -44,7 +48,14 @@ for (const [suffix, methods] of Object.entries(spec.paths)) {
     }
     const responses = Object.fromEntries(Object.entries(operation.responses).map(([code, value]) =>
       [code, example(value) ?? value.description]))
-    operations[method + ' ' + path] = {method,path,auth:!!operation.security?.length,sample,responses}
+    const id = method + ' ' + path
+    const op = {method,path,auth:!!operation.security?.length,sample,responses}
+    if (balanceWrites.has(id)) {
+      const key = operation.parameters?.find(p => p.in === 'header' && p.name === 'Idempotency-Key')
+      assert.equal(key?.required, true, id + ' requires Idempotency-Key in the input specification')
+      op.requiresIdempotencyKey = true
+    }
+    operations[id] = op
   }
 }
 // These are ordinary Mintlify components. Only the optional editor requires
@@ -60,11 +71,21 @@ function javascript(op) {
   const options = ['  method: '+JSON.stringify(op.method)]
   const headers = []
   if (op.auth) headers.push('    Authorization: "Bearer " + process.env.PAYSUM_API_KEY')
+  if (op.requiresIdempotencyKey) headers.push('    "Idempotency-Key": operationId')
   if (op.sample.body) headers.push('    "Content-Type": "application/json"')
   if (headers.length) options.push('  headers: {\n'+headers.join(',\n')+'\n  }')
   if (op.sample.body) options.push('  body: JSON.stringify('+json(op.sample.body).replaceAll('\n', '\n  ')+')')
-  return 'const response = await fetch('+JSON.stringify(requestUrl(op,op.sample))+', {\n'+
-    options.join(',\n')+'\n})\nconst data = await response.json()\nconsole.log(response.status, data)'
+  const setup = op.requiresIdempotencyKey ? [
+    'const operationId = process.env.PAYSUM_IDEMPOTENCY_KEY',
+    'if (!operationId || !/^[a-zA-Z0-9_.:-]{1,128}$/.test(operationId)) {',
+    '  throw new Error("Set the saved adjustment ID in PAYSUM_IDEMPOTENCY_KEY")',
+    '}',
+    '',
+  ].join('\n') : ''
+  return setup+'const response = await fetch('+JSON.stringify(requestUrl(op,op.sample))+', {\n'+
+    options.join(',\n')+'\n})\nconst data = await response.json()\n'+
+    (op.requiresIdempotencyKey ? 'if (!response.ok) throw new Error(data.message || data.error || "Adjustment unconfirmed")\n' : '')+
+    'console.log(response.status, data)'
 }
 function panels(op) {
   const curl = request(op,op.sample).replace("'Authorization: Bearer YOUR_STORE_API_KEY'",'"Authorization: Bearer $PAYSUM_API_KEY"')

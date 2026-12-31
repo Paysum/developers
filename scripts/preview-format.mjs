@@ -15,8 +15,12 @@ export function requestUrl(op, input) {
 }
 export function request(op, input) {
   const url = requestUrl(op, input)
-  const args = ['curl -X '+op.method+' '+quote(url)]
-  if (op.auth) args.push("-H 'Authorization: Bearer YOUR_STORE_API_KEY'")
+  const args = ['curl -X '+op.method+(op.requiresIdempotencyKey?' --fail-with-body ':' ')+quote(url)]
+  if (op.auth) args.push(op.requiresIdempotencyKey
+    ? '-H "Authorization: Bearer $PAYSUM_API_KEY"'
+    : "-H 'Authorization: Bearer YOUR_STORE_API_KEY'")
+  if (op.requiresIdempotencyKey)
+    args.push('-H "Idempotency-Key: ${PAYSUM_IDEMPOTENCY_KEY:?Set the saved adjustment ID}"')
   if (op.sample.body) {
     if (!plain(input.body)) throw Error()
     args.push("-H 'Content-Type: application/json'", '--data '+quote(json(input.body).replaceAll('\n', '\n  ')))
