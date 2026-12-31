@@ -6,6 +6,12 @@ icon: "wallet"
 
 `POST /v1/customer-balance/customers/deduct-balance`
 
+Choose a unique Idempotency-Key for each adjustment and save it. Set PAYSUM_ADJUSTMENT_ID for the examples or enter the key in the editor.
+
+Retry with the same API key, Idempotency-Key and request body. A replay returns the current balance with Idempotency-Replayed set to true. A different body with the same key returns HTTP 409.
+
+Each request without a key counts as a new adjustment. Check the transaction history before retrying.
+
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
 </Accordion>
@@ -14,7 +20,7 @@ icon: "wallet"
 
 ```bash cURL
 curl -X POST 'https://api.paysum.io/v1/customer-balance/customers/deduct-balance' \
-  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" -H "Idempotency-Key: ${PAYSUM_ADJUSTMENT_ID:?Set PAYSUM_ADJUSTMENT_ID}" \
   -H 'Content-Type: application/json' \
   --data '{
     "email": "jane@example.com",
@@ -24,10 +30,13 @@ curl -X POST 'https://api.paysum.io/v1/customer-balance/customers/deduct-balance
 ```
 
 ```javascript JavaScript
+const adjustmentId = process.env.PAYSUM_ADJUSTMENT_ID
+if (!adjustmentId) throw new Error("Set PAYSUM_ADJUSTMENT_ID")
 const response = await fetch("https://api.paysum.io/v1/customer-balance/customers/deduct-balance", {
   method: "POST",
   headers: {
     Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Idempotency-Key": adjustmentId,
     "Content-Type": "application/json"
   },
   body: JSON.stringify({
@@ -46,7 +55,10 @@ import requests
 
 response = requests.post(
     "https://api.paysum.io/v1/customer-balance/customers/deduct-balance",
-    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    headers={
+        "Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"],
+        "Idempotency-Key": os.environ["PAYSUM_ADJUSTMENT_ID"],
+    },
     json={
       "email": "jane@example.com",
       "amount": 5,
@@ -81,7 +93,7 @@ data = response.json()
 ```json 400
 {
   "error": "insufficient_balance",
-  "message": "Insufficient balance. Available: $2, Requested: $5"
+  "message": "Insufficient balance"
 }
 ```
 
@@ -99,6 +111,28 @@ data = response.json()
 }
 ```
 
+```json 409
+{
+  "error": "idempotency_conflict",
+  "message": "This operation was used for a different adjustment"
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 100 requests per hour.",
+  "retry_after": 1260
+}
+```
+
+```json 500
+{
+  "error": "update_failed",
+  "message": "Balance update unconfirmed. Check the transaction history."
+}
+```
+
 </ResponseExample>
 
 Debits a customer’s store balance. Fails if the customer does not exist or has insufficient balance.
@@ -107,6 +141,7 @@ Permission: `customer_balance_api`
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| `Idempotency-Key` | `header` | string | no | `^[a-zA-Z0-9_.:-]{1,128}$` |
 | `email` | body | string | yes | Customer email address. |
 | `amount` | body | number | yes | Positive amount to deduct. |
 | `reason` | body | string | no | Shown in the customer’s transaction history. |

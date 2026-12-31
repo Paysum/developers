@@ -60,14 +60,23 @@ const block = (language, title, source) => {
 function panel(type, blocks) {
   return '<'+type+'>\n\n'+blocks.join('\n\n')+'\n\n</'+type+'>'
 }
+// A pasted key would reuse somebody else's example for the next adjustment.
+// The editor takes a user-supplied key. Static clients read it from the environment.
+function balanceAdjustment(op) {
+  return op.sample.headers && /^\/v1\/customer-balance\/customers\/(add|deduct)-balance$/.test(op.path)
+}
 function javascript(op) {
   const options = ['  method: '+JSON.stringify(op.method)]
   const headers = []
   if (op.auth) headers.push('    Authorization: "Bearer " + process.env.PAYSUM_API_KEY')
+  if (balanceAdjustment(op)) headers.push('    "Idempotency-Key": adjustmentId')
   if (op.sample.body) headers.push('    "Content-Type": "application/json"')
   if (headers.length) options.push('  headers: {\n'+headers.join(',\n')+'\n  }')
   if (op.sample.body) options.push('  body: JSON.stringify('+json(op.sample.body).replaceAll('\n', '\n  ')+')')
-  return 'const response = await fetch('+JSON.stringify(requestUrl(op,op.sample))+', {\n'+
+  const prelude = balanceAdjustment(op)
+    ? 'const adjustmentId = process.env.PAYSUM_ADJUSTMENT_ID\nif (!adjustmentId) throw new Error("Set PAYSUM_ADJUSTMENT_ID")\n'
+    : ''
+  return prelude+'const response = await fetch('+JSON.stringify(requestUrl(op,op.sample))+', {\n'+
     options.join(',\n')+'\n})\nconst data = await response.json()\n'+
     'if (!response.ok) throw new Error(data.message || data.error || String(response.status))'
 }
@@ -76,7 +85,10 @@ function python(op) {
   if (op.auth) lines.push('import os')
   lines.push('import requests', '', 'response = requests.' + op.method.toLowerCase() + '(',
     '    ' + JSON.stringify(requestUrl(op,op.sample)) + ',')
-  if (op.auth) lines.push('    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},')
+  if (balanceAdjustment(op)) {
+    lines.push('    headers={', '        "Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"],',
+      '        "Idempotency-Key": os.environ["PAYSUM_ADJUSTMENT_ID"],', '    },')
+  } else if (op.auth) lines.push('    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},')
   if (op.sample.body) {
     // Translate literals outside strings so the sample stays editable as a Python dictionary.
     const body = json(op.sample.body).replace(/"(?:\\.|[^"\\])*"|true|false|null/g, token => {
@@ -91,7 +103,11 @@ function python(op) {
   return lines.join('\n')
 }
 function panels(op) {
-  const curl = request(op,op.sample).replace("'Authorization: Bearer YOUR_STORE_API_KEY'",'"Authorization: Bearer $PAYSUM_API_KEY"')
+  const auth = '"Authorization: Bearer $PAYSUM_API_KEY"'
+  const headers = balanceAdjustment(op)
+    ? auth+' -H "Idempotency-Key: ${PAYSUM_ADJUSTMENT_ID:?Set PAYSUM_ADJUSTMENT_ID}"'
+    : auth
+  const curl = request(op,op.sample).replace("'Authorization: Bearer YOUR_STORE_API_KEY'",headers)
   const requests = [block('bash','cURL',curl),block('javascript','JavaScript',javascript(op)),block('python','Python',python(op))]
   const responses = Object.entries(op.responses).map(([code, value])=>block('json',code,json(value)))
   const editor = op.editable && Object.keys(op.sample).length
