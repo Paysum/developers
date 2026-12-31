@@ -22,6 +22,10 @@ Replace the host and path prefix as shown below. Keep the rest of the path, the 
 | `/api/customer-balance-api/` | `/v1/customer-balance/` |
 | `/api/native-licenses/devices/` | `/v1/native-licenses/devices/` |
 
+Each credit or debit requires an Idempotency-Key header. Save a new ID for each adjustment before sending it. Set PAYSUM_IDEMPOTENCY_KEY to that ID in the examples.
+
+Retry with the same API key, ID and request body. A replay returns the current balance with Idempotency-Replayed set to true. A missing or invalid ID returns 400. On 409, check the original transaction before continuing.
+
 <CodeGroup>
 
 ```bash v1
