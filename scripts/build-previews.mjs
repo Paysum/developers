@@ -44,7 +44,11 @@ for (const [suffix, methods] of Object.entries(spec.paths)) {
     }
     const responses = Object.fromEntries(Object.entries(operation.responses).map(([code, value]) =>
       [code, example(value) ?? value.description]))
-    operations[method + ' ' + path] = {method,path,auth:!!operation.security?.length,sample,responses}
+    const op = {method,path,auth:!!operation.security?.length,sample,responses}
+    if (operation.parameters?.some(p => p.in === 'header' && p.name === 'Idempotency-Key')) {
+      op.operationKey = path.endsWith('/deduct-balance') ? 'debit-12345' : 'credit-12345'
+    }
+    operations[method + ' ' + path] = op
   }
 }
 // These are ordinary Mintlify components. Only the optional editor requires
@@ -60,6 +64,7 @@ function javascript(op) {
   const options = ['  method: '+JSON.stringify(op.method)]
   const headers = []
   if (op.auth) headers.push('    Authorization: "Bearer " + process.env.PAYSUM_API_KEY')
+  if (op.operationKey) headers.push('    "Idempotency-Key": '+JSON.stringify(op.operationKey))
   if (op.sample.body) headers.push('    "Content-Type": "application/json"')
   if (headers.length) options.push('  headers: {\n'+headers.join(',\n')+'\n  }')
   if (op.sample.body) options.push('  body: JSON.stringify('+json(op.sample.body).replaceAll('\n', '\n  ')+')')

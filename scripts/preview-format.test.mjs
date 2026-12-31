@@ -43,3 +43,24 @@ test('published endpoint pages have native copyable requests and JSON status exa
     }
   }
 })
+
+test('balance examples keep the operation key in a header on both clients', () => {
+  for (const [action, key] of [['add','credit-12345'], ['deduct','debit-12345']]) {
+    const path = '/v1/customer-balance/customers/'+action+'-balance'
+    const op = {method:'POST', path, auth:true, sample:{body:{}}, operationKey:key}
+    const input = {body:{email:'demo@example.invalid',amount:3}}
+    const header = "-H 'Idempotency-Key: "+key+"'"
+    const curl = request(op,input)
+    assert.ok(curl.includes(header))
+    assert.equal(curl.split(key).length,2)
+    assert.equal(requestUrl(op,input),'https://api.paysum.io'+path)
+    const page = new URL('../api/customer-balance/'+action+'-balance.mdx',import.meta.url)
+    const md = readFileSync(page,'utf8')
+    const examples = md.match(/<RequestExample>([\s\S]+?)<\/RequestExample>/)[1]
+    assert.ok(examples.includes(header))
+    assert.ok(examples.includes('"Idempotency-Key": "'+key+'"'))
+    assert.equal(examples.split(key).length,3)
+    assert.match(md,/"error": "idempotency_conflict"/)
+    assert.match(md,/"error": "update_failed"/)
+  }
+})

@@ -6,6 +6,10 @@ icon: "wallet"
 
 `POST /v1/customer-balance/customers/deduct-balance`
 
+Choose a unique `Idempotency-Key` before each adjustment. Replace the sample key with 1 to 128 ASCII letters, digits, periods, underscores, colons or hyphens. To retry a lost response, use the same API key, operation key and request body. A replay returns the current balance with `Idempotency-Replayed: true`. Changing the adjustment while reusing its key returns HTTP 409.
+
+Each request without a key counts as a new adjustment. Check the transaction history before retrying a request that had no key.
+
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
 </Accordion>

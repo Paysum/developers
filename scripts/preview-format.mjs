@@ -17,6 +17,7 @@ export function request(op, input) {
   const url = requestUrl(op, input)
   const args = ['curl -X '+op.method+' '+quote(url)]
   if (op.auth) args.push("-H 'Authorization: Bearer YOUR_STORE_API_KEY'")
+  if (op.operationKey) args.push('-H '+quote('Idempotency-Key: '+op.operationKey))
   if (op.sample.body) {
     if (!plain(input.body)) throw Error()
     args.push("-H 'Content-Type: application/json'", '--data '+quote(json(input.body).replaceAll('\n', '\n  ')))
