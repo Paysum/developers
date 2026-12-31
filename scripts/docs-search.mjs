@@ -9,6 +9,9 @@ import MiniSearch from 'minisearch';
   let revision = 0;
 
   const dialog = document.createElement('dialog');
+  // Leave the built-in docs navigation in place when the optional panel cannot open.
+  if (typeof dialog.showModal !== 'function' || typeof dialog.close !== 'function') return;
+  let disabled = false;
   dialog.className = 'paysum-search';
   dialog.setAttribute('aria-label', 'Search documentation');
   dialog.innerHTML = `
@@ -106,14 +109,16 @@ import MiniSearch from 'minisearch';
     const option = list.children[index];
     if (option) {
       input.setAttribute('aria-activedescendant', option.id);
-      option.scrollIntoView({ block: 'nearest' });
+      if (index === 0) dialog.scrollTop = list.scrollTop = 0;
+      else revealOption(option);
     } else input.removeAttribute('aria-activedescendant');
   }
 
   function navigate(href) {
     dialog.close();
-    if ((!window.paysumLanguage || window.paysumLanguage.code === 'en') && window.mintlify?.navigate) window.mintlify.navigate(href);
-    else location.assign(href);
+    if ((!window.paysumLanguage || window.paysumLanguage.code === 'en') && typeof window.mintlify?.navigate === 'function') {
+      window.mintlify.navigate(href);
+    } else location.assign(href);
   }
 
   async function search() {
@@ -157,26 +162,91 @@ import MiniSearch from 'minisearch';
     }
   }
 
+  function visibleTrigger() {
+    // Switching between the mobile and desktop headers can hide the opener.
+    const visible = button => button?.getClientRects().length && getComputedStyle(button).visibility === 'visible';
+    if (visible(trigger)) return trigger;
+    return Array.from(document.querySelectorAll('.paysum-search-trigger')).find(visible);
+  }
+
+  function revealOption(option) {
+    if (!option) return;
+    // Keep the entire match visible when it fits above the keyboard.
+    const room = dialog.hasAttribute('data-short')
+      ? dialog.clientHeight - input.parentElement.offsetHeight
+      : list.clientHeight;
+    const target = option.offsetHeight > room ? option.querySelector('strong') : option;
+    target?.scrollIntoView({ block: 'nearest' });
+  }
+
+  let lastHeight = 0;
+  function positionSearch() {
+    if (!dialog.open) return;
+    const rect = visibleTrigger()?.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const visible = viewport && viewport.height > 0 && Math.abs((viewport.scale ?? 1) - 1) < 0.01;
+    // CSS adds the visible viewport offset to this gap once.
+    const top = visible ? Math.max(0, viewport.offsetTop || 0) : 0;
+    if (rect) {
+      dialog.style.setProperty('--search-top', `${rect.bottom + 8 - top}px`);
+      const pageWidth = document.documentElement.clientWidth;
+      const width = Math.min(520, pageWidth - 24);
+      const left = Math.max(12, Math.min(rect.left, pageWidth - width - 12));
+      dialog.style.setProperty('--search-right', `${pageWidth - left - width}px`);
+      dialog.style.setProperty('--search-width', `${width}px`);
+    }
+    const wasShort = dialog.hasAttribute('data-short');
+    const height = visible ? viewport.height : innerHeight;
+    const short = height < 260;
+    const shrank = height < lastHeight;
+    lastHeight = height;
+    dialog.toggleAttribute('data-short', short);
+    if (visible) {
+      dialog.style.setProperty('--visible-height', `${viewport.height}px`);
+      dialog.style.setProperty('--visible-top', `${top}px`);
+    } else {
+      dialog.style.removeProperty('--visible-height');
+      dialog.style.removeProperty('--visible-top');
+    }
+    if (wasShort !== short) {
+      // The scrolling element changes when the keyboard leaves little room.
+      dialog.scrollTop = 0;
+      list.scrollTop = 0;
+    }
+    if ((wasShort !== short || shrank) && active > 0) revealOption(list.children[active]);
+  }
+
   function openSearch(button) {
-    if (dialog.open) return;
+    if (disabled || dialog.open) return false;
     trigger = button;
     if (!dialog.isConnected) document.body.append(dialog);
-    const rect = button.getBoundingClientRect();
-    dialog.style.setProperty('--search-top', `${rect.bottom + 8}px`);
-    const width = Math.min(520, innerWidth - 24);
-    const left = Math.max(12, Math.min(rect.left, innerWidth - width - 12));
-    dialog.style.setProperty('--search-right', `${innerWidth - left - width}px`);
-    dialog.style.setProperty('--search-width', `${width}px`);
-    dialog.showModal();
-    input.focus();
+    try { dialog.showModal(); } catch { /* Leave the native docs search available. */ }
+    if (!dialog.open) {
+      document.querySelectorAll('.paysum-search-trigger').forEach(element => element.remove());
+      disabled = true;
+      dialog.remove();
+      return false;
+    }
+    positionSearch();
+    window.addEventListener('resize', positionSearch);
+    window.visualViewport?.addEventListener?.('resize', positionSearch);
+    window.visualViewport?.addEventListener?.('scroll', positionSearch);
+    dialog.scrollTop = 0;
+    input.focus({ preventScroll: true });
     input.select();
     void search();
+    return true;
   }
 
   dialog.querySelector('.paysum-search-close').addEventListener('click', () => dialog.close());
-  input.addEventListener('input', search);
+  input.addEventListener('input', () => {
+    dialog.scrollTop = 0;
+    list.scrollTop = 0;
+    void search();
+  });
   input.addEventListener('keydown', event => {
-    if (event.isComposing) return;
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       dialog.close();
@@ -188,7 +258,7 @@ import MiniSearch from 'minisearch';
       select(active === -1
         ? (event.key === 'ArrowDown' ? 0 : results.length - 1)
         : (active + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length);
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Enter' && !event.repeat) {
       event.preventDefault();
       navigate(results[Math.max(0, active)].href);
     }
@@ -201,8 +271,18 @@ import MiniSearch from 'minisearch';
     }
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    lastHeight = 0;
+    window.removeEventListener('resize', positionSearch);
+    window.visualViewport?.removeEventListener?.('resize', positionSearch);
+    window.visualViewport?.removeEventListener?.('scroll', positionSearch);
     revision++;
-    trigger?.focus();
+    // When the opener is hidden on resize, focus can stay inside the closed
+    // dialog until after this event. Restore it without stealing external focus.
+    if (document.activeElement === document.body || dialog.contains(document.activeElement) ||
+        (document.activeElement === trigger && !trigger?.getClientRects().length)) {
+      visibleTrigger()?.focus({ preventScroll: true });
+    }
   });
   function createSearchButton() {
     const button = document.createElement('button');
@@ -224,6 +304,7 @@ import MiniSearch from 'minisearch';
   }
 
   function mountSearch() {
+    if (disabled) return;
     for (const id of ['search-bar-entry', 'search-bar-entry-mobile']) {
       const native = document.getElementById(id);
       if (native && !native.parentElement.querySelector('.paysum-search-trigger')) {
@@ -236,14 +317,13 @@ import MiniSearch from 'minisearch';
   }
 
   window.addEventListener('keydown', event => {
-    if (event.isComposing || event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey) ||
+    if (disabled || event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat ||
+      event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey) ||
       event.key.toLowerCase() !== 'k' || document.querySelector('dialog[open]')) return;
-    const button = Array.from(document.querySelectorAll('.paysum-search-trigger'))
-      .find(element => element.getClientRects().length);
-    if (!button) return;
+    const button = visibleTrigger();
+    if (!button || !openSearch(button)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    openSearch(button);
   }, true);
 
   mountSearch();
