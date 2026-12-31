@@ -8,6 +8,8 @@ import MiniSearch from 'minisearch';
   let revision = 0;
 
   const dialog = document.createElement('dialog');
+  // Leave the built-in docs navigation in place when the optional panel cannot open.
+  if (typeof dialog.showModal !== 'function' || typeof dialog.close !== 'function') return;
   dialog.className = 'paysum-search';
   dialog.setAttribute('aria-label', 'Search documentation');
   dialog.innerHTML = `
@@ -77,13 +79,14 @@ import MiniSearch from 'minisearch';
     const option = list.children[index];
     if (option) {
       input.setAttribute('aria-activedescendant', option.id);
-      option.scrollIntoView({ block: 'nearest' });
+      if (index === 0) dialog.scrollTop = list.scrollTop = 0;
+      else revealOption(option);
     } else input.removeAttribute('aria-activedescendant');
   }
 
   function navigate(href) {
     dialog.close();
-    if (window.mintlify?.navigate) window.mintlify.navigate(href);
+    if (typeof window.mintlify?.navigate === 'function') window.mintlify.navigate(href);
     else location.assign(href);
   }
 
@@ -126,30 +129,99 @@ import MiniSearch from 'minisearch';
     }
   }
 
+  function visibleTrigger() {
+    // Switching between the mobile and desktop headers can hide the opener.
+    const visible = button => button?.getClientRects().length && getComputedStyle(button).visibility === 'visible';
+    if (visible(trigger)) return trigger;
+    return Array.from(document.querySelectorAll('.paysum-search-trigger')).find(visible);
+  }
+
+  function revealOption(option) {
+    if (!option) return;
+    // Keep the entire match visible when it fits above the keyboard.
+    const room = dialog.hasAttribute('data-short')
+      ? dialog.clientHeight - input.parentElement.offsetHeight
+      : list.clientHeight;
+    const target = option.offsetHeight > room ? option.querySelector('strong') : option;
+    target?.scrollIntoView({ block: 'nearest' });
+  }
+
+  let lastHeight = 0;
+  function positionSearch() {
+    if (!dialog.open) return;
+    const rect = visibleTrigger()?.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const visible = viewport && viewport.height > 0 && Math.abs((viewport.scale ?? 1) - 1) < 0.01;
+    // CSS adds the visible viewport offset to this gap once.
+    const top = visible ? Math.max(0, viewport.offsetTop || 0) : 0;
+    if (rect) {
+      dialog.style.setProperty('--search-top', `${rect.bottom + 8 - top}px`);
+      dialog.style.setProperty('--search-right', `${Math.max(12, document.documentElement.clientWidth - rect.right)}px`);
+      dialog.style.setProperty('--search-width', `${Math.max(420, rect.width)}px`);
+    }
+    const wasShort = dialog.hasAttribute('data-short');
+    const height = visible ? viewport.height : innerHeight;
+    const short = height < 260;
+    const shrank = height < lastHeight;
+    lastHeight = height;
+    dialog.toggleAttribute('data-short', short);
+    if (visible) {
+      dialog.style.setProperty('--visible-height', `${viewport.height}px`);
+      dialog.style.setProperty('--visible-top', `${top}px`);
+    } else {
+      dialog.style.removeProperty('--visible-height');
+      dialog.style.removeProperty('--visible-top');
+    }
+    if (wasShort !== short) {
+      // The scrolling element changes when the keyboard leaves little room.
+      dialog.scrollTop = 0;
+      list.scrollTop = 0;
+    }
+    if ((wasShort !== short || shrank) && active > 0) revealOption(list.children[active]);
+  }
+
   function openSearch(button) {
     if (dialog.open) return;
     trigger = button;
     if (!dialog.isConnected) document.body.append(dialog);
-    const rect = button.getBoundingClientRect();
-    dialog.style.setProperty('--search-top', `${rect.bottom + 8}px`);
-    dialog.style.setProperty('--search-right', `${Math.max(12, innerWidth - rect.right)}px`);
-    dialog.style.setProperty('--search-width', `${Math.max(420, rect.width)}px`);
-    dialog.showModal();
-    input.focus();
+    try { dialog.showModal(); } catch { /* Leave the native docs search available. */ }
+    if (!dialog.open) {
+      document.querySelectorAll('.paysum-search-trigger').forEach(element => element.remove());
+      window.removeEventListener('mintlify:navigate', mountSearch);
+      dialog.remove();
+      return;
+    }
+    positionSearch();
+    window.addEventListener('resize', positionSearch);
+    window.visualViewport?.addEventListener?.('resize', positionSearch);
+    window.visualViewport?.addEventListener?.('scroll', positionSearch);
+    dialog.scrollTop = 0;
+    input.focus({ preventScroll: true });
     input.select();
     void search();
   }
 
   dialog.querySelector('.paysum-search-close').addEventListener('click', () => dialog.close());
-  input.addEventListener('input', search);
+  input.addEventListener('input', () => {
+    dialog.scrollTop = 0;
+    list.scrollTop = 0;
+    void search();
+  });
   input.addEventListener('keydown', event => {
-    if (!results.length || event.isComposing) return;
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
+    if (!results.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       select(active === -1
         ? (event.key === 'ArrowDown' ? 0 : results.length - 1)
         : (active + (event.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length);
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Enter' && !event.repeat) {
       event.preventDefault();
       navigate(results[Math.max(0, active)].href);
     }
@@ -162,8 +234,14 @@ import MiniSearch from 'minisearch';
     }
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    lastHeight = 0;
+    window.removeEventListener('resize', positionSearch);
+    window.visualViewport?.removeEventListener?.('resize', positionSearch);
+    window.visualViewport?.removeEventListener?.('scroll', positionSearch);
     revision++;
-    trigger?.focus();
+    if (document.activeElement === document.body || !trigger?.getClientRects().length && document.activeElement === trigger)
+      visibleTrigger()?.focus({ preventScroll: true });
   });
   function createSearchButton() {
     const button = document.createElement('button');

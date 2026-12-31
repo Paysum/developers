@@ -38,6 +38,18 @@ Use the `pay` element or call `elements.confirmPayment({ returnUrl })` from your
 
 ## Events
 
-Listen for `ready` before you show the form, `change` for cart and input state, `error` for failures, and `complete` for in-place payments. The `navigate` event provides `url` and `reason`; call `preventDefault()` if you handle navigation. Other events include `resize`, `focus`, `blur`, `trace` for refused branding settings, and `loaderror` for load timeouts.
+Wait for `ready` before enabling a custom pay button. If the controller is still loading, `confirmPayment()` returns a `not_ready` error without submitting a payment.
+
+Disable the button while `state.loading` is true. When `state.complete` is false, calling `confirmPayment()` can reveal missing fields or a need for full checkout. The `change` event includes the buyer's email only for trusted checkout origins.
+
+Wait for confirmation before changing the group's items or calling `destroy()`. If either interrupts a pending confirmation, the promise returns an error with code `confirmation_interrupted`. The payment may have gone through. Check the order status before starting another payment.
+
+For voucher payments, `voucher_partial` means a balance remains. For `voucher_incomplete`, ask the buyer to check the voucher field. Keep the checkout open so the buyer can follow its instructions.
+
+If the page origin is outside the store’s allowed checkout origins or the order needs a step only available in full checkout, a custom button can receive `needs_hosted_checkout`. Offer a link to the same cart in full checkout.
+
+Use the final store origin for `storeUrl`. A redirect to another domain can prevent messages from reaching the checkout. Listen for `loaderror` if a frame cannot start or has not become ready after 15 seconds. Offer a link to the same cart in full checkout when the embedded form is unavailable.
+
+Use `change` for cart and input state, `error` for failures, and `complete` for in-place payments. The `navigate` event provides `url` and `reason`. Call `preventDefault()` if you handle navigation. Other events include `resize`, `focus`, `blur` and `trace` for refused branding settings.
 
 Allow the script and your store's frame origin in your Content Security Policy. Verify payment on your server before you deliver.

@@ -1,3 +1,20 @@
+#content-area { min-width: 0; }
+#content-area :is(img[width][height], video) { height: auto; }
+#content-area :is(.card, .frame, figure, .code-block) {
+  min-width: 0;
+  max-width: 100%;
+}
+#content-area :is(h1, h2, h3, h4, p, li, dd, figcaption, :not(pre) > code) {
+  overflow-wrap: anywhere;
+}
+#content-area :is(pre, table) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+#content-area table { display: block; }
+#content-area :is(img, video, iframe) { max-width: 100%; }
+
 .nav-logo {
   height: 1.75rem;
   width: auto;
@@ -248,13 +265,14 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
   color: var(--ask-muted);
 }
 
-@media (max-width: 1023px) {
+@media not all and (min-width: 64rem) {
   #chat-assistant-sheet[role="dialog"] {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
+  #chat-assistant-sheet .chat-assistant-input { min-width: 0; font-size: 16px; }
   #chat-assistant-sheet :is(.chat-assistant-send-button, [aria-label="Add attachment"]) {
     display: grid;
     width: 44px;
@@ -273,7 +291,8 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
   overflow-x: auto;
   scrollbar-width: none;
 }
-#navbar-transition-maple > .nav-tabs > .nav-tabs-item { white-space: nowrap; }
+#navbar-transition-maple > .nav-tabs > .nav-tabs-item { flex-shrink: 0; white-space: nowrap; }
+#navbar-transition-maple > .nav-tabs :focus-visible { outline-offset: -2px; }
 
 .paysum-search-trigger {
   display: inline-flex;
@@ -290,18 +309,28 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 }
 .paysum-search-trigger:hover { background: #8882; }
 .paysum-search-trigger:focus-visible { outline: 2px solid #548bfa; outline-offset: 2px; }
-@media (max-width: 380px) {
+.paysum-search-trigger:has(+ #search-bar-entry-mobile) span { display: none; }
+@supports not selector(:has(*)) {
+  #navbar-transition-maple > .nav-tabs { min-width: 0; overflow-x: auto; }
   .paysum-search-trigger span { display: none; }
 }
 
 .paysum-search {
   position: fixed;
-  inset: var(--search-top, 4rem) var(--search-right, 12px) auto auto;
+  /* Trigger measurements may predate a rotation or a split-screen resize. */
+  --left-gap: max(12px, env(safe-area-inset-left, 0px));
+  --right-gap: max(12px, env(safe-area-inset-right, 0px));
+  --panel-right: clamp(var(--right-gap), var(--search-right, 12px), max(var(--right-gap), 100% - var(--left-gap) - 420px));
+  --page-height: 100vh;
+  --panel-height: var(--visible-height, var(--page-height));
+  --panel-gap: clamp(max(12px, env(safe-area-inset-top, 0px)), var(--search-top, 4rem), var(--panel-height) * .25);
+  --panel-top: calc(var(--visible-top, 0px) + var(--panel-gap));
+  inset: var(--panel-top) var(--panel-right) auto auto;
   margin: 0;
-  width: min(520px, calc(100vw - 24px));
-  max-height: min(60dvh, 550px);
-  padding: 8px;
+  box-sizing: border-box;
+  padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid #dcdfe4;
   border-radius: 12px;
   background: #fff;
@@ -310,11 +339,14 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 }
 .dark .paysum-search { background: #202020; color: #eee; border-color: #444; }
 .paysum-search::backdrop { background: #0002; }
+@supports (height: 100dvh) {
+  .paysum-search { --page-height: 100dvh; }
+}
 .paysum-search input {
-  position: sticky;
-  top: -8px;
+  box-sizing: border-box;
+  min-width: 0;
   width: 100%;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid #8886;
   border-radius: 7px;
   color: inherit;
@@ -322,10 +354,10 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 }
 .dark .paysum-search input { background: #202020; }
 .paysum-search-status:not(:empty) { padding: 12px; font-size: .875rem; }
-.paysum-search [role="option"] { padding: 10px 12px; border-radius: 7px; cursor: pointer; }
+.paysum-search [role="option"] { padding: 8px 10px; overflow-wrap: anywhere; border-radius: 7px; cursor: pointer; }
 .paysum-search [role="option"]:hover,
 .paysum-search [aria-selected="true"] { background: #548bfa20; }
-.paysum-search [role="option"] span { display: block; margin-top: 3px; font-size: .875rem; opacity: .85; }
+.paysum-search [role="option"] span { display: block; margin-top: 3px; font-size: .8125rem; line-height: 1.45; opacity: .85; }
 .paysum-search mark { color: inherit; background: #548bfa4d; border-radius: 2px; }
 
 #navbar-transition-maple > .paysum-search-trigger {
@@ -339,22 +371,19 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 .paysum-search[open] {
   display: flex;
   flex-direction: column;
-  width: min(var(--search-width, 420px), calc(100vw - var(--search-right, 12px) - 12px));
-  max-height: min(74dvh, calc(100dvh - var(--search-top, 4rem) - 12px));
-  overflow: hidden;
-  padding: 0;
+  max-width: none;
+  width: min(var(--search-width, 420px), 100% - var(--panel-right) - var(--left-gap));
+  --panel-limit: min(var(--panel-height) * .74, var(--panel-height) - var(--panel-gap) - max(12px, env(safe-area-inset-bottom, 0px)));
+  max-height: var(--panel-limit);
 }
 .paysum-search-field {
   display: flex;
+  flex: none;
+  min-width: 0;
   align-items: center;
   gap: 8px;
   padding: 9px;
   border-bottom: 1px solid #8884;
-}
-.paysum-search input {
-  position: static;
-  min-width: 0;
-  padding-block: 8px;
 }
 .paysum-search-close {
   flex: none;
@@ -365,15 +394,27 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
   line-height: 1;
 }
 .paysum-search-close:hover { background: #8882; }
+.paysum-search :is(input, button):focus-visible { outline: 2px solid #548bfa; outline-offset: 2px; }
+@media (forced-colors: active) {
+  .paysum-search [aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
 #paysum-search-results {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
 }
-#paysum-search-results:not(:empty) { padding: 5px; }
-.paysum-search [role="option"] { padding: 8px 10px; overflow-wrap: anywhere; }
+#paysum-search-results:not(:empty) { min-height: 3.5rem; padding: 5px; }
+/* A landscape keyboard can leave too little room for a nested results scroller. */
+.paysum-search[data-short] { scroll-padding-top: clamp(0px, var(--panel-limit) - 5rem, 4rem); }
+.paysum-search[data-short] .paysum-search-field {
+  position: sticky;
+  top: min(0px, var(--panel-limit) - 9rem);
+  z-index: 1;
+  background: inherit;
+}
+.paysum-search[data-short] #paysum-search-results { flex: none; overflow: visible; }
+.paysum-search[data-short] footer { display: none; }
 .paysum-search [role="option"] strong { font-size: .875rem; }
-.paysum-search [role="option"] span { font-size: .8125rem; line-height: 1.45; }
 .paysum-search footer {
   display: flex;
   flex-wrap: wrap;
@@ -384,10 +425,21 @@ footer a[href*="mintlify.com"][href*="utm_campaign=poweredBy"] {
 }
 .paysum-search kbd { border: 1px solid #8885; border-radius: 4px; padding: 1px 3px; }
 @media (max-width: 640px) {
-  .paysum-search[open] { inset-inline: 12px; width: auto; }
+  .paysum-search-trigger span { display: none; }
+  .paysum-search[open] { left: var(--left-gap); right: var(--right-gap); width: auto; }
 }
-@media (pointer: coarse) {
+@media (any-pointer: coarse), (max-height: 380px) {
   .paysum-search footer { display: none; }
+}
+@media (any-pointer: coarse) {
+  #navbar-transition-maple > .nav-tabs > .nav-tabs-item,
+  .paysum-search [role="option"] { min-height: 44px; }
+  .paysum-search input { min-height: 44px; font-size: 16px; }
+  .paysum-search-close, .paysum-search-trigger, #navbar-transition-maple > .paysum-search-trigger {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
 }
 
 :is(.sidebar-group, .nav-tabs-item) img[src*="/images/navigation/"] {
