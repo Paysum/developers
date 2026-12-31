@@ -1,0 +1,20 @@
+---
+title: "Connect Discord server"
+description: "Connect an active merchant bot to this store and reset join and revocation defaults. Disconnect first to switch servers."
+icon: "message-square"
+---
+
+`POST /v1/discord/connection`
+
+Requires `discord_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `guild_id` | body | `string (≤ 20)` | yes | `"775514488993321101"` |
+| `confirm` | body | `true` | yes | `true` |
+
+[List Discord server roles](/api/discord/list-discord-server-roles) · [Get Discord settings](/api/discord/get-discord-settings) · [List Discord servers](/api/discord/list-discord-servers) · [Get Discord sign in](/api/discord/get-discord-sign-in)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,15 @@
+---
+title: "Sync store wallets"
+description: "Request a chain balance refresh and read back stored balances. Pending withdrawals, recent checks or unavailable networks can leave last_checked_at unchanged."
+icon: "wallet"
+---
+
+`POST /v1/wallet-settings/sync`
+
+Requires `wallet_setup:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `5` / `1h`
+
+[List crypto receipts](/api/finance/list-crypto-receipts) · [Get wallet settings](/api/finance/get-wallet-settings)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

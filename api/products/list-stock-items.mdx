@@ -1,0 +1,22 @@
+---
+title: "List stock items"
+description: "Read unsold delivery keys and their zero-based positions. Omit variant_id for the base pool. Keep these values private."
+icon: "package"
+---
+
+`GET /v1/products/{product_id}/stock-items`
+
+Requires `stock_items:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `60` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `variant_id` | query | `string (≤ 100)` | no | — |
+| `limit` | query | `integer [1, 100]` | no | — |
+| `offset` | query | `integer [0, 1000000]` | no | — |
+
+[Get product](/api/products/get-product) · [List products](/api/products/list-products) · [Add stock items](/api/products/add-stock-items) · [Replace stock items](/api/products/replace-stock-items)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

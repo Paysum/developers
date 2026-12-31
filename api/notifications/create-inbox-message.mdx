@@ -1,0 +1,21 @@
+---
+title: "Create inbox message"
+description: "Add an informational notice to the store inbox. This does not email a customer."
+icon: "mail"
+---
+
+`POST /v1/inbox`
+
+Requires `inbox:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `20` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `title` | body | `string (≤ 255)` | yes | `"Inventory checked"` |
+| `message` | body | `string (≤ 5000)` | yes | `"The weekly inventory check is complete."` |
+| `type` | body | `info, success, warning, error` | yes | `"info"` |
+
+[Get dashboard notices](/api/notifications/get-dashboard-notices) · [Get platform status](/api/notifications/get-platform-status) · [List inbox messages](/api/notifications/list-inbox-messages)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,13 @@
+---
+title: "Get webhook signing status"
+description: "Read the signing header, rotation date and grace period for checkout and withdrawal webhooks. Never returns a secret."
+icon: "webhook"
+---
+
+`GET /v1/webhooks/signing`
+
+Requires `webhook_rotation:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

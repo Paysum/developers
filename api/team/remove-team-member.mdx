@@ -1,0 +1,20 @@
+---
+title: "Remove team member"
+description: "Remove an active member or code editor. Set pending=true to revoke a pending invitation instead."
+icon: "key"
+---
+
+`DELETE /v1/team/{member_id}`
+
+Requires `team_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `member_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `pending` | query | `boolean` | no | — |
+
+[List team access](/api/team/list-team-access)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

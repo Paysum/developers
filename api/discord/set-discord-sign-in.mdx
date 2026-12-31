@@ -1,0 +1,23 @@
+---
+title: "Set Discord sign in"
+description: "Save the application ID and write-only secret for Discord checkout. Register this store’s redirect URL in Discord before requiring sign-in."
+icon: "message-square"
+---
+
+`PUT /v1/discord/sign-in`
+
+Requires `discord_identity:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `client_id` | body | `string (≤ 20)` | yes | `"662713367874478892"` |
+| `client_secret` | body | `string (≤ 200)` | yes | `writeOnly` |
+| `confirm` | body | `true` | yes | `true` |
+
+[Get Discord sign in](/api/discord/get-discord-sign-in)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

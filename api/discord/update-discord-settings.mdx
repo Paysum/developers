@@ -1,0 +1,24 @@
+---
+title: "Update Discord settings"
+description: "Set checkout membership, invite link and revocation behavior. Configure checkout sign-in first for required membership or a purchase role. Clear the role with null and the invite with an empty string."
+icon: "message-square"
+---
+
+`PATCH /v1/discord/settings`
+
+Requires `discord_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `enabled` | body | `boolean` | no | — |
+| `join_mode` | body | `after_payment, on_link` | no | `"after_payment"` |
+| `join_requirement` | body | `optional, required, disabled` | no | `"optional"` |
+| `revocation_behavior` | body | `revoke_role_only, revoke_and_remove, do_nothing` | no | `"revoke_role_only"` |
+| `purchase_role_id` | body | `string (≤ 20), null` | no | — |
+| `purchase_invite_url` | body | `string (≤ 300)` | no | — |
+
+[List Discord server roles](/api/discord/list-discord-server-roles) · [Get Discord settings](/api/discord/get-discord-settings) · [List Discord servers](/api/discord/list-discord-servers) · [Get Discord sign in](/api/discord/get-discord-sign-in)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

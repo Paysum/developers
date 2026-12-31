@@ -1,0 +1,29 @@
+---
+title: "Import store data"
+description: "Import from Shopify, Shoppex, SellHub, SellAuth, Sell.app or Komerza into this store. Depending on the source this can import customers, credit, settings, reviews and roles. Staff require separate invitations. Order history is optional except for Shopify."
+icon: "package"
+---
+
+`POST /v1/imports`
+
+Requires `imports:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `5` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `provider` | body | `shopify, shoppex, sellhub, sellauth, sellapp, komerza` | yes | `"shopify"` |
+| `apiKey` | body | `string (≤ 8192)` | no | `writeOnly` |
+| `storeId` | body | `string (≤ 100)` | no | — |
+| `storeSlug` | body | `string (≤ 100)` | no | — |
+| `shopifyDomain` | body | `string (≤ 255)` | no | `"sample-shop.myshopify.com"` |
+| `clientId` | body | `string (≤ 2048)` | no | — |
+| `clientSecret` | body | `string (≤ 2048)` | no | `writeOnly` |
+| `includeOrders` | body | `boolean` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+
+[Get Shopify sync](/api/catalog/get-shopify-sync) · [List import sources](/api/catalog/list-import-sources)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

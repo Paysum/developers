@@ -1,0 +1,52 @@
+---
+title: "Update store settings"
+description: "Change announcements, maintenance notices, search verification and checkout options. Supply the entire maintenance notice when changing it."
+icon: "store"
+---
+
+`PATCH /v1/store/settings`
+
+Requires `store_settings:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `name` | body | `string (≤ 80)` | no | — |
+| `description` | body | `string (≤ 1000)` | no | — |
+| `category` | body | `string (≤ 100)` | no | — |
+| `onboarding_completed` | body | `boolean` | no | — |
+| `particles_count` | body | `integer [0, 1000]` | no | — |
+| `particles_speed` | body | `integer [0, 100]` | no | — |
+| `under_maintenance` | body | `boolean` | no | — |
+| `show_products_sold` | body | `boolean` | no | — |
+| `hide_sold_out_products` | body | `boolean` | no | — |
+| `hide_stock_count` | body | `boolean` | no | — |
+| `show_purchase_stats` | body | `boolean` | no | — |
+| `automatic_feedback` | body | `boolean` | no | — |
+| `purchase_alerts` | body | `boolean` | no | — |
+| `allow_vpn_checkout` | body | `boolean` | no | — |
+| `agent_access` | body | `boolean` | no | — |
+| `maintenance_notice` | body | `object` | no | — |
+| `maintenance_notice.title` | body | `string (≤ 100)` | no | — |
+| `maintenance_notice.message` | body | `string (≤ 1000)` | no | — |
+| `maintenance_notice.signature` | body | `string (≤ 100)` | no | — |
+| `maintenance_notice.url` | body | `string (≤ 2048)` | no | — |
+| `maintenance_notice.color` | body | `string (≤ 7)` | no | — |
+| `maintenance_notice.html` | body | `string (≤ 16000)` | no | — |
+| `maintenance_notice.css` | body | `string (≤ 8000)` | no | — |
+| `store_announcement` | body | `string (≤ 1000)` | no | — |
+| `announcement_icon` | body | `Bell, AlertTriangle, Info, Package, Star` | no | — |
+| `announcement_size` | body | `md, sm, lg` | no | — |
+| `announcement_color` | body | `string (≤ 7)` | no | — |
+| `announcement_position` | body | `top, bottom` | no | `"top"` |
+| `announcement_motion` | body | `none, scroll, pulse` | no | `"scroll"` |
+| `announcement_messages` | body | `string (≤ 200)[] (0–5)` | no | — |
+| `banner_social_link` | body | `string (≤ 2048)` | no | — |
+| `banner_social_icon` | body | `string (≤ 80)` | no | — |
+| `discord_link` | body | `string (≤ 500)` | no | — |
+| `google_site_verification` | body | `string (≤ 128)` | no | — |
+
+[Check store address](/api/store/check-store-address) · [Get store settings](/api/store/get-store-settings) · [Get store](/api/store/get-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

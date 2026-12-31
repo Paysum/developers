@@ -1,0 +1,20 @@
+---
+title: "Import marketing contacts"
+description: "Import consented addresses from CSV or plain text. Existing unsubscribes, complaints and bounces stay suppressed."
+icon: "mail"
+---
+
+`POST /v1/marketing/contacts/import`
+
+Requires `contact_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `20` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `consent` | body | `true` | yes | `true` |
+| `text` | body | `string (≤ 2097152)` | yes | `"email,name\nbuyer@example.com,Alex"` |
+
+[List marketing contacts](/api/marketing/list-marketing-contacts)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

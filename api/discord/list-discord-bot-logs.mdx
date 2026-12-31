@@ -1,0 +1,20 @@
+---
+title: "List Discord bot logs"
+description: "Read recent bot command names and outcomes. Arguments, responses and raw provider errors are omitted."
+icon: "message-square"
+---
+
+`GET /v1/discord/bots/{bot_id}/logs`
+
+Requires `bot_controls:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `bot_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `limit` | query | `integer [1, 500]` | no | `50` |
+
+[List Discord bot commands](/api/discord/list-discord-bot-commands) · [Get Discord bot status](/api/discord/get-discord-bot-status) · [List Discord bot settings](/api/discord/list-discord-bot-settings)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

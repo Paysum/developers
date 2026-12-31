@@ -1,0 +1,18 @@
+---
+title: "Add fraud block"
+description: "Add an email address or IP to the matching checkout block rule and enable it."
+icon: "lock"
+---
+
+`POST /v1/fraud/blocklist`
+
+Requires `fraud_checks:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `kind` | body | `email, ip` | yes | `"email"` |
+| `value` | body | `string (≤ 254)` | yes | `"buyer@example.com"` |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

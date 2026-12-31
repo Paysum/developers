@@ -1,0 +1,21 @@
+---
+title: "List review details"
+description: "Page through reviews with contact details, order references, verified purchase status and seller replies."
+icon: "message-square"
+---
+
+`GET /v1/reviews`
+
+Requires `feedback:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `limit` | query | `integer [1, 100]` | no | `20` |
+| `offset` | query | `integer [0, 1000000]` | no | `0` |
+| `product_id` | query | `UUID` | no | — |
+
+[Search product reports](/api/reviews/search-product-reports) · [Get review stats](/api/reviews/get-review-stats)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

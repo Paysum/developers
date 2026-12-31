@@ -1,0 +1,20 @@
+---
+title: "Export store data"
+description: "Download store details, products, archived orders, transaction lines and customers as JSON. Repeat with next_offset until null. Keep exports private."
+icon: "store"
+---
+
+`GET /v1/store/export`
+
+Requires `store_exports:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `60` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `limit` | query | `integer [1, 100]` | no | `50` |
+| `offset` | query | `integer [0, 1000000]` | no | `0` |
+
+[Get store](/api/store/get-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

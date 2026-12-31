@@ -1,0 +1,24 @@
+---
+title: "Delete product variant"
+description: "Remove a variant and its file and warranty overrides. Empty its inventory first and confirm the current version."
+icon: "package"
+---
+
+`DELETE /v1/products/{product_id}/variants/{variant_id}`
+
+Requires `inventory:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `variant_id` | path | `string (≤ 100)` | yes | `"pro"` |
+| `expected_updated_at` | query | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+| `confirm` | query | `true` | yes | `true` |
+
+[Get product activity](/api/products/get-product-activity) · [Get product key count](/api/products/get-product-key-count) · [Get product settings](/api/products/get-product-settings) · [Get product delivery](/api/products/get-product-delivery)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

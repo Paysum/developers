@@ -1,0 +1,21 @@
+---
+title: "Grant Discord role"
+description: "Grant one member the role mapped to a product. Use a product with exactly one mapping."
+icon: "message-square"
+---
+
+`POST /v1/discord/grants`
+
+Requires `discord_members:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `20` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | body | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `discord_user_id` | body | `string (≤ 20)` | yes | `"461825567493211701"` |
+| `confirm` | body | `true` | yes | `true` |
+
+[List Discord grants](/api/discord/list-discord-grants)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

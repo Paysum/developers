@@ -1,0 +1,72 @@
+---
+title: "Publish store layout"
+description: "Publish changed visual settings and record a snapshot. Read the current revision first. Arrays and nested objects replace prior values. A false history_saved means the live change succeeded without a backup."
+icon: "store"
+---
+
+`PATCH /v1/storefront/layout`
+
+Requires `appearance:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `30` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `store_announcement` | body | `string (≤ 1000)` | no | — |
+| `announcement_icon` | body | `Bell, AlertTriangle, Info, Package, Star` | no | — |
+| `announcement_size` | body | `md, sm, lg` | no | — |
+| `announcement_color` | body | `string (≤ 7)` | no | — |
+| `announcement_position` | body | `top, bottom` | no | — |
+| `announcement_motion` | body | `none, scroll, pulse` | no | — |
+| `announcement_messages` | body | `string (≤ 200)[] (0–5)` | no | — |
+| `name` | body | `string (≤ 80)` | no | — |
+| `description` | body | `string (≤ 1000)` | no | — |
+| `accent_color` | body | `string (≤ 7)` | no | — |
+| `accent_color_secondary` | body | `string (≤ 7)` | no | — |
+| `custom_font` | body | `string (≤ 60)` | no | — |
+| `heading_font` | body | `string (≤ 60)` | no | — |
+| `custom_fonts` | body | `object[] (0–6)` | no | — |
+| `custom_fonts[].name` | body | `string (≤ 60)` | yes | — |
+| `custom_fonts[].url` | body | `uri (≤ 2048)` | yes | — |
+| `extra_css` | body | `string (≤ 50000)` | no | — |
+| `seo_noindex` | body | `boolean` | no | — |
+| `style_options` | body | `object` | no | — |
+| `style_options.radius` | body | `integer [0, 32], null` | yes | — |
+| `style_options.button` | body | `theme, solid, outline` | yes | — |
+| `style_options.imageRatio` | body | `theme, square, portrait, landscape` | yes | — |
+| `style_options.cardShadow` | body | `theme, none, soft, strong` | yes | — |
+| `style_options.cardLift` | body | `boolean` | yes | — |
+| `meta_image` | body | `string (≤ 2048)` | no | — |
+| `font_size_scale` | body | `integer [50, 200]` | no | — |
+| `banner_image` | body | `string (≤ 2048)` | no | — |
+| `store_icon_url` | body | `string (≤ 2048)` | no | — |
+| `favicon_url` | body | `string (≤ 2048)` | no | — |
+| `background_image_url` | body | `string (≤ 2048)` | no | — |
+| `particles_enabled` | body | `boolean` | no | — |
+| `particles_type` | body | `string (≤ 80)` | no | — |
+| `particles_color` | body | `string (≤ 7)` | no | — |
+| `show_products_sold` | body | `boolean` | no | — |
+| `hide_sold_out_products` | body | `boolean` | no | — |
+| `meta_title` | body | `string (≤ 200)` | no | — |
+| `meta_description` | body | `string (≤ 500)` | no | — |
+| `logo_url` | body | `string (≤ 2048)` | no | — |
+| `background_tint_color` | body | `string (≤ 7)` | no | — |
+| `background_tint_opacity` | body | `integer [0, 100]` | no | — |
+| `discord_link` | body | `string (≤ 500)` | no | — |
+| `terms_of_service` | body | `string (≤ 50000)` | no | — |
+| `privacy_policy` | body | `string (≤ 50000)` | no | — |
+| `refund_policy` | body | `string (≤ 50000)` | no | — |
+| `hero_title` | body | `string (≤ 300)` | no | `"Winter collection"` |
+| `hero_subtitle` | body | `string (≤ 2000)` | no | — |
+| `cta_text` | body | `string (≤ 150)` | no | — |
+| `theme_config` | body | `object` | no | — |
+| `section_order` | body | `string (≤ 128)[] (0–200)` | no | — |
+| `header_enabled` | body | `boolean` | no | — |
+| `footer_enabled` | body | `boolean` | no | — |
+| `expected_updated_at` | body | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+
+[Get layout version](/api/storefront/get-layout-version) · [Get store layout](/api/storefront/get-store-layout)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

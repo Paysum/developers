@@ -1,0 +1,23 @@
+---
+title: "Rotate managed key"
+description: "Replace a child key’s secret without extending its expiry. Save the new value now. The old one stops working immediately."
+icon: "key"
+---
+
+`POST /v1/managed-keys/{key_id}/rotate`
+
+Requires `managed_keys:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `key_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `expected_updated_at` | body | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+| `confirm` | body | `true` | yes | `true` |
+
+[List managed keys](/api/team/list-managed-keys)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

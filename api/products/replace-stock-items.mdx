@@ -1,0 +1,27 @@
+---
+title: "Replace stock items"
+description: "Replace a product or variant key pool. To disable key delivery send an empty array and enabled false. Restocking can resume preorders."
+icon: "package"
+---
+
+`PUT /v1/products/{product_id}/stock-items`
+
+Requires `stock_items:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `30` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `variant_id` | body | `string (≤ 100)` | no | — |
+| `expected_updated_at` | body | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+| `allow_duplicates` | body | `boolean` | no | — |
+| `items` | body | `string (≤ 8192)[] (0–5000)` | yes | — |
+| `enabled` | body | `boolean` | yes | `true` |
+| `confirm` | body | `true` | yes | `true` |
+
+[List stock items](/api/products/list-stock-items) · [Get product](/api/products/get-product) · [List products](/api/products/list-products) · [Add stock items](/api/products/add-stock-items)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

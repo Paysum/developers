@@ -1,0 +1,19 @@
+---
+title: "Get supplier products"
+description: "Read a connected supplier’s product prices, stock and existing imports."
+icon: "users"
+---
+
+`GET /v1/resellers/suppliers/{link_id}/products`
+
+Requires `reselling:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `link_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[List reseller reviews](/api/resellers/list-reseller-reviews) · [List reseller ledger](/api/resellers/list-reseller-ledger) · [Lookup supplier](/api/resellers/lookup-supplier) · [Get reseller marketplace](/api/resellers/get-reseller-marketplace)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

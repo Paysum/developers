@@ -1,0 +1,20 @@
+---
+title: "Set team payment access"
+description: "Grant or revoke the ability to manage payment methods and receiving addresses for an active limited member."
+icon: "key"
+---
+
+`PATCH /v1/team/{member_id}/payment-methods`
+
+Requires `team_payments:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `member_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `enabled` | body | `boolean` | yes | `false` |
+
+[List team access](/api/team/list-team-access)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

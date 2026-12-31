@@ -1,0 +1,19 @@
+---
+title: "Get visitor breakdown"
+description: "View daily traffic by device, operating system, browser, country and page for the selected period."
+icon: "gauge"
+---
+
+`GET /v1/analytics/visitors`
+
+Requires `store_reports:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `30` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `range` | query | `7d, 30d, 90d` | no | `"7d"` |
+
+[Get checkout funnel](/api/analytics/get-checkout-funnel) · [Get recent visitors](/api/analytics/get-recent-visitors) · [Get dashboard totals](/api/analytics/get-dashboard-totals) · [Get store performance](/api/analytics/get-store-performance)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

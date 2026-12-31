@@ -1,0 +1,17 @@
+---
+title: "Cancel affiliate payout"
+description: "Cancel an outstanding payout request and return the commissions to pending."
+icon: "users"
+---
+
+`POST /v1/affiliates/payouts/{payout_id}/cancel`
+
+Requires `affiliate_payouts:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `30` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `payout_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

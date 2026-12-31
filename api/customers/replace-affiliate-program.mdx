@@ -1,0 +1,24 @@
+---
+title: "Replace affiliate program"
+description: "Replace the program. Choose credit for store credit or cash to settle commissions manually."
+icon: "users"
+---
+
+`PUT /v1/affiliates/program`
+
+Requires `affiliates:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `enabled` | body | `boolean` | yes | `true` |
+| `listed` | body | `boolean` | yes | `false` |
+| `category` | body | `string (≤ 60)` | yes | `"Design"` |
+| `description` | body | `string (≤ 1000)` | yes | `"Creator rewards"` |
+| `commission_percent` | body | `number [0.01, 100]` | yes | `10` |
+| `payout_mode` | body | `credit, cash` | yes | `"credit"` |
+
+[Get affiliate program](/api/customers/get-affiliate-program)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,24 @@
+---
+title: "Replace store script"
+description: "Replace an installed script’s URL, display name, image and publishable key. Omitted optional fields are cleared."
+icon: "blocks"
+---
+
+`PUT /v1/integrations/scripts/{integration_id}`
+
+Requires `store_scripts:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `integration_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `name` | body | `string (≤ 60)` | yes | `"Chat"` |
+| `src` | body | `uri (≤ 2048)` | yes | `"https://cdn.example.com/widget.js"` |
+| `image` | body | `uri (≤ 2048)` | no | — |
+| `publicKey` | body | `string (≤ 256)` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+
+[List store integrations](/api/integrations/list-store-integrations) · [Toggle store script](/api/integrations/toggle-store-script) · [Delete store script](/api/integrations/delete-store-script) · [Create store script](/api/integrations/create-store-script)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

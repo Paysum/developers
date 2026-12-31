@@ -1,0 +1,19 @@
+---
+title: "Stop Discord bot"
+description: "Stop a bot and mark it inactive."
+icon: "message-square"
+---
+
+`POST /v1/discord/bots/{bot_id}/stop`
+
+Requires `bot_controls:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `bot_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[List Discord bot commands](/api/discord/list-discord-bot-commands) · [Get Discord bot status](/api/discord/get-discord-bot-status) · [List Discord bot logs](/api/discord/list-discord-bot-logs) · [List Discord bot settings](/api/discord/list-discord-bot-settings)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

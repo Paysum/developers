@@ -1,0 +1,19 @@
+---
+title: "Test payment provider"
+description: "Verify the saved connection with its provider. A rejected credential returns ok false. No secret or provider response body is returned."
+icon: "wallet"
+---
+
+`POST /v1/payment-providers/{provider}/test`
+
+Requires `provider_setup:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `20` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `provider` | path | `stripe, square, shopify, nmi, authorizenet, mollie, moneymotion, midtrans, adyen, sumup, ziina, pandabase, payop, skinloop, ovgc, rewarble, nowpayments, heleket, cryptomus, coinbase, lavatop-rub-card, lavatop-rub-sbp, lavatop-usd-card, lavatop-usd-paypal, lavatop-usd-applepay, lavatop-usd-pix, lavatop-eur-card, lavatop-eur-paypal, lavatop-eur-applepay, lavatop-eur-pix, lavatop-eur-ideal, lavatop-eur-sepa, lavatop-eur-mbway, paddle, lemonsqueezy, whop, custom` | yes | `"mollie"` |
+
+[List payment providers](/api/finance/list-payment-providers)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

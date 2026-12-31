@@ -1,0 +1,22 @@
+---
+title: "Create review ip block"
+description: "Block reviews by IP address. Omit expires_at for a permanent block."
+icon: "message-square"
+---
+
+`POST /v1/reviews/blocks/ips`
+
+Requires `moderation:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `ip` | body | `string (≤ 45)` | yes | `"192.0.2.42"` |
+| `reason` | body | `string (≤ 200)` | yes | `"Spam"` |
+| `description` | body | `string (≤ 2000)` | no | — |
+| `expires_at` | body | `date-time` | no | — |
+
+[List review email blocks](/api/reviews/list-review-email-blocks) · [List review ip blocks](/api/reviews/list-review-ip-blocks) · [List review details](/api/reviews/list-review-details)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

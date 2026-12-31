@@ -1,0 +1,19 @@
+---
+title: "List inventory"
+description: "Read effective stock and warning thresholds for 200 products and their variants. Null stock means unlimited."
+icon: "package"
+---
+
+`GET /v1/inventory`
+
+Requires `inventory:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `offset` | query | `integer [0, 1000000]` | no | `0` |
+
+[Get product activity](/api/products/get-product-activity) · [Get product key count](/api/products/get-product-key-count) · [Get product settings](/api/products/get-product-settings) · [Get product delivery](/api/products/get-product-delivery)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

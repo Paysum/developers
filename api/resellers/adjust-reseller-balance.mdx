@@ -1,0 +1,22 @@
+---
+title: "Adjust reseller balance"
+description: "Credit or debit a reseller in the supplier currency. Use a new UUID and the last balance. Retry the identical request with the same UUID. The response gives the balance after that adjustment."
+icon: "users"
+---
+
+`PUT /v1/resellers/links/{link_id}/adjustments/{adjustment_id}`
+
+Requires `reseller_credit:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `60` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `link_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `adjustment_id` | path | `UUID` | yes | `"b46528c3-385b-458e-bda1-05a609c75f66"` |
+| `amount` | body | `number [-1000000, 1000000]` | yes | `10` |
+| `expected_balance` | body | `number [0, 9999999999.99]` | yes | `40` |
+| `note` | body | `string (≤ 300)` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

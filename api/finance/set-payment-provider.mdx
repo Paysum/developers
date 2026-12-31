@@ -1,0 +1,82 @@
+---
+title: "Set payment provider"
+description: "Verify and replace a gateway or custom Worker connection. Supply the complete credentials from the provider directory. Saving can provision a Stripe webhook. Set enabled false to keep checkout off. Only MoneyMotion accepts verify_with_checkout, which may create a test checkout."
+icon: "wallet"
+---
+
+`PUT /v1/payment-providers/{provider}`
+
+Requires `provider_setup:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `12` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `provider` | path | `stripe, square, shopify, nmi, authorizenet, mollie, moneymotion, midtrans, adyen, sumup, ziina, pandabase, payop, skinloop, ovgc, rewarble, nowpayments, heleket, cryptomus, coinbase, lavatop-rub-card, lavatop-rub-sbp, lavatop-usd-card, lavatop-usd-paypal, lavatop-usd-applepay, lavatop-usd-pix, lavatop-eur-card, lavatop-eur-paypal, lavatop-eur-applepay, lavatop-eur-pix, lavatop-eur-ideal, lavatop-eur-sepa, lavatop-eur-mbway, paddle, lemonsqueezy, whop, custom` | yes | `"mollie"` |
+| `credentials` | body | `object` | yes | — |
+| `credentials.key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.webhookSecret` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.access_token` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.location_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.signature_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.environment` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.cash_app_pay` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.shop_domain` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.client_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.client_secret` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.security_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.tokenization_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.api_login_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.transaction_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.api_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.webhook_secret` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.server_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.merchant_account` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.hmac_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.live_prefix` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.merchant_code` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.merchant_store` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.api_token` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.secret_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.public_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.api_url` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.games` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.ipn_secret` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.merchant_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.payment_key` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.api_key_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.api_key_secret` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.apiKey` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.productId` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.client_token` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.variant_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.account_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.product_id` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.display_name` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.worker_methods` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.worker_logo` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.display_detail` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.create_url` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.body_format` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.create_body` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.checkout_url_path` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.reference_path` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.status_url` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.status_path` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.paid_values` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.failed_values` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.amount_path` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.amount_format` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.currency_path` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.headers` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.signature_header` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `credentials.webhook_ref_path` | body | `string (≤ 32000)` | no | `writeOnly` |
+| `enabled` | body | `boolean` | yes | `false` |
+| `confirm` | body | `true` | yes | `true` |
+| `verify_with_checkout` | body | `boolean` | no | — |
+
+[List payment providers](/api/finance/list-payment-providers) · [Disconnect payment provider](/api/finance/disconnect-payment-provider)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

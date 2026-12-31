@@ -1,0 +1,15 @@
+---
+title: "List developer apps"
+description: "List OAuth apps registered by the owner across the account. Includes installation counts and redirect URLs. No tokens or secrets."
+icon: "users"
+---
+
+`GET /v1/owner/apps`
+
+Requires `developer_apps:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+[Create developer app](/api/account/create-developer-app)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

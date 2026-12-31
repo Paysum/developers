@@ -1,0 +1,19 @@
+---
+title: "Get layout version"
+description: "Inspect one saved layout before restoring. Find version IDs in the visual history list."
+icon: "store"
+---
+
+`GET /v1/storefront/layout/versions/{version_id}`
+
+Requires `appearance:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `version_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[Get store layout](/api/storefront/get-store-layout)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

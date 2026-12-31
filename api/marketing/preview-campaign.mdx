@@ -1,0 +1,31 @@
+---
+title: "Preview campaign"
+description: "Render a personalized campaign preview with a sample recipient. Display returned HTML in a sandbox."
+icon: "mail"
+---
+
+`POST /v1/marketing/campaigns/preview`
+
+Requires `mailing_list:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `subject` | body | `string (≤ 200)` | yes | `"New arrivals"` |
+| `preheader` | body | `string (≤ 200)` | no | — |
+| `blocks` | body | `object[] (0–40)` | yes | — |
+| `blocks[].id` | body | `string (≤ 40)` | no | — |
+| `blocks[].type` | body | `text, heading, image, button, products, coupon, divider` | yes | `"text"` |
+| `blocks[].text` | body | `string (≤ 5000)` | no | `"Our winter collection is here."` |
+| `blocks[].label` | body | `string (≤ 60)` | no | — |
+| `blocks[].url` | body | `string (≤ 2000)` | no | — |
+| `blocks[].link` | body | `string (≤ 2000)` | no | — |
+| `blocks[].alt` | body | `string (≤ 200)` | no | — |
+| `blocks[].code` | body | `string (≤ 50)` | no | — |
+| `blocks[].note` | body | `string (≤ 120)` | no | — |
+| `blocks[].product_ids` | body | `UUID[] (0–4)` | no | — |
+
+[Get campaign results](/api/marketing/get-campaign-results) · [Export marketing contacts](/api/marketing/export-marketing-contacts) · [List marketing contacts](/api/marketing/list-marketing-contacts)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

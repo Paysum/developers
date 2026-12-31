@@ -1,0 +1,19 @@
+---
+title: "Get review stats"
+description: "Read rating counts and average rating for this store or one product. Check truncated before reporting the results."
+icon: "message-square"
+---
+
+`GET /v1/reviews/stats`
+
+Requires `feedback:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | query | `UUID` | no | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+
+[Search product reports](/api/reviews/search-product-reports) · [List review details](/api/reviews/list-review-details)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

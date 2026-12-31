@@ -1,0 +1,24 @@
+---
+title: "Publish editor draft"
+description: "Publish an approved editor revision. Liquid themes use saved files. A compiled editor bundle may include JavaScript and CSS up to 3 MiB. Check storefront and history after publishing."
+icon: "palette"
+---
+
+`POST /v1/theme/editor/publish`
+
+Requires `editor_publish:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `12` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `revision` | body | `string (≤ 32)` | yes | `"1a2b3c4d5e6f708192a3b4c5d6e7f890"` |
+| `confirm` | body | `true` | yes | `true` |
+| `entry` | body | `string (≤ 500)` | no | — |
+| `bundle` | body | `object` | no | — |
+| `bundle.js` | body | `string (≤ 3145728)` | yes | — |
+| `bundle.css` | body | `string (≤ 3145728)` | no | — |
+
+[Get theme draft](/api/theme/get-theme-draft)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

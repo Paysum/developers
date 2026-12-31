@@ -1,0 +1,24 @@
+---
+title: "Quote shipping"
+description: "Calculate shipping with the checkout rules. Supply the physical subtotal before discounts and item weight in grams without packaging."
+icon: "package"
+---
+
+`GET /v1/shipping/quote`
+
+Requires `shipping_rules:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `country` | query | `string (≤ 2)` | yes | `"US"` |
+| `postcode` | query | `string (≤ 32)` | no | — |
+| `merchandise` | query | `number [0, 1000000]` | yes | `25` |
+| `units` | query | `integer [1, 1000000]` | yes | `1` |
+| `weight` | query | `integer [0, 1000000000]` | no | `400` |
+| `method` | query | `string (≤ 40)` | no | — |
+
+[Get shipping rates](/api/shipments/get-shipping-rates)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

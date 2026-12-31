@@ -1,0 +1,20 @@
+---
+title: "Test campaign"
+description: "Send a real test email to up to three addresses. The store limit is 15 tests an hour."
+icon: "mail"
+---
+
+`POST /v1/marketing/campaigns/{campaign_id}/test`
+
+Requires `campaign_delivery:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `campaign_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `to` | body | `email (≤ 254)[] (1–3)` | yes | — |
+
+[Get campaign results](/api/marketing/get-campaign-results)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

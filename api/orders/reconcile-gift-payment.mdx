@@ -1,0 +1,22 @@
+---
+title: "Reconcile gift payment"
+description: "Recheck the original provider charge or refund. A matching receipt can trigger gift card issuance or a balance adjustment."
+icon: "receipt"
+---
+
+`POST /v1/orders/{order_id}/gift-card/reconcile`
+
+Requires `gift_returns:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `30` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `order_id` | path | `string (≤ 256)` | yes | `"49baf1fd-daae-44ad-99c8-d8d11bf73e45"` |
+| `confirm` | body | `true` | yes | `true` |
+| `reference` | body | `string (≤ 256)` | no | — |
+| `paypal_refund` | body | `string (≤ 100)` | no | — |
+
+[Get order](/api/orders/get-order) · [List orders](/api/orders/list-orders)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,23 @@
+---
+title: "Set Google sign in"
+description: "Configure Google sign-in for customers. Register the redirect URL with Google first. Changing credentials invalidates pending sign-in attempts."
+icon: "users"
+---
+
+`PUT /v1/buyer-login/google`
+
+Requires `buyer_identity:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `clientId` | body | `string (≤ 255)` | yes | `"sample-client.apps.googleusercontent.com"` |
+| `clientSecret` | body | `string (≤ 512)` | yes | `writeOnly` |
+| `confirm` | body | `true` | yes | `true` |
+
+[Get Google sign in](/api/customers/get-google-sign-in) · [Disable Google sign in](/api/customers/disable-google-sign-in)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,19 @@
+---
+title: "Delete Discord bot"
+description: "Delete a stopped bot. Stop it first and disconnect its server before removing the bot."
+icon: "message-square"
+---
+
+`DELETE /v1/discord/bots/{bot_id}`
+
+Requires `bot_setup:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `bot_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[List Discord bot settings](/api/discord/list-discord-bot-settings) · [Configure Discord bot](/api/discord/configure-discord-bot) · [Create Discord bot](/api/discord/create-discord-bot)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

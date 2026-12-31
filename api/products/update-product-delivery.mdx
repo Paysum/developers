@@ -1,0 +1,42 @@
+---
+title: "Update product delivery"
+description: "Update delivery instructions, default downloads or all variant overrides. Upload private files first. Each supplied file list replaces its previous contents."
+icon: "package"
+---
+
+`PATCH /v1/products/{product_id}/delivery`
+
+Requires `inventory:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `expected_updated_at` | body | `date-time` | no | — |
+| `delivery_note` | body | `string (≤ 10000), null` | no | `"Open your library to download."` |
+| `delivery` | body | `object` | no | — |
+| `delivery.files` | body | `object[] (0–20)` | yes | — |
+| `delivery.files[].id` | body | `UUID` | yes | — |
+| `delivery.files[].name` | body | `string (≤ 200)` | yes | — |
+| `delivery.files[].size` | body | `integer [1, 524288000], null` | no | — |
+| `delivery.files[].path` | body | `string (≤ 512)` | yes | — |
+| `delivery.files[].uploaded_at` | body | `date-time, null` | no | — |
+| `delivery.download_limit` | body | `integer [1, 1000], null` | yes | — |
+| `delivery.access_days` | body | `integer [1, 3650], null` | yes | — |
+| `variant_deliveries` | body | `object[] (0–100)` | no | — |
+| `variant_deliveries[].variant_id` | body | `string (≤ 100)` | yes | — |
+| `variant_deliveries[].files` | body | `object[] (0–20)` | yes | — |
+| `variant_deliveries[].files[].id` | body | `UUID` | yes | — |
+| `variant_deliveries[].files[].name` | body | `string (≤ 200)` | yes | — |
+| `variant_deliveries[].files[].size` | body | `integer [1, 524288000], null` | no | — |
+| `variant_deliveries[].files[].path` | body | `string (≤ 512)` | yes | — |
+| `variant_deliveries[].files[].uploaded_at` | body | `date-time, null` | no | — |
+| `variant_deliveries[].download_limit` | body | `integer [1, 1000], null` | yes | — |
+| `variant_deliveries[].access_days` | body | `integer [1, 3650], null` | yes | — |
+
+[Get product activity](/api/products/get-product-activity) · [Get product key count](/api/products/get-product-key-count) · [Get product settings](/api/products/get-product-settings) · [Get product delivery](/api/products/get-product-delivery)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

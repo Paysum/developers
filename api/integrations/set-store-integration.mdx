@@ -1,0 +1,64 @@
+---
+title: "Set store integration"
+description: "Connect or replace a built-in chat, analytics or marketing integration. Use the provider directory to choose configuration fields. Saving enables the integration."
+icon: "blocks"
+---
+
+`PUT /v1/integrations/providers/{provider}`
+
+Requires `integrations_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `provider` | path | `monolith, ticketcord, tawk, intercom, google_analytics, google_tag, microsoft_clarity, meta_pixel, hotjar, trustpilot, plausible, fathom, umami, cloudflare_analytics, matomo, livechat, chatwoot, zendesk, tidio, hubspot, whatsapp_chat, telegram_chat, tiktok_pixel, google_ads, pinterest_tag, snapchat_pixel, reddit_pixel, twitter_pixel, linkedin_insight, microsoft_ads, klaviyo` | yes | `"google_analytics"` |
+| `config` | body | `object` | yes | — |
+| `config.workspace` | body | `string (≤ 4096)` | no | — |
+| `config.accent` | body | `string (≤ 4096)` | no | — |
+| `config.side` | body | `string (≤ 4096)` | no | — |
+| `config.widget_key` | body | `string (≤ 4096)` | no | — |
+| `config.widget_id` | body | `string (≤ 4096)` | no | — |
+| `config.app_id` | body | `string (≤ 4096)` | no | — |
+| `config.region` | body | `string (≤ 4096)` | no | — |
+| `config.measurement_id` | body | `string (≤ 4096)` | no | `"G-EXAMPLE123"` |
+| `config.container_id` | body | `string (≤ 4096)` | no | — |
+| `config.project_id` | body | `string (≤ 4096)` | no | — |
+| `config.pixel_id` | body | `string (≤ 4096)` | no | — |
+| `config.hotjar_site_id` | body | `string (≤ 4096)` | no | — |
+| `config.script_url` | body | `string (≤ 20000)` | no | `writeOnly` |
+| `config.contentsquare_tag` | body | `string (≤ 4096)` | no | — |
+| `config.site_id` | body | `string (≤ 4096)` | no | — |
+| `config.bcc_email` | body | `string (≤ 20000)` | no | `writeOnly` |
+| `config.widget_code` | body | `string (≤ 20000)` | no | `writeOnly` |
+| `config.business_unit_id` | body | `string (≤ 4096)` | no | — |
+| `config.template_id` | body | `string (≤ 4096)` | no | — |
+| `config.token` | body | `string (≤ 4096)` | no | — |
+| `config.style_height` | body | `string (≤ 4096)` | no | — |
+| `config.theme` | body | `string (≤ 4096)` | no | — |
+| `config.locale` | body | `string (≤ 4096)` | no | — |
+| `config.review_url` | body | `string (≤ 4096)` | no | — |
+| `config.domain` | body | `string (≤ 4096)` | no | — |
+| `config.website_id` | body | `string (≤ 4096)` | no | — |
+| `config.host` | body | `string (≤ 4096)` | no | — |
+| `config.url` | body | `string (≤ 4096)` | no | — |
+| `config.license` | body | `string (≤ 4096)` | no | — |
+| `config.website_token` | body | `string (≤ 4096)` | no | — |
+| `config.key` | body | `string (≤ 4096)` | no | — |
+| `config.public_key` | body | `string (≤ 4096)` | no | — |
+| `config.portal_id` | body | `string (≤ 4096)` | no | — |
+| `config.phone` | body | `string (≤ 4096)` | no | — |
+| `config.message` | body | `string (≤ 4096)` | no | — |
+| `config.username` | body | `string (≤ 4096)` | no | — |
+| `config.conversion_id` | body | `string (≤ 4096)` | no | — |
+| `config.conversion_label` | body | `string (≤ 4096)` | no | — |
+| `config.tag_id` | body | `string (≤ 4096)` | no | — |
+| `config.partner_id` | body | `string (≤ 4096)` | no | — |
+| `config.company_id` | body | `string (≤ 4096)` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+
+[List integration providers](/api/integrations/list-integration-providers) · [List store integrations](/api/integrations/list-store-integrations)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

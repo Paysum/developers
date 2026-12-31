@@ -1,0 +1,20 @@
+---
+title: "List owned stores"
+description: "List stores belonging to this account. Team memberships are excluded. The calling key remains bound to its original store."
+icon: "users"
+---
+
+`GET /v1/owner/stores`
+
+Requires `owner_stores:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `limit` | query | `integer [1, 100]` | no | — |
+| `offset` | query | `integer [0, 1000000]` | no | — |
+
+[Create store](/api/account/create-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

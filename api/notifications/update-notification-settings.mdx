@@ -1,0 +1,35 @@
+---
+title: "Update notification settings"
+description: "Merge event preferences. Set a Discord webhook or a Telegram bot and channel together. Send null to disconnect a destination. Credentials are write-only."
+icon: "mail"
+---
+
+`PATCH /v1/store/notifications`
+
+Requires `notifications_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `events` | body | `object[] (1–5)` | no | — |
+| `events[].event` | body | `purchase, out_of_stock, restocked, viewers_100, first_100_revenue` | yes | `"out_of_stock"` |
+| `events[].pwa` | body | `boolean` | no | — |
+| `events[].push` | body | `boolean` | no | — |
+| `events[].email` | body | `boolean` | no | `true` |
+| `events[].discord` | body | `boolean` | no | — |
+| `events[].telegram` | body | `boolean` | no | — |
+| `events[].discord_webhook` | body | `string (≤ 500), null` | no | `writeOnly` |
+| `discord_webhook` | body | `string (≤ 500), null` | no | `writeOnly` |
+| `telegram` | body | `object, null` | no | — |
+| `telegram.bot_token` | body | `string (≤ 200)` | yes | `writeOnly` |
+| `telegram.channel_id` | body | `string (≤ 64)` | yes | — |
+| `expected_updated_at` | body | `date-time, null` | no | — |
+
+[Get notification settings](/api/notifications/get-notification-settings) · [Get store](/api/store/get-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,19 @@
+---
+title: "Get crypto prices"
+description: "Read reference prices and minimums in USD, required confirmations and token networks. A price of zero means no current quote is available."
+icon: "wallet"
+---
+
+`GET /v1/payment-methods/crypto/prices`
+
+Requires `payment_setup:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `currency` | query | `string (≤ 3)` | no | `"USD"` |
+
+[Get crypto methods](/api/finance/get-crypto-methods) · [List payment providers](/api/finance/list-payment-providers) · [List payment methods](/api/finance/list-payment-methods)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

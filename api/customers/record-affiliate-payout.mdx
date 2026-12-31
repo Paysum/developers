@@ -1,0 +1,19 @@
+---
+title: "Record affiliate payout"
+description: "Record a completed external transfer with its exact amount and reference. This action never initiates a transfer."
+icon: "users"
+---
+
+`POST /v1/affiliates/payouts/{payout_id}/settle`
+
+Requires `affiliate_payouts:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `30` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `payout_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `amount` | body | `number [0.000001, 1000000]` | yes | `25` |
+| `reference` | body | `string (≤ 120)` | yes | `"transfer-42"` |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

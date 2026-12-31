@@ -1,0 +1,20 @@
+---
+title: "List managed keys"
+description: "List this parent’s child keys and the exact permissions it can delegate. Secrets are omitted."
+icon: "key"
+---
+
+`GET /v1/managed-keys`
+
+Requires `managed_keys:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `limit` | query | `integer [1, 100]` | no | — |
+| `offset` | query | `integer [0, 1000000]` | no | — |
+
+[Create managed key](/api/team/create-managed-key)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

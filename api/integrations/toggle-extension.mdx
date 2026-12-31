@@ -1,0 +1,20 @@
+---
+title: "Toggle extension"
+description: "Enable or disable an installed add-on. Enabling grants access to the events and permissions in its manifest."
+icon: "blocks"
+---
+
+`PATCH /v1/extensions/{extension_id}`
+
+Requires `extensions:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `extension_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `enabled` | body | `boolean` | yes | `true` |
+
+[List extensions](/api/integrations/list-extensions) · [Delete extension](/api/integrations/delete-extension) · [Create extension](/api/integrations/create-extension)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

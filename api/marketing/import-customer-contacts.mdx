@@ -1,0 +1,19 @@
+---
+title: "Import customer contacts"
+description: "Import paid customers. Only confirm if everyone on the list agreed to receive marketing emails."
+icon: "mail"
+---
+
+`POST /v1/marketing/contacts/customers`
+
+Requires `contact_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `6` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `consent` | body | `true` | yes | `true` |
+
+[List marketing contacts](/api/marketing/list-marketing-contacts)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

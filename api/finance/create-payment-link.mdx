@@ -1,0 +1,22 @@
+---
+title: "Create payment link"
+description: "Create a reusable payment link for an active product. Omit variant_id for the default option."
+icon: "wallet"
+---
+
+`POST /v1/payment-links`
+
+Requires `payment_links:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `120` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `label` | body | `string (≤ 80)` | yes | `"Launch sale"` |
+| `product_id` | body | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `variant_id` | body | `string (≤ 64), null` | no | — |
+| `quantity` | body | `integer [1, 99]` | yes | `1` |
+
+[List payment link products](/api/finance/list-payment-link-products) · [List payment links](/api/finance/list-payment-links)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

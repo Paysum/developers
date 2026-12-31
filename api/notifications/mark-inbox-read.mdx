@@ -1,0 +1,19 @@
+---
+title: "Mark inbox read"
+description: "Mark all unread notifications in this store as read, including archived messages. Repeating the request returns zero changes."
+icon: "mail"
+---
+
+`POST /v1/inbox/mark-read`
+
+Requires `inbox:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `confirm` | body | `true` | yes | `true` |
+
+[Get dashboard notices](/api/notifications/get-dashboard-notices) · [Get platform status](/api/notifications/get-platform-status) · [List inbox messages](/api/notifications/list-inbox-messages)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

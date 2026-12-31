@@ -1,0 +1,24 @@
+---
+title: "Remove stock item"
+description: "Remove one unsold delivery key by its zero-based index. Supply the version from the inventory list."
+icon: "package"
+---
+
+`DELETE /v1/products/{product_id}/stock-items/{index}`
+
+Requires `stock_items:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `30` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `index` | path | `integer [0, 10000000]` | yes | `0` |
+| `variant_id` | query | `string (≤ 100)` | no | — |
+| `expected_updated_at` | query | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+
+[List stock items](/api/products/list-stock-items) · [Get product](/api/products/get-product) · [List products](/api/products/list-products) · [Add stock items](/api/products/add-stock-items)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

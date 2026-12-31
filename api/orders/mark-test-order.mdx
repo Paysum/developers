@@ -1,0 +1,20 @@
+---
+title: "Mark test order"
+description: "Include or exclude an existing order from real sales reporting. Simulations stay excluded. Payment and delivery are unchanged."
+icon: "receipt"
+---
+
+`PATCH /v1/orders/{order_id}/test`
+
+Requires `order_actions:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `order_id` | path | `string (≤ 256)` | yes | `"49baf1fd-daae-44ad-99c8-d8d11bf73e45"` |
+| `is_test` | body | `boolean` | yes | `true` |
+
+[Get order](/api/orders/get-order) · [List orders](/api/orders/list-orders)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

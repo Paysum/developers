@@ -1,0 +1,19 @@
+---
+title: "Delete referral code"
+description: "Remove a referral code from this store. To pause it instead, disable the existing referral."
+icon: "users"
+---
+
+`DELETE /v1/referral-codes/{referral_id}`
+
+Requires `referral_codes:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `referral_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[Create referral code](/api/customers/create-referral-code)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

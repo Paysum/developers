@@ -1,0 +1,28 @@
+---
+title: "Set crypto settlement"
+description: "Route future crypto payments to a store wallet or a direct address. Set custodial false for direct settlement. Supply an adjustment to change pricing."
+icon: "wallet"
+---
+
+`PUT /v1/payment-methods/crypto/{currency}`
+
+Requires `settlement:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `currency` | path | `BTC, LTC, ETH, SOL, USDC, USDT, DAI, PYUSD, USDP, WBTC, LINK, UNI, AAVE, GRT, SHIB, PEPE` | yes | `"ETH"` |
+| `custodial` | body | `boolean` | yes | `false` |
+| `enabled` | body | `boolean` | yes | `false` |
+| `address` | body | `string (≤ 256)` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+| `adjustment` | body | `object` | no | — |
+| `adjustment.mode` | body | `none, discount, surcharge` | yes | — |
+| `adjustment.unit` | body | `percent, fixed` | yes | — |
+| `adjustment.value` | body | `number [0, 1000000]` | yes | — |
+| `adjustment.min` | body | `number [0, 1000000]` | yes | — |
+
+[List payment methods](/api/finance/list-payment-methods)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,23 @@
+---
+title: "List inbox messages"
+description: "Read inbox titles and full messages for this store. Filter by read, archived and pinned status."
+icon: "mail"
+---
+
+`GET /v1/inbox`
+
+Requires `inbox:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `limit` | query | `integer [1, 100]` | no | — |
+| `offset` | query | `integer [0, 1000000]` | no | — |
+| `read` | query | `boolean` | no | — |
+| `pinned` | query | `boolean` | no | — |
+| `archived` | query | `boolean` | no | `false` |
+
+[Get dashboard notices](/api/notifications/get-dashboard-notices) · [Get platform status](/api/notifications/get-platform-status) · [Create inbox message](/api/notifications/create-inbox-message)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

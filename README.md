@@ -18,9 +18,10 @@ Run `npm run build:search` when you change the search client and `npm run build:
 
 ## Refresh API previews
 
-Use both OpenAPI files from the same release. The [public reference](https://api.paysum.io/openapi.json) describes v1, including checkout, licensing, the public catalog and webhook examples. Download the [Store API registry](https://api.paysum.io/v1/openapi.json) without a key. An authenticated download only contains the operations available to that key. When the registry changes, run `node scripts/sync-store-reference.mjs /path/to/store-openapi.json` from the Web repository before exporting the public reference. Append `--check` to validate the saved snapshot. Run both documentation builds before generating translated Markdown.
+Use both OpenAPI files from the same release. The [public reference](https://api.paysum.io/openapi.json) describes v1, including checkout, licensing, the public catalog and webhook examples. Download the [Store API registry](https://api.paysum.io/v1/openapi.json) without a key. An authenticated download only contains the operations available to that key. When the registry changes, run `node scripts/sync-store-reference.mjs /path/to/store-openapi.json` from the Web repository before exporting the public reference. Append `--check` to validate the saved snapshot. Run the owner reference, directory and preview builds before generating translated Markdown. The owner reference uses `x-owner-only` and `x-store-operation`. It refreshes the generated endpoint pages, permission index and both navigation trees. Keep longer examples and dashboard workflow notes in `api/dashboard.mdx` and its Web copy. Run the owner build with a final `--check` argument to detect drift without changing files.
 
 ```sh
+npm run build:owner -- /path/to/openapi.json ../web/apps/web
 npm run build:directory -- /path/to/store-openapi.json /path/to/openapi.json ../web/apps/web/content/docs
 npm run build:previews -- /path/to/openapi.json
 node --test scripts/preview-format.test.mjs scripts/check-openapi.test.mjs

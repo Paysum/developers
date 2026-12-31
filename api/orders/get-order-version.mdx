@@ -1,0 +1,15 @@
+---
+title: "Get order version"
+description: "Compare this opaque version before refreshing an order list. It changes when transaction rows change."
+icon: "receipt"
+---
+
+`GET /v1/invoices/version`
+
+Requires `order_reports:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+[Get invoice activity](/api/orders/get-invoice-activity) · [Export Stripe tax](/api/orders/export-stripe-tax) · [Get invoice stats](/api/orders/get-invoice-stats) · [Search invoices](/api/orders/search-invoices)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

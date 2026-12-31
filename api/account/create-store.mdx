@@ -1,0 +1,24 @@
+---
+title: "Create store"
+description: "Create a store under the owner’s current plan. Choose a unique slug. The owner must issue its first key in the dashboard."
+icon: "users"
+---
+
+`POST /v1/owner/stores`
+
+Requires `owner_stores:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `5` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `name` | body | `string (≤ 150)` | yes | `"Winter shop"` |
+| `slug` | body | `string (≤ 32)` | yes | `"new-winter-shop"` |
+| `description` | body | `string (≤ 1000)` | no | — |
+| `category` | body | `string (≤ 100)` | no | — |
+| `theme` | body | `light, dark` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+
+[List owned stores](/api/account/list-owned-stores)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

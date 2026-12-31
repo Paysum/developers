@@ -1,0 +1,23 @@
+---
+title: "Change store currency"
+description: "Convert catalog prices, variants, bundle and coupon amounts, customer balances and payment adjustments in one transaction. Copy from, to, rate and updated_at from a new quote. Existing orders and gift cards retain their currencies. Pause sales while repricing and verify the current currency before retrying."
+icon: "store"
+---
+
+`PUT /v1/store/currency`
+
+Requires `store_currency:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `5` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `from` | body | `USD, EUR, GBP, CAD, AUD, JPY, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON, BGN, NZD, MXN, BRL, AED, INR, QAR, SAR, KWD, BHD, OMR` | yes | `"USD"` |
+| `to` | body | `USD, EUR, GBP, CAD, AUD, JPY, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON, BGN, NZD, MXN, BRL, AED, INR, QAR, SAR, KWD, BHD, OMR` | yes | `"EUR"` |
+| `rate` | body | `number [1e-9, 1000000000]` | yes | `0.94` |
+| `updated_at` | body | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+| `confirm` | body | `true` | yes | `true` |
+
+[Quote store currency](/api/store/quote-store-currency) · [List store currencies](/api/store/list-store-currencies) · [Get store](/api/store/get-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

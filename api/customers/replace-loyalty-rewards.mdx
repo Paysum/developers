@@ -1,0 +1,25 @@
+---
+title: "Replace loyalty rewards"
+description: "Set order thresholds. Supply a discount percentage or a private file ID and name for the corresponding reward. Set a threshold to null to disable it."
+icon: "users"
+---
+
+`PUT /v1/loyalty`
+
+Requires `loyalty:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `discount_orders` | body | `integer [1, 100000], null` | yes | `5` |
+| `percent_off` | body | `number [0.01, 100], null` | no | `10` |
+| `product_orders` | body | `integer [1, 100000], null` | yes | `null` |
+| `product_name` | body | `string (≤ 100), null` | no | — |
+| `product_file` | body | `object, null` | no | — |
+| `product_file.id` | body | `UUID` | yes | — |
+| `product_file.name` | body | `string (≤ 200)` | yes | — |
+
+[Get loyalty rewards](/api/customers/get-loyalty-rewards)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

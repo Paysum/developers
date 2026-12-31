@@ -1,0 +1,19 @@
+---
+title: "Withdraw reseller listing"
+description: "Remove a released product from the reseller marketplace."
+icon: "users"
+---
+
+`DELETE /v1/resellers/marketplace/{product_id}`
+
+Requires `marketplace:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+
+[Get reseller marketplace](/api/resellers/get-reseller-marketplace) · [Submit reseller listing](/api/resellers/submit-reseller-listing)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

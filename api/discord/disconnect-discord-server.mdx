@@ -1,0 +1,15 @@
+---
+title: "Disconnect Discord server"
+description: "Remove the Discord connection and its product role mappings together. Saved bot and checkout credentials are kept."
+icon: "message-square"
+---
+
+`DELETE /v1/discord/connection`
+
+Requires `discord_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+[List Discord server roles](/api/discord/list-discord-server-roles) · [Get Discord settings](/api/discord/get-discord-settings) · [List Discord servers](/api/discord/list-discord-servers) · [Get Discord sign in](/api/discord/get-discord-sign-in)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

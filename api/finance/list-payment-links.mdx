@@ -1,0 +1,21 @@
+---
+title: "List payment links"
+description: "List 25 links per page with storefront URLs, availability, opens and paid orders. Pages start at one."
+icon: "wallet"
+---
+
+`GET /v1/payment-links`
+
+Requires `payment_links:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `page` | query | `integer [1, 100000]` | no | `1` |
+| `q` | query | `string (≤ 100)` | no | — |
+| `state` | query | `all, active, disabled, unavailable` | no | `"active"` |
+
+[List payment link products](/api/finance/list-payment-link-products) · [Create payment link](/api/finance/create-payment-link)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

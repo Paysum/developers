@@ -1,0 +1,71 @@
+---
+title: "Create Discord bot"
+description: "Connect your bot after inviting it to the server in Discord. The token is write-only. Defaults to the calling key’s ID unless another active owner key for this store is supplied."
+icon: "message-square"
+---
+
+`POST /v1/discord/bots`
+
+Requires `bot_setup:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `bot_token` | body | `string (≤ 256)` | yes | `writeOnly` |
+| `guild_id` | body | `string (≤ 20)` | yes | `"775514488993321101"` |
+| `api_key_id` | body | `UUID` | no | — |
+| `customer_role_id` | body | `string (≤ 20), null` | no | — |
+| `customer_role_name` | body | `string (≤ 100), null` | no | — |
+| `custom_roles` | body | `object[] (0–100)` | no | — |
+| `custom_roles[].id` | body | `string (≤ 20)` | yes | — |
+| `custom_roles[].name` | body | `string (≤ 100)` | yes | — |
+| `settings` | body | `object` | no | — |
+| `settings.auto_role` | body | `boolean` | no | — |
+| `settings.auto_redeem` | body | `boolean` | no | — |
+| `settings.dm_on_purchase` | body | `boolean` | no | — |
+| `settings.require_verification` | body | `boolean` | no | — |
+| `commands_config` | body | `object` | no | — |
+| `commands_config.my-spending` | body | `boolean` | no | — |
+| `commands_config.receipt` | body | `boolean` | no | — |
+| `commands_config.claim-invoice` | body | `boolean` | no | — |
+| `commands_config.purchases` | body | `boolean` | no | — |
+| `commands_config.order-status` | body | `boolean` | no | — |
+| `commands_config.verify` | body | `boolean` | no | — |
+| `commands_config.support` | body | `boolean` | no | — |
+| `commands_config.new-products` | body | `boolean` | no | — |
+| `commands_config.category` | body | `boolean` | no | — |
+| `commands_config.categories` | body | `boolean` | no | — |
+| `commands_config.store-info` | body | `boolean` | no | — |
+| `commands_config.products` | body | `boolean` | no | — |
+| `commands_config.find-product` | body | `boolean` | no | — |
+| `commands_config.product` | body | `boolean` | no | — |
+| `commands_config.stock` | body | `boolean` | no | — |
+| `commands_config.help` | body | `boolean` | no | — |
+| `commands_config.sold-out` | body | `boolean` | no | — |
+| `commands_config.low-stock` | body | `boolean` | no | — |
+| `commands_config.average-order` | body | `boolean` | no | — |
+| `commands_config.daily-sales` | body | `boolean` | no | — |
+| `commands_config.order-summary` | body | `boolean` | no | — |
+| `commands_config.refunds` | body | `boolean` | no | — |
+| `commands_config.pending-orders` | body | `boolean` | no | — |
+| `commands_config.invoice` | body | `boolean` | no | — |
+| `commands_config.lookup` | body | `boolean` | no | — |
+| `commands_config.recent-orders` | body | `boolean` | no | — |
+| `commands_config.sales` | body | `boolean` | no | — |
+| `commands_config.revenue` | body | `boolean` | no | — |
+| `commands_config.top-products` | body | `boolean` | no | — |
+| `commands_config.payment-methods` | body | `boolean` | no | — |
+| `commands_config.events-status` | body | `boolean` | no | — |
+| `commands_config.events-off` | body | `boolean` | no | — |
+| `commands_config.events` | body | `boolean` | no | — |
+| `commands_config.setup` | body | `boolean` | no | — |
+| `commands_config.refund` | body | `boolean` | no | — |
+| `commands_config.redeem` | body | `boolean` | no | — |
+| `confirm` | body | `true` | yes | `true` |
+
+[List Discord bot settings](/api/discord/list-discord-bot-settings)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

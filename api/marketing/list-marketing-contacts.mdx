@@ -1,0 +1,21 @@
+---
+title: "List marketing contacts"
+description: "List up to 100 marketing contacts per page. Search by email or name. The bounced filter includes complaints."
+icon: "mail"
+---
+
+`GET /v1/marketing/contacts`
+
+Requires `mailing_list:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `q` | query | `string (≤ 100)` | no | — |
+| `offset` | query | `integer [0, 1000000]` | no | — |
+| `status` | query | `all, subscribed, pending, unsubscribed, bounced, complained` | no | `"subscribed"` |
+
+[Get campaign results](/api/marketing/get-campaign-results) · [Export marketing contacts](/api/marketing/export-marketing-contacts)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

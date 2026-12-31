@@ -1,0 +1,19 @@
+---
+title: "Save draft to library"
+description: "Save a copy of the complete Liquid draft in the theme library."
+icon: "palette"
+---
+
+`POST /v1/theme/library/from-draft`
+
+Requires `theme_library:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `name` | body | `string (≤ 120)` | yes | `"Winter collection"` |
+
+[List theme reviews](/api/theme/list-theme-reviews) · [Preview saved theme](/api/theme/preview-saved-theme) · [Export saved theme](/api/theme/export-saved-theme) · [Get theme marketplace](/api/theme/get-theme-marketplace)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

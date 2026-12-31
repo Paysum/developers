@@ -1,0 +1,22 @@
+---
+title: "Replace store redirects"
+description: "Replace up to 200 storefront redirects using the current version. Use direct local paths. An empty array clears the list."
+icon: "store"
+---
+
+`PUT /v1/store/redirects`
+
+Requires `discovery:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `rows` | body | `object[] (0–200)` | yes | — |
+| `rows[].from` | body | `string (≤ 255)` | yes | `"/old"` |
+| `rows[].to` | body | `string (≤ 255)` | yes | `"/new"` |
+| `version` | body | `integer [0, 2147483646]` | yes | `0` |
+
+[Get store redirects](/api/storefront/get-store-redirects) · [Scan store SEO](/api/storefront/scan-store-seo) · [Get store](/api/store/get-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

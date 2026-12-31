@@ -43,7 +43,7 @@ for (const [path, methods] of Object.entries(store.paths)) {
 let shared = 0
 for (const [path, methods] of Object.entries(reference.paths)) {
   for (const [method, page] of Object.entries(methods)) {
-    const name = page['x-mcp-tool']
+    const name = page['x-mcp-tool'] ?? page['x-store-operation']
     if (!name) continue
     shared++
     const operation = store.paths[path]?.[method]
@@ -54,6 +54,14 @@ for (const [path, methods] of Object.entries(reference.paths)) {
     assert.ok(page.responses[status], name + ' must document ' + status)
     assert.ok(missing.delete(name), 'Duplicate or unknown Store API operation ' + name)
     entries.get(name).href = new URL(page.externalDocs.url).pathname
+    assert.equal(page['x-owner-only'], operation['x-owner-only'], name)
+    // The MCP catalog has no authority to expose owner-only REST grants.
+    if (operation['x-owner-only']) {
+      assert.equal(page['x-mcp-tool'], undefined)
+      assert.equal(page['x-store-operation'], name)
+      entries.delete(name)
+    }
+    assert.deepEqual(page.requestBody?.content?.['multipart/form-data'], operation.requestBody?.content?.['multipart/form-data'], name)
     assert.deepEqual(constraints(page.parameters), constraints(operation.parameters), name)
     assert.deepEqual(constraints(media(page.requestBody)?.schema), constraints(media(operation.requestBody)?.schema), name)
     assert.deepEqual(media(page.responses[status]).schema, media(operation.responses[status]).schema, name)
@@ -77,6 +85,8 @@ const lines = [
   '---',
   '',
   '[Store API specification](https://api.paysum.io/v1/openapi.json) · [Authentication](/authentication) · [MCP tools](/mcp/tools)',
+  '',
+  '[Dashboard actions in v1](/api/dashboard) maps the dashboard to API calls. Owner permissions require an explicit grant on a first-party key.',
   '',
   'The Store API specification lists every scoped store operation. Send your bearer key with the request to see only the operations it allows.',
   '',
@@ -124,7 +134,8 @@ for (const [path, methods] of Object.entries(reference.paths)) {
     const page = await read(href.slice(1) + '.mdx')
     assert.ok(page.split('\n').includes(endpoint), href)
     const title = JSON.parse(page.match(/^title: (.*)$/m)[1])
-    const label = operation['x-required-permission'] === 'store:delete' ? 'Delete a store'
+    const label = operation['x-owner-only'] ? 'Owner permissions · ' + operation.tags[0]
+      : operation['x-required-permission'] === 'store:delete' ? 'Delete a store'
       : path.startsWith('/native-licenses') ? 'Native Licensing'
       : path.startsWith('/catalog') ? 'Public catalog' : 'Payments API'
     if (!sections.has(label)) sections.set(label, [])

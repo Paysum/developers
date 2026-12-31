@@ -1,0 +1,19 @@
+---
+title: "Delete marketing contact"
+description: "Remove a pending or subscribed contact. Use unsubscribe to preserve an opt-out."
+icon: "mail"
+---
+
+`DELETE /v1/marketing/contacts/{contact_id}`
+
+Requires `contact_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `contact_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[List marketing contacts](/api/marketing/list-marketing-contacts)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

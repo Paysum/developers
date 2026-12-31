@@ -1,0 +1,23 @@
+---
+title: "Replace checkout support"
+description: "Set the help button label, HTTPS destination and two hex colors. Send null to hide the button."
+icon: "store"
+---
+
+`PUT /v1/store/checkout-support`
+
+Requires `offers:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `support` | body | `object, null` | yes | — |
+| `support.label` | body | `string (≤ 60)` | yes | `"Contact support"` |
+| `support.url` | body | `uri (≤ 2048)` | yes | `"https://example.com/guide"` |
+| `support.background` | body | `string (≤ 7)` | yes | `"#202020"` |
+| `support.foreground` | body | `string (≤ 7)` | yes | `"#ffffff"` |
+
+[Get post purchase offer](/api/storefront/get-post-purchase-offer) · [Get checkout support](/api/storefront/get-checkout-support) · [Get store](/api/store/get-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

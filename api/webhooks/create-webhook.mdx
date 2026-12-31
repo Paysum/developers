@@ -1,0 +1,20 @@
+---
+title: "Create webhook"
+description: "Subscribe a public HTTPS receiver to store events. Replace the sample URL. The signing secret stays in the dashboard."
+icon: "webhook"
+---
+
+`POST /v1/webhooks`
+
+Requires `endpoints:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `url` | body | `uri (≤ 2048)` | yes | `"https://hooks.your-shop.example/events"` |
+| `events` | body | `order.completed, order.created, order.refunded, order.shipped, product.created, customer.created, review.created, store.visited, checkout.session.completed, checkout.session.cancelled, checkout.session.expired, payment.failed, payment.refunded, subscription.started, subscription.renewed, subscription.failed, subscription.ended[] (1–17)` | yes | — |
+
+[List webhook attempts](/api/webhooks/list-webhook-attempts)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

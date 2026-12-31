@@ -1,0 +1,23 @@
+---
+title: "Delete developer app"
+description: "Delete the owner’s OAuth app and revoke every store installation. To remove just one installation use DELETE /app-connections/{app_id}."
+icon: "users"
+---
+
+`DELETE /v1/owner/apps/{app_id}`
+
+Requires `developer_app_removal:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `5` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `app_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `expected_updated_at` | query | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+| `confirm` | query | `true` | yes | `true` |
+
+[List developer apps](/api/account/list-developer-apps) · [Update developer app](/api/account/update-developer-app) · [Create developer app](/api/account/create-developer-app)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

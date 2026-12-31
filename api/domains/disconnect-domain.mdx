@@ -1,0 +1,19 @@
+---
+title: "Disconnect domain"
+description: "Unlink a domain from this store. Remove or update the records at your DNS provider separately."
+icon: "code2"
+---
+
+`DELETE /v1/domains/{domain_id}`
+
+Requires `domain_admin:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `10` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `domain_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+
+[Get domain setup](/api/domains/get-domain-setup) · [Connect domain](/api/domains/connect-domain)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

@@ -1,0 +1,26 @@
+---
+title: "Commit theme draft"
+description: "Save changed and deleted paths atomically. Use a new upload UUID. Split large edits across at most 64 parts of 2 MiB each, numbered from zero, with the same upload and revision. Send the last part last."
+icon: "palette"
+---
+
+`PUT /v1/theme/editor/files`
+
+Requires `editor:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `revision` | body | `string (≤ 32)` | yes | `"1a2b3c4d5e6f708192a3b4c5d6e7f890"` |
+| `upload` | body | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `index` | body | `integer [0, 63]` | yes | `0` |
+| `total` | body | `integer [1, 64]` | yes | `1` |
+| `files` | body | `object[] (0–300)` | yes | — |
+| `files[].path` | body | `string (≤ 500)` | yes | `"sections/welcome.liquid"` |
+| `files[].content` | body | `string (≤ 524288)` | yes | `"<h1>Welcome</h1>"` |
+| `deleted` | body | `string (≤ 500)[] (0–300)` | yes | — |
+
+[Get theme version source](/api/theme/get-theme-version-source) · [Get theme draft](/api/theme/get-theme-draft) · [Export current theme](/api/theme/export-current-theme)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

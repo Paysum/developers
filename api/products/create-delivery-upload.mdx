@@ -1,0 +1,18 @@
+---
+title: "Create delivery upload"
+description: "Reserve a private product file up to 500 MiB. PUT the bytes to upload_url without a Paysum key, then attach file to a product after upload succeeds."
+icon: "package"
+---
+
+`POST /v1/media/delivery-files`
+
+Requires `media:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h` · `60` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `name` | body | `string (≤ 200)` | yes | `"sample.txt"` |
+| `size` | body | `integer [1, 524288000]` | yes | `1024` |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

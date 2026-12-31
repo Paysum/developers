@@ -1,0 +1,15 @@
+---
+title: "List store currencies"
+description: "List supported currencies and rates per US dollar. Fallback rates are for display only. Use a current quote for a change."
+icon: "store"
+---
+
+`GET /v1/store/currencies`
+
+Requires `store_currency:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+[Quote store currency](/api/store/quote-store-currency) · [Get store](/api/store/get-store)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

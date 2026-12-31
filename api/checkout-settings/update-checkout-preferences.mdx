@@ -1,0 +1,85 @@
+---
+title: "Update checkout preferences"
+description: "Change hosted checkout preferences using the current updated_at. Colors merge by field. Questions and confirmation block order replace the entire list. An empty question product applies to all products. Agreements must be required."
+icon: "credit-card"
+---
+
+`PATCH /v1/checkout-settings/preferences`
+
+Requires `checkout_preferences:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `cashbackBadge` | body | `boolean` | no | — |
+| `switchable` | body | `boolean` | no | `true` |
+| `combined` | body | `boolean` | no | — |
+| `network` | body | `boolean` | no | — |
+| `images` | body | `boolean` | no | — |
+| `mobile` | body | `boolean` | no | — |
+| `phone` | body | `boolean` | no | — |
+| `backdrop` | body | `boolean` | no | — |
+| `support` | body | `boolean` | no | — |
+| `email` | body | `boolean` | no | — |
+| `chime` | body | `boolean` | no | — |
+| `social` | body | `boolean` | no | — |
+| `affiliate` | body | `boolean` | no | — |
+| `billing` | body | `boolean` | no | — |
+| `terms` | body | `boolean` | no | — |
+| `prechecked` | body | `boolean` | no | — |
+| `immediate` | body | `boolean` | no | — |
+| `withdrawal` | body | `boolean` | no | — |
+| `regional` | body | `boolean` | no | — |
+| `invoice` | body | `boolean` | no | — |
+| `overlay` | body | `boolean` | no | — |
+| `inherit` | body | `boolean` | no | — |
+| `cashbackPercent` | body | `number [0, 100]` | no | — |
+| `questions` | body | `object[] (0–8)` | no | — |
+| `questions[].id` | body | `string (≤ 64)` | yes | `"license"` |
+| `questions[].kind` | body | `agreement, text, link, confirmation` | yes | `"agreement"` |
+| `questions[].label` | body | `string (≤ 160)` | yes | `"I accept the license terms."` |
+| `questions[].hint` | body | `string (≤ 500)` | yes | `""` |
+| `questions[].required` | body | `boolean` | yes | `true` |
+| `questions[].product` | body | `string (≤ 100)` | yes | `""` |
+| `scheme` | body | `system, light, dark` | no | `"system"` |
+| `spacing` | body | `Regular, Tight, Open` | no | — |
+| `size` | body | `Regular, Small, Large` | no | — |
+| `borders` | body | `Regular, Fine, Bold` | no | — |
+| `coupon` | body | `Visible, Folded, Hidden` | no | — |
+| `help` | body | `Custom, Store, Inbox, Hidden` | no | — |
+| `radius` | body | `integer [0, 24]` | no | — |
+| `thanks` | body | `string (≤ 500)` | no | — |
+| `css` | body | `string (≤ 4000)` | no | — |
+| `order` | body | `keys, files, note, thanks[] (4–4)` | no | — |
+| `light` | body | `object` | no | — |
+| `light.layout` | body | `standard, ledger, invoice, paper, signal` | no | — |
+| `light.style` | body | `default` | no | — |
+| `light.buttonTexture` | body | `solid, sheen, dots` | no | — |
+| `light.background` | body | `string (≤ 7)` | no | — |
+| `light.summaryBackground` | body | `string (≤ 7)` | no | — |
+| `light.text` | body | `string (≤ 7)` | no | — |
+| `light.mutedText` | body | `string (≤ 7)` | no | — |
+| `light.input` | body | `string (≤ 7)` | no | — |
+| `light.inset` | body | `string (≤ 7)` | no | — |
+| `light.buttonColor` | body | `string (≤ 7)` | no | — |
+| `light.buttonText` | body | `string (≤ 7)` | no | — |
+| `dark` | body | `object` | no | — |
+| `dark.layout` | body | `standard, ledger, invoice, paper, signal` | no | — |
+| `dark.style` | body | `default` | no | — |
+| `dark.buttonTexture` | body | `solid, sheen, dots` | no | — |
+| `dark.background` | body | `string (≤ 7)` | no | — |
+| `dark.summaryBackground` | body | `string (≤ 7)` | no | — |
+| `dark.text` | body | `string (≤ 7)` | no | — |
+| `dark.mutedText` | body | `string (≤ 7)` | no | — |
+| `dark.input` | body | `string (≤ 7)` | no | — |
+| `dark.inset` | body | `string (≤ 7)` | no | — |
+| `dark.buttonColor` | body | `string (≤ 7)` | no | — |
+| `dark.buttonText` | body | `string (≤ 7)` | no | — |
+| `expected_updated_at` | body | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+
+[Get checkout preferences](/api/checkout-settings/get-checkout-preferences)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)
