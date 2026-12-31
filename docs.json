@@ -337,6 +337,7 @@
             "group": "Introduction",
             "pages": [
               "api",
+              "api/operations",
               "api/migration",
               "api/errors",
               "api/rate-limits"
@@ -347,11 +348,11 @@
             "pages": [
               "api/store/get-store",
               "api/products/list-products",
+              "api/products/public-catalog",
               "api/products/get-product",
               "api/products/create-product",
               "api/products/update-product",
               "api/products/delete-product",
-              "api/products/list-categories",
               "api/orders/list-orders",
               "api/orders/get-order",
               "api/orders/create-order-event",
@@ -369,6 +370,32 @@
               "api/theme/preview",
               "api/theme/publish",
               "api/theme/list-versions"
+            ]
+          },
+          {
+            "group": "Product groups",
+            "pages": [
+              "api/groups/list-groups",
+              "api/groups/get-group",
+              "api/groups/create-group",
+              "api/groups/update-group",
+              "api/groups/delete-group",
+              "api/groups/list-group-products",
+              "api/groups/replace-group-products",
+              "api/groups/add-group-product",
+              "api/groups/remove-group-product"
+            ]
+          },
+          {
+            "group": "Categories",
+            "pages": [
+              "api/products/list-categories",
+              "api/categories/get-category",
+              "api/categories/create-category",
+              "api/categories/update-category",
+              "api/categories/delete-category",
+              "api/categories/list-category-products",
+              "api/categories/replace-category-products"
             ]
           },
           {

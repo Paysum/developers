@@ -19,13 +19,17 @@ All API users must migrate to v1 before February 1, 2027. Legacy API URLs will s
 Manage the store a key belongs to. Each resource has its own permissions. Most operations are also available through the [Store MCP](/mcp/overview).
 
 <CardGroup cols={2}>
-  <Card title="Products" href="https://docs.paysum.io/api/products/list-products" icon="package">Catalog, prices, stock and categories.</Card>
+  <Card title="Products" href="https://docs.paysum.io/api/products/list-products" icon="package">Catalog, prices and stock.</Card>
+  <Card title="Product groups" href="https://docs.paysum.io/api/groups/list-groups" icon="layers">Group products and manage visibility.</Card>
+  <Card title="Categories" href="https://docs.paysum.io/api/products/list-categories" icon="tags">Organize products by category.</Card>
   <Card title="Orders" href="https://docs.paysum.io/api/orders/list-orders" icon="receipt">Paid orders with line items and deliveries.</Card>
   <Card title="Customers" href="https://docs.paysum.io/api/customers/list-customers" icon="users">Buyers, spend and order counts.</Card>
   <Card title="Coupons" href="https://docs.paysum.io/api/coupons/list-coupons" icon="ticket">Create and schedule discount codes.</Card>
   <Card title="Theme" href="https://docs.paysum.io/api/theme/list-files" icon="palette">Edit theme code, preview and publish.</Card>
   <Card title="Store" href="https://docs.paysum.io/api/store/get-store" icon="store">Name, address, currency and the key’s scopes.</Card>
 </CardGroup>
+
+[Public catalog](/api/products/public-catalog) · Read public products and optionally include visible groups without an API key.
 
 ## Delete a store
 
@@ -53,6 +57,15 @@ Take payments in your own product and move money out of the store.
 ## OpenAPI specification
 
 [Download the OpenAPI 3.1 specification](https://api.paysum.io/openapi.json) to import the supported endpoints into your API client. It includes request parameters, permission requirements, and response examples from this reference.
+
+[Store API directory](/api/operations) · [Store API specification](https://api.paysum.io/v1/openapi.json)
+
+The Store API specification lists every scoped store operation. Send your bearer key with the request to see only the operations it allows.
+
+```bash
+curl --fail-with-body 'https://api.paysum.io/v1/openapi.json' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
 
 <Note title="Public API and dashboard endpoints">
   A store API key can only call the endpoints documented here. Requests the dashboard makes in your browser are internal and are not available to keys.

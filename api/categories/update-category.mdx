@@ -1,0 +1,119 @@
+---
+title: "Update category"
+description: "Rename, show, hide or edit a category."
+icon: "tags"
+---
+
+`PATCH /v1/categories/{category_id}`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PATCH 'https://api.paysum.io/v1/categories/9c1e2d3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "sort_order": 2
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/categories/9c1e2d3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f", {
+  method: "PATCH",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "sort_order": 2
+  })
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "category": {
+    "id": "9c1e2d3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f",
+    "name": "Software",
+    "slug": "software",
+    "description": null,
+    "image_url": null,
+    "parent_id": null,
+    "sort_order": 2,
+    "is_visible": true,
+    "is_unlisted": false
+  }
+}
+```
+
+```json 400
+{
+  "error": "invalid_request",
+  "message": "Invalid category name"
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have categories:write permission. Create a new key with this permission."
+}
+```
+
+```json 404
+{
+  "error": "not_found",
+  "message": "Category not found"
+}
+```
+
+```json 409
+{
+  "error": "error",
+  "message": "A record with this value already exists"
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 1260
+}
+```
+
+</ResponseExample>
+
+Rename, show, hide or edit a category.
+
+Requires `categories:write`.
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `category_id` | path | `UUID` | yes | Category ID. |
+| `name` | body | `string` | no | Category name. |
+| `slug` | body | `string` | no | Lowercase letters, digits and hyphens. |
+| `description` | body | `string` | no | Category description. |
+| `image_url` | body | `string, null` | no | An HTTPS image URL or null. |
+| `sort_order` | body | `integer` | no | Lower numbers appear first. |
+| `is_visible` | body | `boolean` | no | List the category on the storefront. |
+| `is_unlisted` | body | `boolean` | no | Hide from lists and allow direct links. |
+
+[Get category](/api/categories/get-category) · [List category products](/api/categories/list-category-products) · [Replace category products](/api/categories/replace-category-products)

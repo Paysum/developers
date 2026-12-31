@@ -102,7 +102,7 @@ console.log(response.status, data)
 ```json 403
 {
   "error": "permission_denied",
-  "message": "API key does not have products:write permission. Create a new key with this permission."
+  "message": "API key does not have products:create permission. Create a new key with this permission."
 }
 ```
 
@@ -110,7 +110,7 @@ console.log(response.status, data)
 
 Creates a product in the key’s store. It appears on the storefront right away unless `is_active` is false, and fires the `product.created` webhook.
 
-Permission: `products:write`
+Requires `products:create` or `products:write`.
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |

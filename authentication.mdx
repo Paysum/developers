@@ -23,6 +23,13 @@ Each key carries a list of permissions. Grant only what an integration needs. Wh
 | `store:read` | [Store details](https://docs.paysum.io/api/store/get-store) |
 | `products:read` | [Read products and categories](https://docs.paysum.io/api/products/list-products) |
 | `products:write` | [Create, update and delete products](https://docs.paysum.io/api/products/create-product) |
+| `products:create` | [Create product](/api/products/create-product) |
+| `coupons:create` | [Create coupon](/api/coupons/create-coupon) |
+| `groups:read` | [List groups](/api/groups/list-groups) · [List group products](/api/groups/list-group-products) |
+| `groups:write` | [Create group](/api/groups/create-group) · [Update group](/api/groups/update-group) · [Delete group](/api/groups/delete-group) · [Replace group products](/api/groups/replace-group-products) |
+| `categories:read` | [List categories](/api/products/list-categories) · [List category products](/api/categories/list-category-products) |
+| `categories:write` | [Create category](/api/categories/create-category) · [Update category](/api/categories/update-category) · [Replace category products](/api/categories/replace-category-products) |
+| `categories:delete` | [Delete category](/api/categories/delete-category) |
 | `orders:read` | [Orders and deliveries](https://docs.paysum.io/api/orders/list-orders) |
 | `customers:read` | [Customers](https://docs.paysum.io/api/customers/list-customers) |
 | `coupons:read` | [Read coupons](https://docs.paysum.io/api/coupons/list-coupons) |
@@ -34,6 +41,15 @@ Each key carries a list of permissions. Grant only what an integration needs. Wh
 | `customer_balance_api` | [Customer balance](https://docs.paysum.io/api/customer-balance/list-customers) |
 | `store:delete` | [Delete one store](/api#delete-a-store) with an emailed confirmation code. Only the owner can select **Delete Stores** when creating the key. |
 | `all` | Full store access. Excludes store deletion and separately granted account permissions. |
+
+Existing catalog permissions include the matching group permissions.
+
+| Permission | Unlocks |
+| --- | --- |
+| `catalog:read` | `groups:read` |
+| `catalog:write` | `groups:write`, `groups:read` |
+
+[Store API directory](/api/operations) · [Store API specification](https://api.paysum.io/v1/openapi.json)
 
 ## Key lifecycle
 

@@ -1,0 +1,96 @@
+---
+title: "Get group"
+description: "Read a group and all its product IDs, including inactive products."
+icon: "layers"
+---
+
+`GET /v1/groups/{group_id}`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/groups/c61e0dba-d006-4ca6-933c-11455e4677a4' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/groups/c61e0dba-d006-4ca6-933c-11455e4677a4", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "group": {
+    "id": "c61e0dba-d006-4ca6-933c-11455e4677a4",
+    "name": "Game keys",
+    "slug": "game-keys",
+    "description": null,
+    "color": "#3B82F6",
+    "sort_order": 0,
+    "is_active": false,
+    "is_unlisted": true,
+    "visibility": "unlisted",
+    "product_count": 1,
+    "created_at": "2026-03-04T18:20:00.000Z",
+    "updated_at": "2026-03-04T18:20:00.000Z",
+    "product_ids": [
+      "448a2454-5f8e-4fc2-8e88-80bb8014a27e"
+    ]
+  }
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have groups:read permission. Create a new key with this permission."
+}
+```
+
+```json 404
+{
+  "error": "not_found",
+  "message": "Group not found"
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 1260
+}
+```
+
+</ResponseExample>
+
+Read a group and all its product IDs, including inactive products.
+
+Requires `groups:read`.
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `group_id` | path | `UUID` | yes | Group ID. |
+
+[Update group](/api/groups/update-group) · [Add product to group](/api/groups/add-group-product) · [Remove product from group](/api/groups/remove-group-product) · [Replace group products](/api/groups/replace-group-products)

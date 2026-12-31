@@ -14,11 +14,59 @@ test('merchant input stays in a quoted cURL argument and never changes the origi
   assert.throws(() => request(op,{...input,body:null}))
 })
 
+test('the group creation editor only adds a user-supplied retry key', () => {
+  const body = { name: 'New arrivals' }
+  const sample = { headers: { 'Idempotency-Key': '' }, body }
+  const op = { method: 'POST', path: '/v1/groups', auth: true, sample }
+  assert.doesNotMatch(request(op, sample), /Idempotency-Key/)
+  const withKey = value => ({ headers: { 'Idempotency-Key': value }, body })
+  assert.match(request(op, withKey('groups.import-42')), /-H 'Idempotency-Key: groups.import-42'/)
+  for (const bad of [false, null, 5, 'x'.repeat(129), 'two words', 'a\nb']) {
+    assert.throws(() => request(op, withKey(bad)))
+  }
+  assert.throws(() => request(op, { headers: { Authorization: 'other' }, body }))
+  assert.throws(() => request({ ...op, sample: { body } }, withKey('key')))
+})
+
 test('embed examples escape content and validate product and store identifiers', () => {
   const data = {store:'demo',product:'example',label:'<Offer> & more'}
   assert.ok(markup(data).includes('&lt;Offer&gt; &amp; more'))
   assert.ok(markup({...data,bundle:'bundle-1'}).includes('data-bundle="bundle-1"'))
   assert.throws(() => markup({...data,store:'invalid store'}))
+})
+
+test('group requests keep both UUIDs in the path and an empty replacement stays explicit', () => {
+  const member = { method: 'PUT', path: '/v1/groups/{group_id}/products/{product_id}', auth: true, sample: {} }
+  const group_id = 'c61e0dba-d006-4ca6-933c-11455e4677a4'
+  const product_id = '448a2454-5f8e-4fc2-8e88-80bb8014a27e'
+  assert.equal(requestUrl(member, { path: { group_id, product_id } }),
+    'https://api.paysum.io/v1/groups/' + group_id + '/products/' + product_id)
+  assert.throws(() => requestUrl(member, { path: { group_id } }))
+  const body = { product_ids: [] }
+  const replace = { ...member, path: '/v1/groups/{group_id}/products', sample: { body } }
+  assert.match(request(replace, { path: { group_id }, body }), /"product_ids": \[\]/)
+  assert.throws(() => request(replace, { path: { group_id } }))
+})
+
+test('every group mutation and lookup is discoverable in the Store API directory', () => {
+  const root = new URL('../api/', import.meta.url)
+  const directory = readFileSync(new URL('operations.mdx', root), 'utf8')
+  const tools = readFileSync(new URL('../mcp/tools.mdx', root), 'utf8')
+  const files = readdirSync(new URL('groups/', root)).filter(name => name.endsWith('.mdx'))
+  assert.equal(files.length, 9)
+  for (const [file, filter] of [['groups/list-groups.mdx', 'product_id='], ['products/list-products.mdx', 'group_id=']]) {
+    const md = readFileSync(new URL(file, root), 'utf8')
+    assert.ok(!md.split('</RequestExample>')[0].includes(filter), file)
+  }
+  for (const name of files) {
+    const href = '/api/groups/' + name.slice(0, -4)
+    const md = readFileSync(new URL('groups/' + name, root), 'utf8')
+    const operation = md.match(/^`((?:GET|DELETE|PUT|POST|PATCH) \/v1\/groups[^`]*)`$/m)?.[1]
+    assert.ok(operation, name)
+    const permission = operation.startsWith('GET ') ? 'groups:read' : 'groups:write'
+    assert.ok(directory.includes('[`' + operation + '`](' + href + ') | `' + permission + '`'), name)
+    assert.ok(tools.includes('](' + href + ') | `' + permission + '`'), name)
+  }
 })
 
 test('published endpoint pages have native copyable requests and JSON status examples', () => {
@@ -34,7 +82,12 @@ test('published endpoint pages have native copyable requests and JSON status exa
     assert.ok(!requests.includes('/v1/v1/'),file)
     assert.match(requests,/```bash cURL\ncurl -X /,file)
     assert.match(requests,/```javascript JavaScript\nconst response = await fetch\(/,file)
-    assert.equal(requests.includes('Authorization'),!file.startsWith('native-licensing/'),file)
+    const catalog = file === 'products/public-catalog.mdx'
+    assert.equal(requests.includes('Authorization'), !catalog && !file.startsWith('native-licensing/'),file)
+    if (catalog) {
+      assert.match(requests, /\/v1\/catalog\/demo-store\?include=groups/)
+      assert.doesNotMatch(requests, /PAYSUM_API_KEY|license_key/)
+    }
     const responses = md.match(/<ResponseExample>([\s\S]+?)<\/ResponseExample>/)?.[1]
     assert.match(responses,/```json 2\d\d\n/,file)
     assert.match(responses,/```json 4\d\d\n/,file)

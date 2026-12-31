@@ -25,10 +25,18 @@ for (const [suffix, methods] of Object.entries(spec.paths)) {
     const method = verb.toUpperCase()
     const sample = {}
     for (const p of operation.parameters || []) {
+      if (p.in === 'header' && p.name === 'Idempotency-Key') {
+        // Let the reader supply a unique key. A fixed example could replay
+        // an earlier creation when the snippet is copied a second time.
+        sample.headers = { 'Idempotency-Key': '' }
+        continue
+      }
       if (!['query','path'].includes(p.in)) continue
       // Show a usable subset of optional filters. Some represent ranges,
       // not literal parameter names (e.g. created_at[gte]).
-      const value = p.example ?? ids[p.name] ?? ({
+      // Do not constrain a list to a sample ID or require a second grant
+      // just because a matching resource has a detail example.
+      const value = p.example ?? (p.in === 'path' || p.required ? ids[p.name] : undefined) ?? ({
         limit:10, offset:0, active:true, content:true, status:'completed', path:'assets/locales/fr.json',
       })[p.name]
       if (value === undefined && !p.required) continue
@@ -85,7 +93,7 @@ for (const file of await readdir('api',{recursive:true})) {
   const operation = md.match(/^`((?:GET|POST|DELETE|PUT|PATCH) [^\s`]+)`/m)?.[1] ||
     (path==='/api/theme/port' && 'POST /v1/theme/port')
   if (!operation) {
-    assert.ok(['/api/errors','/api/rate-limits','/api/migration'].includes(path),path)
+    assert.ok(['/api/errors','/api/rate-limits','/api/migration','/api/operations'].includes(path),path)
     continue
   }
   assert.ok(operations[operation],operation)

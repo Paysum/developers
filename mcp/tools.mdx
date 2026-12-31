@@ -44,24 +44,40 @@ Connect a store with `analytics:read` and ask “Graph paid sales for the last s
 | --- | --- | --- |
 | `create_addon` | `catalog:write` | Create a store addon. Confirm live changes first. |
 | `create_bundle` | `catalog:write` | Create a store bundle. Confirm live changes first. Supplying products replaces all bundle items. |
-| `create_product_group` | `catalog:write` | Create a store group. Confirm live changes first. |
 | `delete_addon` | `catalog:write` | Delete a store addon. Confirm live changes first. |
 | `delete_bundle` | `catalog:write` | Delete a store bundle. Confirm live changes first. |
-| `delete_product_group` | `catalog:write` | Delete a store group. Confirm live changes first. |
+| `get_addon` | `catalog:read` | Get one add-on by ID. |
+| `get_bundle` | `catalog:read` | Get one bundle by ID. |
 | `list_addons` | `catalog:read` | List addons for this store. Use id for a single record. |
 | `list_bundles` | `catalog:read` | List bundles for this store. Use id for a single record. |
-| `list_product_groups` | `catalog:read` | List product-groups for this store. Use id for a single record. |
 | `update_addon` | `catalog:write` | Update a store addon. Confirm live changes first. |
 | `update_bundle` | `catalog:write` | Update a store bundle. Confirm live changes first. Supplying products replaces all bundle items. |
-| `update_product_group` | `catalog:write` | Update a store group. Confirm live changes first. |
+
+## Product groups
+
+| Tool | Permission | Purpose |
+| --- | --- | --- |
+| [`list_product_groups`](/api/groups/list-groups) | `groups:read` | List product groups in display order with the number of assigned products. |
+| [`get_product_group`](/api/groups/get-group) | `groups:read` | Read a group and all its product IDs, including inactive products. |
+| [`create_product_group`](/api/groups/create-group) | `groups:write` | Create a group and optionally assign products in one request. |
+| [`update_product_group`](/api/groups/update-group) | `groups:write` | Change selected fields. Omit product_ids to keep the current assignments. |
+| [`delete_product_group`](/api/groups/delete-group) | `groups:write` | Delete the group and its links. Products and other groups remain. |
+| [`list_group_products`](/api/groups/list-group-products) | `groups:read` | List assigned product IDs in UUID order, including inactive products. |
+| [`replace_group_products`](/api/groups/replace-group-products) | `groups:write` | Replace every product assignment in this group. An empty array clears the group. |
+| [`add_group_product`](/api/groups/add-group-product) | `groups:write` | Link one product without changing other assignments. Repeating the request is safe. |
+| [`remove_group_product`](/api/groups/remove-group-product) | `groups:write` | Unlink one product. The product and its other groups remain. |
 
 ## Categories
 
 | Tool | Permission | Purpose |
 | --- | --- | --- |
-| `create_category` | `categories:write` | Create a category for this store. |
-| [`list_categories`](/api/products/list-categories) | `categories:read` | List product categories in display order. |
-| `update_category` | `categories:write` | Rename, show, hide or edit a category. |
+| [`list_categories`](/api/products/list-categories) | `categories:read` | Lists product categories in display order. |
+| [`get_category`](/api/categories/get-category) | `categories:read` | Read one category and its storefront visibility. |
+| [`create_category`](/api/categories/create-category) | `categories:write` | Create a category for this store. |
+| [`update_category`](/api/categories/update-category) | `categories:write` | Rename, show, hide or edit a category. |
+| [`delete_category`](/api/categories/delete-category) | `categories:delete` | Delete the category and its assignments. Products and child categories remain. |
+| [`list_category_products`](/api/categories/list-category-products) | `categories:read` | List product IDs explicitly assigned to this category in UUID order. |
+| [`replace_category_products`](/api/categories/replace-category-products) | `categories:write` | Replace every product assignment in this category. An empty array clears the category. |
 
 ## Checkout settings
 
@@ -82,6 +98,9 @@ Connect a store with `analytics:read` and ask “Graph paid sales for the last s
 | `delete_blog_post` | `content:write` | Delete a store post. Confirm live changes first. |
 | `delete_page` | `content:write` | Delete a store page. Confirm live changes first. |
 | `delete_popup` | `content:write` | Delete a store popup. Confirm live changes first. |
+| `get_blog_post` | `content:read` | Get one blog post by ID. |
+| `get_page` | `content:read` | Get one page by ID. |
+| `get_popup` | `content:read` | Get one popup by ID. |
 | `list_blog_posts` | `content:read` | List blog-posts for this store. Use id for a single record. |
 | `list_pages` | `content:read` | List custom-pages for this store. Use id for a single record. |
 | `list_popups` | `content:read` | List store-popups for this store. Use id for a single record. |
@@ -267,7 +286,7 @@ Connect a store with `analytics:read` and ask “Graph paid sales for the last s
 | [`delete_product`](/api/products/delete-product) | `products:write` | Permanently delete a product. |
 | [`get_product`](/api/products/get-product) | `products:read` | Get one product by ID. Delivery keys are never returned, only key_count. |
 | `get_product_links` | `products:read` | Get a signed storefront link and a shareable checkout link. Choose a variant ID if applicable. Does not create a charge. |
-| [`list_products`](/api/products/list-products) | `products:read` | List products, newest first. Filter by search text, category or active state. |
+| [`list_products`](/api/products/list-products) | `products:read` | List products, newest first. Filter by search text, category, group ID or active state. |
 | [`update_product`](/api/products/update-product) | `products:write` | Update a product. Only the fields you send change. |
 
 ## Reports

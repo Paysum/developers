@@ -39,7 +39,8 @@ console.log(response.status, data)
       "image_url": null,
       "parent_id": null,
       "sort_order": 0,
-      "is_visible": true
+      "is_visible": true,
+      "is_unlisted": false
     }
   ]
 }
@@ -52,8 +53,25 @@ console.log(response.status, data)
 }
 ```
 
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have categories:read permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 1260
+}
+```
+
 </ResponseExample>
 
 Lists product categories in display order.
 
-Permission: `products:read`
+Requires `categories:read`.
+
+[Get category](/api/categories/get-category) · [Create category](/api/categories/create-category) · [List category products](/api/categories/list-category-products)

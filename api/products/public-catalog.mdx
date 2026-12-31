@@ -1,0 +1,98 @@
+---
+title: "Public catalog"
+description: "Read public products and optionally include visible groups without an API key."
+icon: "package"
+---
+
+`GET /v1/catalog/{store_slug}`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/catalog/demo-store?include=groups'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/catalog/demo-store?include=groups", {
+  method: "GET"
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "store": {
+    "id": "98cb4ab4-3851-4f25-918d-24147255bb81",
+    "name": "Demo store",
+    "slug": "demo-store",
+    "currency_code": "USD",
+    "canonical_origin": "https://demo-store.mypaysum.io",
+    "products": [
+      {
+        "id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
+        "title": "Lifetime license",
+        "price": 19.99,
+        "variants": []
+      }
+    ],
+    "groups": [
+      {
+        "id": "c61e0dba-d006-4ca6-933c-11455e4677a4",
+        "name": "Game keys",
+        "slug": "game-keys",
+        "description": null,
+        "color": "#3B82F6",
+        "product_ids": [
+          "448a2454-5f8e-4fc2-8e88-80bb8014a27e"
+        ]
+      }
+    ]
+  }
+}
+```
+
+```json 400
+{
+  "error": "Use include=groups"
+}
+```
+
+```json 404
+{
+  "error": "Store not found"
+}
+```
+
+</ResponseExample>
+
+Read public products and optionally include visible groups without an API key.
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `store_slug` | path | `string` | yes | Store slug. |
+| `include` | query | `groups` | no | Include visible groups in display order. |
+
+Each group links only to products in this catalog. Private and unlisted groups are excluded.
+
+```ts
+import { createStorefrontClient } from '@paysum_io/storefront'
+
+const client = createStorefrontClient()
+const store = await client.getCatalog('demo-store', { includeGroups: true })
+for (const group of store.groups ?? []) {
+  const ids = new Set(group.product_ids)
+  const products = store.products.filter(product => ids.has(product.id))
+  console.log(group.name, products.length)
+}
+```
+
+[List groups](/api/groups/list-groups) · [List products](/api/products/list-products)

@@ -17,6 +17,15 @@ export function request(op, input) {
   const url = requestUrl(op, input)
   const args = ['curl -X '+op.method+' '+quote(url)]
   if (op.auth) args.push("-H 'Authorization: Bearer YOUR_STORE_API_KEY'")
+  if (input.headers !== undefined) {
+    if (!plain(input.headers) || !op.sample.headers ||
+        Object.keys(input.headers).some(name => name !== 'Idempotency-Key')) throw Error()
+    const key = input.headers['Idempotency-Key']
+    if (key !== undefined && key !== '') {
+      if (typeof key !== 'string' || !/^[a-zA-Z0-9_.:-]{1,128}$/.test(key)) throw Error()
+      args.push('-H '+quote('Idempotency-Key: '+key))
+    }
+  }
   if (op.sample.body) {
     if (!plain(input.body)) throw Error()
     args.push("-H 'Content-Type: application/json'", '--data '+quote(json(input.body).replaceAll('\n', '\n  ')))

@@ -1,0 +1,101 @@
+---
+title: "Replace category products"
+description: "Replace every product assignment in this category. An empty array clears the category."
+icon: "tags"
+---
+
+`PUT /v1/categories/{category_id}/products`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PUT 'https://api.paysum.io/v1/categories/9c1e2d3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f/products' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "product_ids": [
+      "448a2454-5f8e-4fc2-8e88-80bb8014a27e"
+    ]
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/categories/9c1e2d3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f/products", {
+  method: "PUT",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "product_ids": [
+      "448a2454-5f8e-4fc2-8e88-80bb8014a27e"
+    ]
+  })
+})
+const data = await response.json()
+console.log(response.status, data)
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "category_id": "9c1e2d3f-4a5b-4c6d-8e7f-0a1b2c3d4e5f",
+  "count": 1
+}
+```
+
+```json 400
+{
+  "error": "invalid_request",
+  "message": "Choose up to 500 distinct products from this store"
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have categories:write permission. Create a new key with this permission."
+}
+```
+
+```json 404
+{
+  "error": "not_found",
+  "message": "Category not found"
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 1260
+}
+```
+
+</ResponseExample>
+
+Replace every product assignment in this category. An empty array clears the category.
+
+Requires `categories:write`.
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `category_id` | path | `UUID` | yes | Category ID. |
+| `product_ids` | body | `UUID[]` | yes | Up to 500 unique product IDs from this store. An empty array clears all assignments. |
+
+[Get category](/api/categories/get-category) · [List category products](/api/categories/list-category-products) · [Update category](/api/categories/update-category)
