@@ -6,9 +6,11 @@ icon: "wallet"
 
 `POST /v1/customer-balance/customers/add-balance`
 
-Choose a unique `Idempotency-Key` before each adjustment. Set `PAYSUM_ADJUSTMENT_ID` for the examples below or enter a key in the request editor. Use 1 to 128 ASCII letters, digits, periods, underscores, colons or hyphens. To retry a lost response, use the same API key, operation key and request body. A replay returns the current balance with `Idempotency-Replayed: true`. Changing the adjustment while reusing its key returns HTTP 409.
+Choose a unique Idempotency-Key for each adjustment and save it. Set PAYSUM_ADJUSTMENT_ID for the examples or enter the key in the editor.
 
-Each request without a key counts as a new adjustment. Check the transaction history before retrying a request that had no key.
+Retry with the same API key, Idempotency-Key and request body. A replay returns the current balance with Idempotency-Replayed set to true. A different body with the same key returns HTTP 409.
+
+Each request without a key counts as a new adjustment. Check the transaction history before retrying.
 
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
@@ -119,7 +121,7 @@ Permission: `customer_balance_api`
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| `Idempotency-Key` | header | string | no | Keep the same key and payload when retrying one adjustment. |
+| `Idempotency-Key` | `header` | string | no | `^[a-zA-Z0-9_.:-]{1,128}$` |
 | `email` | body | string | yes | Customer email address. |
 | `amount` | body | number | yes | Positive amount to add. |
 | `reason` | body | string | no | Shown in the customer’s transaction history. |
