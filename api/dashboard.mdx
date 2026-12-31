@@ -1,0 +1,173 @@
+---
+title: "Dashboard actions in v1"
+description: "Find the API calls behind dashboard tasks and learn which steps need a signed-in owner."
+icon: "list"
+---
+
+Find your dashboard page in the table below. Each link opens a reference with the required permission, requests in cURL, JavaScript and Python, and JSON responses.
+
+[Store API directory](/api/operations)
+
+## Choose a key
+
+[API keys](https://dashboard.paysum.io/api-keys)
+
+Search by the permission shown on the endpoint. Choose only the grants you need. A write permission includes the matching read permission.
+
+An owner permission must be selected individually. Only the current owner can grant it to a first-party key. Full access, OAuth and MCP exclude these grants. Account-wide permissions can affect several stores. Keep keys on the server.
+
+[Authentication](/authentication) · [Work with product groups](/api/group-quickstart) · [OpenAPI specification](https://api.paysum.io/openapi.json)
+
+## Check the key
+
+Download the Store API specification with your key to see what it can do. Without a key the same URL returns every Store API operation.
+
+```bash
+curl --fail-with-body --silent --show-error \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  'https://api.paysum.io/v1/openapi.json' |
+  jq -r '.paths | to_entries[] | .key as $path | .value | to_entries[] |
+    [(.key | ascii_upcase), $path, .value["x-required-permission"]] | @tsv'
+```
+
+Use the OpenAPI extensions to distinguish REST actions from MCP tools.
+
+- `x-owner-only` · Only a first-party key from the current store owner can call this operation.
+- `x-store-operation` · The stable name of the owner action.
+- `x-mcp-tool` · The name of the corresponding tool when the operation also supports MCP.
+
+## Change one variant price
+
+Use a test store and an existing variant. Read the product version, change only that option, then check the saved price. A conflict means another write won. Read again before deciding whether to retry.
+
+[List product variants](/api/products/list-product-variants) → [Update product variant](/api/products/update-product-variant) · `inventory:write`
+
+```javascript
+// Node 24
+const { PAYSUM_API_KEY, PAYSUM_PRODUCT_ID, PAYSUM_VARIANT_ID } = process.env
+if (!PAYSUM_API_KEY || !PAYSUM_PRODUCT_ID || !PAYSUM_VARIANT_ID) throw Error("Set the key and both IDs")
+const url = "https://api.paysum.io/v1/products/" + encodeURIComponent(PAYSUM_PRODUCT_ID) + "/variants"
+const headers = { Authorization: "Bearer " + PAYSUM_API_KEY }
+async function request(path, options = {}) {
+  const response = await fetch(path, { headers, ...options })
+  if (!response.ok) throw Error("Paysum HTTP " + response.status)
+  return response.json()
+}
+const before = await request(url)
+const pick = data => data.variants.find(v => v.id === PAYSUM_VARIANT_ID)
+if (!pick(before)) throw Error("Unknown variant")
+await request(url + "/" + encodeURIComponent(PAYSUM_VARIANT_ID), {
+  method: "PATCH",
+  headers: { ...headers, "Content-Type": "application/json" },
+  body: JSON.stringify({ price: 39, expected_updated_at: before.updated_at })
+})
+const saved = pick(await request(url))
+if (saved?.price !== 39) throw Error("Price changed")
+console.log(saved.id, saved.price)
+```
+
+## Handle sensitive changes
+
+- [List inventory](/api/products/list-inventory) · Read counts without exposing inventory. Grant access to unsold items only when needed. Keep them out of logs. `stock_items:read`
+- [List managed keys](/api/team/list-managed-keys) → [Create managed key](/api/team/create-managed-key) · The parent must explicitly hold every permission requested for a child key. Save the new key when it appears. The example uses `groups:read`.
+- For a timeout during an import, payment, delivery or campaign, check the saved state before retrying. An unknown outcome can still mean the change took effect.
+- For large changes, try a separate test store first. The examples use fictional IDs. Replace them with values from the same store.
+
+## Dashboard paths
+
+| Dashboard | Operations |
+| --- | --- |
+| `/` | [Get dashboard totals](/api/analytics/get-dashboard-totals) · [Get store performance](/api/analytics/get-store-performance) · [Get dashboard notices](/api/notifications/get-dashboard-notices) · [Get platform status](/api/notifications/get-platform-status) |
+| `/account` | [Update owner display name](/api/account/update-owner-display-name) · [List owned stores](/api/account/list-owned-stores) · [Create store](/api/account/create-store) · [List import history](/api/account/list-import-history) |
+| `/addons` | [List add-ons](/api/catalog/list-addons) · [Create add-on](/api/catalog/create-addon) · [Update add-on](/api/catalog/update-addon) · [Delete add-on](/api/catalog/delete-addon) |
+| `/alerts` | [Get notification settings](/api/notifications/get-notification-settings) · [Update notification settings](/api/notifications/update-notification-settings) · [Test notification](/api/notifications/test-notification) |
+| `/analytics` | [Chart sales](/api/analytics/chart-sales) · [Get checkout funnel](/api/analytics/get-checkout-funnel) · [Get recent visitors](/api/analytics/get-recent-visitors) · [Get visitor breakdown](/api/analytics/get-visitor-breakdown) · [List visit recordings](/api/analytics/list-visit-recordings) |
+| `/api-keys` | [List access grants](/api/team/list-access-grants) · [Disable access grant](/api/team/disable-access-grant) · [Create managed key](/api/team/create-managed-key) · [Rotate managed key](/api/team/rotate-managed-key) · [Delete managed key](/api/team/delete-managed-key) |
+| `/audit-logs` | [Search audit events](/api/team/search-audit-events) · [Get team activity stats](/api/team/get-team-activity-stats) |
+| `/automations` | [List automations](/api/workflows/list-automations) · [Create automation](/api/workflows/create-automation) · [Replace disabled automation](/api/workflows/replace-disabled-automation) · [Delete automation](/api/workflows/delete-automation) |
+| `/automations/runs` | [List automation runs](/api/workflows/list-automation-runs) · [Get automation run](/api/workflows/get-automation-run) |
+| `/automations/templates` | [List automation templates](/api/workflows/list-automation-templates) |
+| `/blog` | [List blog posts](/api/content/list-blog-posts) · [Create blog post](/api/content/create-blog-post) · [Update blog post](/api/content/update-blog-post) · [Delete blog post](/api/content/delete-blog-post) |
+| `/builder` | [Get store layout](/api/storefront/get-store-layout) · [Publish store layout](/api/storefront/publish-store-layout) · [Get layout version](/api/storefront/get-layout-version) · [Restore store layout](/api/storefront/restore-store-layout) |
+| `/bundles` | [List bundles](/api/catalog/list-bundles) · [Create bundle](/api/catalog/create-bundle) · [Update bundle](/api/catalog/update-bundle) · [Delete bundle](/api/catalog/delete-bundle) |
+| `/categories` | [List categories](/api/products/list-categories) · [Create category](/api/categories/create-category) · [Add product to category](/api/categories/add-category-product) · [Replace category products](/api/categories/replace-category-products) |
+| `/checkout-elements` | [Get checkout preferences](/api/checkout-settings/get-checkout-preferences) · [Update checkout preferences](/api/checkout-settings/update-checkout-preferences) · [Replace checkout support](/api/storefront/replace-checkout-support) · [Replace post purchase offer](/api/storefront/replace-post-purchase-offer) |
+| `/code-editor-permissions` | [List editor access](/api/team/list-editor-access) · [Invite theme editor](/api/team/invite-theme-editor) · [Restrict editor access](/api/team/restrict-editor-access) |
+| `/coupons` | [List coupons](/api/coupons/list-coupons) · [Create coupon](/api/coupons/create-coupon) · [Update coupon](/api/coupons/update-coupon) · [Delete coupon](/api/coupons/delete-coupon) |
+| `/custom-domain` | [Connect domain](/api/domains/connect-domain) · [Get domain setup](/api/domains/get-domain-setup) · [Refresh domain status](/api/domains/refresh-domain-status) · [Disconnect domain](/api/domains/disconnect-domain) |
+| `/custom-pages` | [List pages](/api/content/list-pages) · [Create page](/api/content/create-page) · [Update page](/api/content/update-page) · [Delete page](/api/content/delete-page) |
+| `/customers` | [Search buyers](/api/customers/search-buyers) · [Get buyer history](/api/customers/get-buyer-history) · [List balance activity](/api/customers/list-balance-activity) · [List customers](/api/customers/list-customers) · [Get customer](/api/customers/get-customer) · [Update customer VIP](/api/customers/update-customer-vip) · [Add balance](/api/customer-balance/add-balance) · [Deduct balance](/api/customer-balance/deduct-balance) |
+| `/customization` | [Get visual style](/api/storefront/get-visual-style) · [Update visual style](/api/storefront/update-visual-style) · [Create store link](/api/storefront/create-store-link) · [Upload store media](/api/products/upload-store-media) |
+| `/discord-bots` | [Create Discord bot](/api/discord/create-discord-bot) · [Configure Discord bot](/api/discord/configure-discord-bot) · [Get Discord bot status](/api/discord/get-discord-bot-status) · [Restart Discord bot](/api/discord/restart-discord-bot) · [List Discord bot logs](/api/discord/list-discord-bot-logs) |
+| `/discord/integration` | [Connect Discord server](/api/discord/connect-discord-server) · [Set Discord sign in](/api/discord/set-discord-sign-in) · [Replace Discord mappings](/api/discord/replace-discord-mappings) · [Grant Discord role](/api/discord/grant-discord-role) · [Revoke Discord role](/api/discord/revoke-discord-role) |
+| `/domain` | [Check store address](/api/store/check-store-address) · [Rename store address](/api/store/rename-store-address) · [Get store redirects](/api/storefront/get-store-redirects) · [Replace store redirects](/api/storefront/replace-store-redirects) |
+| `/email` | [Create campaign](/api/marketing/create-campaign) · [Preview campaign](/api/marketing/preview-campaign) · [Test campaign](/api/marketing/test-campaign) · [Send campaign](/api/marketing/send-campaign) · [Cancel campaign](/api/marketing/cancel-campaign) |
+| `/email-editor` | [Get order emails](/api/checkout-settings/get-order-emails) · [Update order emails](/api/checkout-settings/update-order-emails) · [Preview delivery email](/api/notifications/preview-delivery-email) · [Test order email](/api/notifications/test-order-email) |
+| `/email/audience` | [List marketing contacts](/api/marketing/list-marketing-contacts) · [Import customer contacts](/api/marketing/import-customer-contacts) · [Import marketing contacts](/api/marketing/import-marketing-contacts) · [Export marketing contacts](/api/marketing/export-marketing-contacts) |
+| `/email/recovery` | [Get marketing settings](/api/marketing/get-marketing-settings) · [Update marketing settings](/api/marketing/update-marketing-settings) · [List cart recoveries](/api/marketing/list-cart-recoveries) · [Get cart recovery](/api/marketing/get-cart-recovery) |
+| `/email/settings` | [Get marketing settings](/api/marketing/get-marketing-settings) · [Update marketing settings](/api/marketing/update-marketing-settings) |
+| `/external-services` | [List integration providers](/api/integrations/list-integration-providers) · [Set store integration](/api/integrations/set-store-integration) · [Create store script](/api/integrations/create-store-script) · [Toggle store script](/api/integrations/toggle-store-script) |
+| `/feedback-management` | [Create review dispute](/api/reviews/create-review-dispute) · [Resolve review dispute](/api/reviews/resolve-review-dispute) · [Create review email block](/api/reviews/create-review-email-block) · [Create review ip block](/api/reviews/create-review-ip-block) · [Update review reward](/api/reviews/update-review-reward) |
+| `/fraud-shield` | [Create fraud rule](/api/fraud/create-fraud-rule) · [Test fraud rules](/api/fraud/test-fraud-rules) · [Add fraud block](/api/fraud/add-fraud-block) · [Review fraud alert](/api/fraud/review-fraud-alert) |
+| `/giftcards` | [List gift cards](/api/finance/list-gift-cards) · [Create gift card](/api/finance/create-gift-card) · [Edit gift card](/api/finance/edit-gift-card) · [Delete gift card](/api/finance/delete-gift-card) |
+| `/groups` | [List groups](/api/groups/list-groups) · [Create group](/api/groups/create-group) · [Replace group products](/api/groups/replace-group-products) · [Add product to group](/api/groups/add-group-product) · [Remove product from group](/api/groups/remove-group-product) |
+| `/import-store` | [List import sources](/api/catalog/list-import-sources) · [Test import source](/api/catalog/test-import-source) · [Import store data](/api/catalog/import-store-data) · [Replace imported catalog](/api/catalog/replace-imported-catalog) · [Set Shopify sync](/api/catalog/set-shopify-sync) |
+| `/import-template` | [Inspect theme package](/api/theme/inspect-theme-package) · [Create saved theme](/api/theme/create-saved-theme) · [Port a SellAuth theme](/api/theme/port) |
+| `/invoices` | [Search invoices](/api/orders/search-invoices) · [Get invoice stats](/api/orders/get-invoice-stats) · [Get invoice activity](/api/orders/get-invoice-activity) · [Confirm order receipt](/api/orders/confirm-order-receipt) · [Export Stripe tax](/api/orders/export-stripe-tax) |
+| `/iphone-app` | [List mobile devices](/api/account/list-mobile-devices) · [Update mobile sound](/api/account/update-mobile-sound) · [Get alert preferences](/api/notifications/get-alert-preferences) · [Update alert preference](/api/notifications/update-alert-preference) |
+| `/legal` | [Get storefront settings](/api/storefront/get-storefront-settings) · [Update storefront settings](/api/storefront/update-storefront-settings) |
+| `/notifications` | [List inbox messages](/api/notifications/list-inbox-messages) · [Update notification](/api/notifications/update-notification) · [Mark inbox read](/api/notifications/mark-inbox-read) · [Delete inbox message](/api/notifications/delete-inbox-message) |
+| `/oauth-apps` | [Create developer app](/api/account/create-developer-app) · [Update developer app](/api/account/update-developer-app) · [Rotate developer app secret](/api/account/rotate-developer-app-secret) · [List app connections](/api/team/list-app-connections) · [Disconnect app](/api/team/disconnect-app) |
+| `/oauth/authorize` | [List app connections](/api/team/list-app-connections) · [Disconnect app](/api/team/disconnect-app) |
+| `/orders` | [List orders](/api/orders/list-orders) · [Get order](/api/orders/get-order) · [Get order version](/api/orders/get-order-version) · [Reject pending order](/api/orders/reject-pending-order) · [Resend order delivery](/api/orders/resend-order-delivery) |
+| `/payment-links` | [List payment link products](/api/finance/list-payment-link-products) · [Create payment link](/api/finance/create-payment-link) · [List payment links](/api/finance/list-payment-links) · [Update payment link](/api/finance/update-payment-link) |
+| `/payment-plugins` | [List payment providers](/api/finance/list-payment-providers) · [Set payment provider](/api/finance/set-payment-provider) · [Test payment provider](/api/finance/test-payment-provider) · [Get payment worker](/api/finance/get-payment-worker) · [Get worker settings](/api/finance/get-worker-settings) · [Set worker settings](/api/finance/set-worker-settings) |
+| `/payments` | [List payment methods](/api/finance/list-payment-methods) · [Update payment method](/api/finance/update-payment-method) · [Set crypto settlement](/api/finance/set-crypto-settlement) · [List crypto receipts](/api/finance/list-crypto-receipts) |
+| `/premium` | [Get account plan](/api/account/get-account-plan) · [List Premium invoices](/api/account/list-premium-invoices) |
+| `/product-reports` | [Search product reports](/api/reviews/search-product-reports) · [Get product issue](/api/reviews/get-product-issue) · [Update product report](/api/reviews/update-product-report) |
+| `/products` | [List products](/api/products/list-products) · [Create product](/api/products/create-product) · [Update product](/api/products/update-product) · [Get product links](/api/products/get-product-links) |
+| `/referral-codes` | [List referrals](/api/marketing/list-referrals) · [Create referral code](/api/customers/create-referral-code) · [Update referral](/api/marketing/update-referral) · [Delete referral code](/api/customers/delete-referral-code) |
+| `/reseller-marketplace` | [Get reseller marketplace](/api/resellers/get-reseller-marketplace) · [Submit reseller listing](/api/resellers/submit-reseller-listing) · [Import marketplace product](/api/resellers/import-marketplace-product) · [Submit reseller review](/api/resellers/submit-reseller-review) |
+| `/resellers` | [Set reseller program](/api/resellers/set-reseller-program) · [Invite reseller](/api/resellers/invite-reseller) · [Update reseller link](/api/resellers/update-reseller-link) · [Adjust reseller balance](/api/resellers/adjust-reseller-balance) · [List reseller ledger](/api/resellers/list-reseller-ledger) |
+| `/reviews` | [List review details](/api/reviews/list-review-details) · [Get review stats](/api/reviews/get-review-stats) · [Update review reply](/api/reviews/update-review-reply) · [Delete customer review](/api/reviews/delete-customer-review) |
+| `/seo` | [Scan store SEO](/api/storefront/scan-store-seo) · [Update storefront settings](/api/storefront/update-storefront-settings) · [Update product settings](/api/products/update-product-settings) |
+| `/settings` | [Get store settings](/api/store/get-store-settings) · [Update store settings](/api/store/update-store-settings) · [Export store data](/api/store/export-store-data) · [Change store currency](/api/store/change-store-currency) · [Delete a store](/api/store/delete-store) |
+| `/shipping` | [Get shipping rates](/api/shipments/get-shipping-rates) · [Replace shipping rates](/api/shipments/replace-shipping-rates) · [Quote shipping](/api/shipments/quote-shipping) · [Update shipment](/api/shipments/update-shipment) |
+| `/status` | [Get status page](/api/storefront/get-status-page) · [Update status page](/api/storefront/update-status-page) |
+| `/stock-alerts` | [List inventory](/api/products/list-inventory) · [Update product settings](/api/products/update-product-settings) · [List stock items](/api/products/list-stock-items) · [Add stock items](/api/products/add-stock-items) |
+| `/store-popups` | [List popups](/api/content/list-popups) · [Create popup](/api/content/create-popup) · [Update popup](/api/content/update-popup) · [Delete popup](/api/content/delete-popup) |
+| `/store-template-editor` | [Get theme draft](/api/theme/get-theme-draft) · [Commit theme draft](/api/theme/commit-theme-draft) · [Publish editor draft](/api/theme/publish-editor-draft) · [Restore theme version](/api/theme/restore-theme-version) · [Set theme repository](/api/theme/set-theme-repository) |
+| `/suppliers` | [Lookup supplier](/api/resellers/lookup-supplier) · [Connect supplier](/api/resellers/connect-supplier) · [Get supplier products](/api/resellers/get-supplier-products) · [Import reseller product](/api/resellers/import-reseller-product) · [Retry reseller delivery](/api/resellers/retry-reseller-delivery) |
+| `/support-tickets` | [List support tickets](/api/support/list-support-tickets) · [Get support ticket](/api/support/get-support-ticket) · [Reply support ticket](/api/support/reply-support-ticket) · [Update support ticket](/api/support/update-support-ticket) |
+| `/team` | [List team access](/api/team/list-team-access) · [Invite team member](/api/team/invite-team-member) · [Resend team invite](/api/team/resend-team-invite) · [Set team payment access](/api/team/set-team-payment-access) · [Remove team member](/api/team/remove-team-member) |
+| `/theme-marketplace` | [Get theme marketplace](/api/theme/get-theme-marketplace) · [Create theme submission](/api/theme/create-theme-submission) · [Start theme purchase](/api/theme/start-theme-purchase) · [Install marketplace theme](/api/theme/install-marketplace-theme) · [Submit theme review](/api/theme/submit-theme-review) |
+| `/themes` | [List gallery themes](/api/theme/list-gallery-themes) · [Apply gallery theme](/api/theme/apply-gallery-theme) · [List saved themes](/api/theme/list-saved-themes) · [Apply saved theme](/api/theme/apply-saved-theme) · [Export current theme](/api/theme/export-current-theme) |
+| `/vacation` | [Get store settings](/api/store/get-store-settings) · [Update store settings](/api/store/update-store-settings) |
+| `/visual-builder` | [Get visual style](/api/storefront/get-visual-style) · [Update visual style](/api/storefront/update-visual-style) · [Compile theme styles](/api/theme/compile-theme-styles) · [Publish theme snapshot](/api/theme/publish-theme-snapshot) |
+| `/wallet` | [Get wallet settings](/api/finance/get-wallet-settings) · [Provision store wallets](/api/finance/provision-store-wallets) · [Sync store wallets](/api/finance/sync-store-wallets) · [Set wallet destination](/api/finance/set-wallet-destination) · [Create withdrawal](/api/withdrawals/create-withdrawal) |
+| `/warranties` | [Get product settings](/api/products/get-product-settings) · [Update product settings](/api/products/update-product-settings) |
+| `/webhook-logs` | [List webhook attempts](/api/webhooks/list-webhook-attempts) · [Replay webhook delivery](/api/webhooks/replay-webhook-delivery) · [Get webhook signing status](/api/webhooks/get-webhook-signing-status) · [Rotate webhook signing secret](/api/webhooks/rotate-webhook-signing-secret) |
+| `/webhooks` | [List webhooks](/api/webhooks/list-webhooks) · [Create webhook](/api/webhooks/create-webhook) · [Edit webhook](/api/webhooks/edit-webhook) · [Delete webhook](/api/webhooks/delete-webhook) |
+
+## More workflows
+
+- [List product variants](/api/products/list-product-variants) · [Update product variant](/api/products/update-product-variant) · [Create delivery upload](/api/products/create-delivery-upload) · [Update product delivery](/api/products/update-product-delivery) · [Set dynamic delivery](/api/products/set-dynamic-delivery)
+- [List stock items](/api/products/list-stock-items) · [Add stock items](/api/products/add-stock-items) · [Replace stock items](/api/products/replace-stock-items) · [Remove stock item](/api/products/remove-stock-item)
+- [List product licenses](/api/products/list-product-licenses) · [Set license settings](/api/products/set-license-settings) · [Revoke product license](/api/products/revoke-product-license)
+- [Create session](/api/checkout/create-session) · [Retrieve session](/api/checkout/get-session) · [Start inline payment](/api/checkout/inline-payment) · [Cancel session](/api/checkout/cancel-session) · [Refund a checkout session](/api/checkout/refund-session)
+- [List transactions](/api/customer-balance/list-transactions) · [Get loyalty rewards](/api/customers/get-loyalty-rewards) · [Replace loyalty rewards](/api/customers/replace-loyalty-rewards) · [Set Google sign in](/api/customers/set-google-sign-in)
+- [Get affiliate program](/api/customers/get-affiliate-program) · [Replace affiliate program](/api/customers/replace-affiliate-program) · [Decide affiliate application](/api/customers/decide-affiliate-application) · [Record affiliate payout](/api/customers/record-affiliate-payout)
+- [Create manual payment](/api/finance/create-manual-payment) · [Update manual payment](/api/finance/update-manual-payment) · [Delete manual payment](/api/finance/delete-manual-payment)
+- [Get crypto methods](/api/finance/get-crypto-methods) · [Get crypto prices](/api/finance/get-crypto-prices) · [Set crypto settlement](/api/finance/set-crypto-settlement) · [Set wallet destination](/api/finance/set-wallet-destination)
+- [Add order event](/api/orders/create-order-event) · [Replace delivery](/api/orders/replace-delivery) · [Review withdrawal request](/api/orders/review-withdrawal-request) · [Refund gift payment](/api/orders/refund-gift-payment)
+- [Count campaign audience](/api/marketing/count-campaign-audience) · [Edit campaign](/api/marketing/edit-campaign) · [Get campaign results](/api/marketing/get-campaign-results)
+- [Update checkout appearance](/api/checkout-settings/update-checkout-appearance) · [Update embed appearance](/api/checkout-settings/update-embed-appearance)
+
+## Steps that need a person
+
+- [Account](https://dashboard.paysum.io/account) · Sign in to change a password, verify an email, manage two-factor authentication, sign out a device or delete the account. Store keys cannot authenticate as a person.
+- [API keys](https://dashboard.paysum.io/api-keys) · The owner creates the first key in the dashboard. Other keys cannot retrieve existing secrets.
+- [Store deletion](/api/store/delete-store) · Use the separate deletion permission and the code sent by email.
+- [OAuth access](/oauth-apps) · The seller must approve each app. External providers may require their own sign-in or DNS change. Device enrollment and notification permission happen on the device.
+- [Plans and billing](https://dashboard.paysum.io/premium) · Sign in to authorize a subscription, manage payment details or download a personal invoice. An API request can start a marketplace checkout. The buyer completes payment.
+- Interactive editing, file selection and assistant conversations run in the dashboard. Use the layout, theme and upload endpoints for saved content.

@@ -1,0 +1,275 @@
+---
+title: "Update checkout preferences"
+description: "Change hosted checkout preferences using the current updated_at. Colors merge by field. Questions and confirmation block order replace the entire list. An empty question product applies to all products. Agreements must be required."
+icon: "credit-card"
+---
+
+`PATCH /v1/checkout-settings/preferences`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PATCH 'https://api.paysum.io/v1/checkout-settings/preferences' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "expected_updated_at": "2027-01-18T12:00:00Z",
+    "scheme": "system",
+    "switchable": true,
+    "questions": [
+      {
+        "id": "license",
+        "kind": "agreement",
+        "label": "I accept the license terms.",
+        "hint": "",
+        "required": true,
+        "product": ""
+      }
+    ]
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/checkout-settings/preferences", {
+  method: "PATCH",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "expected_updated_at": "2027-01-18T12:00:00Z",
+    "scheme": "system",
+    "switchable": true,
+    "questions": [
+      {
+        "id": "license",
+        "kind": "agreement",
+        "label": "I accept the license terms.",
+        "hint": "",
+        "required": true,
+        "product": ""
+      }
+    ]
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.patch(
+    "https://api.paysum.io/v1/checkout-settings/preferences",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "expected_updated_at": "2027-01-18T12:00:00Z",
+      "scheme": "system",
+      "switchable": True,
+      "questions": [
+        {
+          "id": "license",
+          "kind": "agreement",
+          "label": "I accept the license terms.",
+          "hint": "",
+          "required": True,
+          "product": ""
+        }
+      ]
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "updated_at": "2027-01-18T12:00:00Z",
+  "preferences": {
+    "questions": [],
+    "cashbackPercent": 0,
+    "cashbackBadge": true,
+    "scheme": "system",
+    "switchable": false,
+    "radius": 10,
+    "spacing": "Regular",
+    "borders": "Regular",
+    "size": "Regular",
+    "coupon": "Visible",
+    "combined": true,
+    "network": false,
+    "images": true,
+    "mobile": true,
+    "phone": true,
+    "backdrop": false,
+    "support": true,
+    "email": true,
+    "chime": false,
+    "social": true,
+    "affiliate": false,
+    "billing": false,
+    "terms": false,
+    "prechecked": false,
+    "immediate": false,
+    "withdrawal": false,
+    "regional": true,
+    "help": "Custom",
+    "invoice": false,
+    "overlay": false,
+    "thanks": "",
+    "order": [
+      "keys",
+      "files",
+      "note",
+      "thanks"
+    ],
+    "css": "",
+    "inherit": false,
+    "light": {
+      "layout": "standard",
+      "style": "default",
+      "background": "#ffffff",
+      "summaryBackground": "#f5f6f8",
+      "text": "#18181b",
+      "mutedText": "#52525b",
+      "buttonColor": "#2563eb",
+      "buttonText": "#ffffff",
+      "buttonTexture": "solid",
+      "input": "#ffffff",
+      "inset": "#eef0f4"
+    },
+    "dark": {
+      "layout": "standard",
+      "style": "default",
+      "background": "#1c1c1c",
+      "summaryBackground": "#232323",
+      "text": "#f4f4f5",
+      "mutedText": "#a8a8af",
+      "buttonColor": "#2563eb",
+      "buttonText": "#ffffff",
+      "buttonTexture": "solid",
+      "input": "#242424",
+      "inset": "#292929"
+    }
+  }
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `checkout_preferences:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `cashbackBadge` | body | `boolean` | no | — |
+| `switchable` | body | `boolean` | no | `true` |
+| `combined` | body | `boolean` | no | — |
+| `network` | body | `boolean` | no | — |
+| `images` | body | `boolean` | no | — |
+| `mobile` | body | `boolean` | no | — |
+| `phone` | body | `boolean` | no | — |
+| `backdrop` | body | `boolean` | no | — |
+| `support` | body | `boolean` | no | — |
+| `email` | body | `boolean` | no | — |
+| `chime` | body | `boolean` | no | — |
+| `social` | body | `boolean` | no | — |
+| `affiliate` | body | `boolean` | no | — |
+| `billing` | body | `boolean` | no | — |
+| `terms` | body | `boolean` | no | — |
+| `prechecked` | body | `boolean` | no | — |
+| `immediate` | body | `boolean` | no | — |
+| `withdrawal` | body | `boolean` | no | — |
+| `regional` | body | `boolean` | no | — |
+| `invoice` | body | `boolean` | no | — |
+| `overlay` | body | `boolean` | no | — |
+| `inherit` | body | `boolean` | no | — |
+| `cashbackPercent` | body | `number [0, 100]` | no | — |
+| `questions` | body | `object[] (0–8)` | no | — |
+| `questions[].id` | body | `string (≤ 64)` | yes | `"license"` |
+| `questions[].kind` | body | `agreement, text, link, confirmation` | yes | `"agreement"` |
+| `questions[].label` | body | `string (≤ 160)` | yes | `"I accept the license terms."` |
+| `questions[].hint` | body | `string (≤ 500)` | yes | `""` |
+| `questions[].required` | body | `boolean` | yes | `true` |
+| `questions[].product` | body | `string (≤ 100)` | yes | `""` |
+| `scheme` | body | `system, light, dark` | no | `"system"` |
+| `spacing` | body | `Regular, Tight, Open` | no | — |
+| `size` | body | `Regular, Small, Large` | no | — |
+| `borders` | body | `Regular, Fine, Bold` | no | — |
+| `coupon` | body | `Visible, Folded, Hidden` | no | — |
+| `help` | body | `Custom, Store, Inbox, Hidden` | no | — |
+| `radius` | body | `integer [0, 24]` | no | — |
+| `thanks` | body | `string (≤ 500)` | no | — |
+| `css` | body | `string (≤ 4000)` | no | — |
+| `order` | body | `keys, files, note, thanks[] (4–4)` | no | — |
+| `light` | body | `object` | no | — |
+| `light.layout` | body | `standard, ledger, invoice, paper, signal` | no | — |
+| `light.style` | body | `default` | no | — |
+| `light.buttonTexture` | body | `solid, sheen, dots` | no | — |
+| `light.background` | body | `string (≤ 7)` | no | — |
+| `light.summaryBackground` | body | `string (≤ 7)` | no | — |
+| `light.text` | body | `string (≤ 7)` | no | — |
+| `light.mutedText` | body | `string (≤ 7)` | no | — |
+| `light.input` | body | `string (≤ 7)` | no | — |
+| `light.inset` | body | `string (≤ 7)` | no | — |
+| `light.buttonColor` | body | `string (≤ 7)` | no | — |
+| `light.buttonText` | body | `string (≤ 7)` | no | — |
+| `dark` | body | `object` | no | — |
+| `dark.layout` | body | `standard, ledger, invoice, paper, signal` | no | — |
+| `dark.style` | body | `default` | no | — |
+| `dark.buttonTexture` | body | `solid, sheen, dots` | no | — |
+| `dark.background` | body | `string (≤ 7)` | no | — |
+| `dark.summaryBackground` | body | `string (≤ 7)` | no | — |
+| `dark.text` | body | `string (≤ 7)` | no | — |
+| `dark.mutedText` | body | `string (≤ 7)` | no | — |
+| `dark.input` | body | `string (≤ 7)` | no | — |
+| `dark.inset` | body | `string (≤ 7)` | no | — |
+| `dark.buttonColor` | body | `string (≤ 7)` | no | — |
+| `dark.buttonText` | body | `string (≤ 7)` | no | — |
+| `expected_updated_at` | body | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+
+[Get checkout preferences](/api/checkout-settings/get-checkout-preferences)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

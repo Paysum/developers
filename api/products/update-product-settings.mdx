@@ -1,0 +1,277 @@
+---
+title: "Update product settings"
+description: "Change product settings. Arrays replace prior values. Use default for the base warranty. Choose a sale price or a percent. Send expected_updated_at to detect edits."
+icon: "package"
+---
+
+`PATCH /v1/products/{product_id}/settings`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X PATCH 'https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e/settings' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "quantity_deals": [
+      {
+        "buy": 3,
+        "get": 1
+      }
+    ]
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e/settings", {
+  method: "PATCH",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "quantity_deals": [
+      {
+        "buy": 3,
+        "get": 1
+      }
+    ]
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.patch(
+    "https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e/settings",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "quantity_deals": [
+        {
+          "buy": 3,
+          "get": 1
+        }
+      ]
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "warranties": [
+    {
+      "variant_id": "default",
+      "days": 14,
+      "onFeedback": false,
+      "extraDays": 30,
+      "extraPrice": 7.5
+    }
+  ],
+  "merchant_center": {
+    "enabled": true,
+    "brand": "Winter",
+    "gtin": "12345678",
+    "mpn": "SKU-1",
+    "noIdentifiers": false,
+    "condition": "new"
+  },
+  "badges": [
+    {
+      "text": "Limited",
+      "color": "#065cff"
+    }
+  ],
+  "tabs": [
+    {
+      "title": "Care",
+      "content": "Hand wash only."
+    }
+  ],
+  "unlisted": false,
+  "preorder": false,
+  "pay_what_you_want": false,
+  "custom_fields": [
+    {
+      "id": "license",
+      "kind": "agreement",
+      "label": "I accept the license terms.",
+      "hint": "Read the terms before continuing.",
+      "required": true
+    }
+  ],
+  "volume_discounts": [
+    {
+      "quantity": 5,
+      "percent": 12
+    }
+  ],
+  "status_text": "Available",
+  "status_color": "#065cff",
+  "disabled_payment_methods": [
+    "stripe"
+  ],
+  "compare_at_price": 35,
+  "is_physical": false,
+  "is_digital": true,
+  "is_subscription": false,
+  "subscription_interval": "month",
+  "included_features": [
+    "Updates for a year"
+  ],
+  "default_variant_name": "Standard",
+  "show_default_variant": true,
+  "hide_variant_stock": false,
+  "hide_sold_out_variants": false,
+  "weight_g": 500,
+  "image_alt": [
+    "Winter collection cover"
+  ],
+  "seo_keywords": [
+    "winter"
+  ],
+  "placeholder_variant": "file",
+  "upsell_ids": [
+    "c61e0dba-d006-4ca6-933c-11455e4677a4"
+  ],
+  "quantity_deals": [
+    {
+      "buy": 3,
+      "get": 1
+    }
+  ],
+  "scheduled_discount": null,
+  "stock_alerts": {
+    "low": 10,
+    "critical": 3,
+    "lowColor": "#065cff",
+    "criticalColor": "#065cff",
+    "emptyColor": "#065cff"
+  },
+  "updated_at": "2027-01-18T12:00:00Z"
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `inventory:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `warranties` | body | `object[] (0–101)` | no | — |
+| `warranties[].variant_id` | body | `string (≤ 100)` | yes | — |
+| `warranties[].days` | body | `integer [0, 3650]` | yes | — |
+| `warranties[].onFeedback` | body | `boolean` | yes | — |
+| `warranties[].extraDays` | body | `integer [0, 3650]` | yes | — |
+| `warranties[].extraPrice` | body | `number [0, 100000]` | yes | — |
+| `merchant_center` | body | `object, null` | no | — |
+| `merchant_center.enabled` | body | `boolean` | yes | — |
+| `merchant_center.brand` | body | `string (≤ 70)` | yes | — |
+| `merchant_center.gtin` | body | `string (≤ 70)` | yes | — |
+| `merchant_center.mpn` | body | `string (≤ 70)` | yes | — |
+| `merchant_center.noIdentifiers` | body | `boolean` | yes | — |
+| `merchant_center.condition` | body | `new, refurbished, used` | yes | — |
+| `badges` | body | `object[] (0–6)` | no | — |
+| `badges[].text` | body | `string (≤ 24)` | yes | — |
+| `badges[].color` | body | `string (≤ 7)` | yes | — |
+| `tabs` | body | `object[] (0–8)` | no | — |
+| `tabs[].title` | body | `string (≤ 40)` | yes | — |
+| `tabs[].content` | body | `string (≤ 20000)` | yes | — |
+| `unlisted` | body | `boolean` | no | — |
+| `preorder` | body | `boolean` | no | — |
+| `pay_what_you_want` | body | `boolean` | no | — |
+| `custom_fields` | body | `object[] (0–8)` | no | — |
+| `custom_fields[].id` | body | `string (≤ 64)` | yes | — |
+| `custom_fields[].kind` | body | `agreement, text, link, confirmation` | yes | — |
+| `custom_fields[].label` | body | `string (≤ 160)` | yes | — |
+| `custom_fields[].hint` | body | `string (≤ 500)` | yes | — |
+| `custom_fields[].required` | body | `boolean` | yes | — |
+| `volume_discounts` | body | `object[] (0–6)` | no | — |
+| `volume_discounts[].quantity` | body | `integer [2, 10000]` | yes | — |
+| `volume_discounts[].percent` | body | `number [0.01, 90]` | yes | — |
+| `status_text` | body | `string (≤ 40)` | no | — |
+| `status_color` | body | `string (≤ 7)` | no | — |
+| `disabled_payment_methods` | body | `string (≤ 100)[] (0–200)` | no | — |
+| `compare_at_price` | body | `number [0, 1000000], null` | no | — |
+| `is_physical` | body | `boolean` | no | — |
+| `is_digital` | body | `boolean` | no | — |
+| `is_subscription` | body | `boolean` | no | — |
+| `subscription_interval` | body | `month, day, week, quarter, year` | no | — |
+| `included_features` | body | `string (≤ 500)[] (0–100)` | no | — |
+| `default_variant_name` | body | `string (≤ 120)` | no | — |
+| `show_default_variant` | body | `boolean` | no | — |
+| `hide_variant_stock` | body | `boolean` | no | — |
+| `hide_sold_out_variants` | body | `boolean` | no | — |
+| `weight_g` | body | `integer [1, 1000000], null` | no | — |
+| `image_alt` | body | `string (≤ 300)[] (0–100)` | no | — |
+| `seo_keywords` | body | `string (≤ 100)[] (0–100)` | no | — |
+| `placeholder_variant` | body | `file, null` | no | — |
+| `upsell_ids` | body | `UUID[] (0–8)` | no | — |
+| `quantity_deals` | body | `object[] (0–4)` | no | — |
+| `quantity_deals[].buy` | body | `integer [1, 1000]` | yes | `3` |
+| `quantity_deals[].get` | body | `integer [1, 1000]` | yes | `1` |
+| `scheduled_discount` | body | `object, null` | no | — |
+| `scheduled_discount.starts_at` | body | `date-time` | yes | — |
+| `scheduled_discount.ends_at` | body | `date-time` | yes | — |
+| `scheduled_discount.sale_price` | body | `number [0.01, 1000000]` | no | — |
+| `scheduled_discount.percent` | body | `number [1, 90]` | no | — |
+| `scheduled_discount.limit` | body | `integer [1, 1000000]` | no | — |
+| `stock_alerts` | body | `object, null` | no | — |
+| `stock_alerts.low` | body | `integer [0, 1000000]` | yes | — |
+| `stock_alerts.critical` | body | `integer [0, 1000000]` | yes | — |
+| `stock_alerts.lowColor` | body | `string (≤ 7)` | yes | — |
+| `stock_alerts.criticalColor` | body | `string (≤ 7)` | yes | — |
+| `stock_alerts.emptyColor` | body | `string (≤ 7)` | yes | — |
+| `expected_updated_at` | body | `date-time` | no | — |
+
+[Get product activity](/api/products/get-product-activity) · [Get product key count](/api/products/get-product-key-count) · [Get product settings](/api/products/get-product-settings) · [Get product delivery](/api/products/get-product-delivery)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

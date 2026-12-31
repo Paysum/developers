@@ -93,3 +93,21 @@ test('one client import retains API constraints, published IDs, examples and sta
   reference.paths['/other'].get.operationId = 'list_more'
   await assert.rejects(fullOpenApi(api, reference), /duplicate operation ID/)
 })
+
+test('owner grants keep their REST ID and never appear as an MCP tool', async () => {
+  const api = document(), reference = document(true)
+  for (const spec of [api, reference]) {
+    const item = spec.paths[path].put
+    delete item['x-mcp-tool']
+    item['x-store-operation'] = operation
+    item['x-owner-only'] = true
+  }
+  assert.equal((await checkOpenApi(api, reference)).shared, 1)
+  const merged = (await fullOpenApi(api, reference)).paths[path].put
+  assert.equal(merged['x-store-operation'], operation)
+  assert.equal(merged['x-owner-only'], true)
+  assert.equal(merged['x-mcp-tool'], undefined)
+  reference.paths[path].put['x-mcp-tool'] = operation
+  await assert.rejects(fullOpenApi(api, reference))
+  await assert.rejects(checkOpenApi(api, reference))
+})

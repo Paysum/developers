@@ -338,6 +338,7 @@
             "pages": [
               "api",
               "api/operations",
+              "api/dashboard",
               "api/group-quickstart",
               "api/migration",
               "api/errors",
@@ -352,7 +353,15 @@
               "api/store/update-store-profile",
               "api/store/dashboard-sections",
               "api/store/deletion-code",
-              "api/store/delete-store"
+              "api/store/delete-store",
+              "api/store/get-store-settings",
+              "api/store/update-store-settings",
+              "api/store/check-store-address",
+              "api/store/rename-store-address",
+              "api/store/export-store-data",
+              "api/store/list-store-currencies",
+              "api/store/quote-store-currency",
+              "api/store/change-store-currency"
             ]
           },
           {
@@ -364,7 +373,29 @@
               "api/products/create-product",
               "api/products/update-product",
               "api/products/delete-product",
-              "api/products/get-product-links"
+              "api/products/get-product-links",
+              "api/products/list-product-licenses",
+              "api/products/set-license-settings",
+              "api/products/revoke-product-license",
+              "api/products/list-inventory",
+              "api/products/get-product-key-count",
+              "api/products/get-product-activity",
+              "api/products/get-product-settings",
+              "api/products/update-product-settings",
+              "api/products/get-product-delivery",
+              "api/products/update-product-delivery",
+              "api/products/set-dynamic-delivery",
+              "api/products/test-dynamic-delivery",
+              "api/products/upload-store-media",
+              "api/products/create-delivery-upload",
+              "api/products/list-product-variants",
+              "api/products/create-product-variant",
+              "api/products/update-product-variant",
+              "api/products/delete-product-variant",
+              "api/products/list-stock-items",
+              "api/products/add-stock-items",
+              "api/products/replace-stock-items",
+              "api/products/remove-stock-item"
             ]
           },
           {
@@ -409,7 +440,13 @@
               "api/catalog/create-bundle",
               "api/catalog/get-bundle",
               "api/catalog/update-bundle",
-              "api/catalog/delete-bundle"
+              "api/catalog/delete-bundle",
+              "api/catalog/list-import-sources",
+              "api/catalog/test-import-source",
+              "api/catalog/import-store-data",
+              "api/catalog/replace-imported-catalog",
+              "api/catalog/get-shopify-sync",
+              "api/catalog/set-shopify-sync"
             ]
           },
           {
@@ -419,7 +456,20 @@
               "api/orders/list-orders",
               "api/orders/get-order",
               "api/orders/create-order-event",
-              "api/orders/replace-delivery"
+              "api/orders/replace-delivery",
+              "api/orders/search-invoices",
+              "api/orders/get-invoice-activity",
+              "api/orders/get-invoice-stats",
+              "api/orders/get-order-version",
+              "api/orders/export-stripe-tax",
+              "api/orders/create-test-checkout",
+              "api/orders/mark-test-order",
+              "api/orders/review-withdrawal-request",
+              "api/orders/resend-order-delivery",
+              "api/orders/confirm-order-receipt",
+              "api/orders/reject-pending-order",
+              "api/orders/reconcile-gift-payment",
+              "api/orders/refund-gift-payment"
             ]
           },
           {
@@ -428,7 +478,10 @@
             "pages": [
               "api/shipments/list-shipments",
               "api/shipments/get-shipment",
-              "api/shipments/update-shipment"
+              "api/shipments/update-shipment",
+              "api/shipments/get-shipping-rates",
+              "api/shipments/replace-shipping-rates",
+              "api/shipments/quote-shipping"
             ]
           },
           {
@@ -437,7 +490,22 @@
             "pages": [
               "api/customers/list-customers",
               "api/customers/get-customer",
-              "api/customers/update-customer-vip"
+              "api/customers/update-customer-vip",
+              "api/customers/create-referral-code",
+              "api/customers/delete-referral-code",
+              "api/customers/get-affiliate-program",
+              "api/customers/replace-affiliate-program",
+              "api/customers/decide-affiliate-application",
+              "api/customers/record-affiliate-payout",
+              "api/customers/cancel-affiliate-payout",
+              "api/customers/get-loyalty-rewards",
+              "api/customers/replace-loyalty-rewards",
+              "api/customers/get-google-sign-in",
+              "api/customers/set-google-sign-in",
+              "api/customers/disable-google-sign-in",
+              "api/customers/search-buyers",
+              "api/customers/get-buyer-history",
+              "api/customers/list-balance-activity"
             ]
           },
           {
@@ -455,7 +523,16 @@
             "group": "Analytics",
             "expanded": false,
             "pages": [
-              "api/analytics/chart-sales"
+              "api/analytics/chart-sales",
+              "api/analytics/get-checkout-funnel",
+              "api/analytics/get-store-performance",
+              "api/analytics/get-dashboard-totals",
+              "api/analytics/get-recent-visitors",
+              "api/analytics/get-visitor-breakdown",
+              "api/analytics/list-visit-recordings",
+              "api/analytics/set-recording-sample",
+              "api/analytics/get-visit-recording",
+              "api/analytics/delete-visit-recording"
             ]
           },
           {
@@ -539,7 +616,18 @@
               "api/storefront/delete-store-link",
               "api/storefront/list-visual-versions",
               "api/storefront/get-visual-style",
-              "api/storefront/update-visual-style"
+              "api/storefront/update-visual-style",
+              "api/storefront/get-checkout-support",
+              "api/storefront/replace-checkout-support",
+              "api/storefront/get-post-purchase-offer",
+              "api/storefront/replace-post-purchase-offer",
+              "api/storefront/scan-store-seo",
+              "api/storefront/get-store-redirects",
+              "api/storefront/replace-store-redirects",
+              "api/storefront/get-store-layout",
+              "api/storefront/publish-store-layout",
+              "api/storefront/get-layout-version",
+              "api/storefront/restore-store-layout"
             ]
           },
           {
@@ -553,7 +641,36 @@
               "api/theme/preview",
               "api/theme/publish",
               "api/theme/list-versions",
-              "api/theme/publish-theme-snapshot"
+              "api/theme/publish-theme-snapshot",
+              "api/theme/get-theme-draft",
+              "api/theme/commit-theme-draft",
+              "api/theme/get-theme-version-source",
+              "api/theme/compile-theme-styles",
+              "api/theme/stage-theme-update",
+              "api/theme/publish-editor-draft",
+              "api/theme/restore-theme-version",
+              "api/theme/list-gallery-themes",
+              "api/theme/apply-gallery-theme",
+              "api/theme/list-saved-themes",
+              "api/theme/create-saved-theme",
+              "api/theme/inspect-theme-package",
+              "api/theme/save-draft-to-library",
+              "api/theme/duplicate-saved-theme",
+              "api/theme/rename-saved-theme",
+              "api/theme/apply-saved-theme",
+              "api/theme/export-saved-theme",
+              "api/theme/export-current-theme",
+              "api/theme/preview-saved-theme",
+              "api/theme/get-theme-repository",
+              "api/theme/set-theme-repository",
+              "api/theme/disconnect-theme-repository",
+              "api/theme/get-theme-marketplace",
+              "api/theme/create-theme-submission",
+              "api/theme/withdraw-theme-submission",
+              "api/theme/start-theme-purchase",
+              "api/theme/install-marketplace-theme",
+              "api/theme/list-theme-reviews",
+              "api/theme/submit-theme-review"
             ]
           },
           {
@@ -565,7 +682,9 @@
               "api/checkout-settings/get-embed-appearance",
               "api/checkout-settings/update-embed-appearance",
               "api/checkout-settings/get-order-emails",
-              "api/checkout-settings/update-order-emails"
+              "api/checkout-settings/update-order-emails",
+              "api/checkout-settings/get-checkout-preferences",
+              "api/checkout-settings/update-checkout-preferences"
             ]
           },
           {
@@ -592,7 +711,13 @@
               "api/webhooks/delete-webhook",
               "api/webhooks/list-webhook-deliveries",
               "api/webhooks/get-webhook-delivery",
-              "api/webhooks/update-webhook"
+              "api/webhooks/update-webhook",
+              "api/webhooks/create-webhook",
+              "api/webhooks/edit-webhook",
+              "api/webhooks/list-webhook-attempts",
+              "api/webhooks/replay-webhook-delivery",
+              "api/webhooks/get-webhook-signing-status",
+              "api/webhooks/rotate-webhook-signing-secret"
             ]
           },
           {
@@ -611,7 +736,17 @@
               "api/reviews/delete-review-reward",
               "api/reviews/update-product-report",
               "api/reviews/create-review-dispute",
-              "api/reviews/resolve-review-dispute"
+              "api/reviews/resolve-review-dispute",
+              "api/reviews/list-review-email-blocks",
+              "api/reviews/create-review-email-block",
+              "api/reviews/delete-review-email-block",
+              "api/reviews/list-review-ip-blocks",
+              "api/reviews/create-review-ip-block",
+              "api/reviews/delete-review-ip-block",
+              "api/reviews/get-review-stats",
+              "api/reviews/list-review-details",
+              "api/reviews/delete-customer-review",
+              "api/reviews/search-product-reports"
             ]
           },
           {
@@ -624,7 +759,10 @@
               "api/fraud/list-fraud-alerts",
               "api/fraud/get-fraud-alert",
               "api/fraud/create-fraud-rule",
-              "api/fraud/update-fraud-rule"
+              "api/fraud/update-fraud-rule",
+              "api/fraud/test-fraud-rules",
+              "api/fraud/add-fraud-block",
+              "api/fraud/review-fraud-alert"
             ]
           },
           {
@@ -645,7 +783,21 @@
               "api/marketing/get-audience-counts",
               "api/marketing/get-marketing-settings",
               "api/marketing/update-marketing-settings",
-              "api/marketing/unsubscribe-contact"
+              "api/marketing/unsubscribe-contact",
+              "api/marketing/list-marketing-contacts",
+              "api/marketing/export-marketing-contacts",
+              "api/marketing/import-marketing-contacts",
+              "api/marketing/import-customer-contacts",
+              "api/marketing/delete-marketing-contact",
+              "api/marketing/count-campaign-audience",
+              "api/marketing/preview-campaign",
+              "api/marketing/get-campaign-results",
+              "api/marketing/edit-campaign",
+              "api/marketing/delete-campaign",
+              "api/marketing/create-campaign",
+              "api/marketing/test-campaign",
+              "api/marketing/send-campaign",
+              "api/marketing/cancel-campaign"
             ]
           },
           {
@@ -666,7 +818,18 @@
               "api/notifications/get-notification",
               "api/notifications/update-notification",
               "api/notifications/get-alert-preferences",
-              "api/notifications/update-alert-preference"
+              "api/notifications/update-alert-preference",
+              "api/notifications/get-notification-settings",
+              "api/notifications/update-notification-settings",
+              "api/notifications/test-notification",
+              "api/notifications/preview-delivery-email",
+              "api/notifications/test-order-email",
+              "api/notifications/list-inbox-messages",
+              "api/notifications/create-inbox-message",
+              "api/notifications/mark-inbox-read",
+              "api/notifications/delete-inbox-message",
+              "api/notifications/get-dashboard-notices",
+              "api/notifications/get-platform-status"
             ]
           },
           {
@@ -675,7 +838,10 @@
             "pages": [
               "api/domains/list-domains",
               "api/domains/get-domain",
-              "api/domains/refresh-domain-status"
+              "api/domains/refresh-domain-status",
+              "api/domains/get-domain-setup",
+              "api/domains/connect-domain",
+              "api/domains/disconnect-domain"
             ]
           },
           {
@@ -687,7 +853,29 @@
               "api/discord/list-discord-bots",
               "api/discord/get-discord-bot",
               "api/discord/update-discord-bot",
-              "api/discord/update-discord-revocation"
+              "api/discord/update-discord-revocation",
+              "api/discord/list-discord-servers",
+              "api/discord/get-discord-settings",
+              "api/discord/update-discord-settings",
+              "api/discord/connect-discord-server",
+              "api/discord/disconnect-discord-server",
+              "api/discord/replace-discord-mappings",
+              "api/discord/list-discord-server-roles",
+              "api/discord/get-discord-sign-in",
+              "api/discord/set-discord-sign-in",
+              "api/discord/list-discord-grants",
+              "api/discord/grant-discord-role",
+              "api/discord/revoke-discord-role",
+              "api/discord/list-discord-bot-settings",
+              "api/discord/create-discord-bot",
+              "api/discord/configure-discord-bot",
+              "api/discord/delete-discord-bot",
+              "api/discord/get-discord-bot-status",
+              "api/discord/list-discord-bot-commands",
+              "api/discord/list-discord-bot-logs",
+              "api/discord/start-discord-bot",
+              "api/discord/stop-discord-bot",
+              "api/discord/restart-discord-bot"
             ]
           },
           {
@@ -696,7 +884,20 @@
             "pages": [
               "api/integrations/list-integrations",
               "api/integrations/get-integration",
-              "api/integrations/update-integration"
+              "api/integrations/update-integration",
+              "api/integrations/list-integration-providers",
+              "api/integrations/list-store-integrations",
+              "api/integrations/set-store-integration",
+              "api/integrations/create-store-script",
+              "api/integrations/replace-store-script",
+              "api/integrations/toggle-store-script",
+              "api/integrations/delete-store-script",
+              "api/integrations/toggle-store-integration",
+              "api/integrations/delete-store-integration",
+              "api/integrations/list-extensions",
+              "api/integrations/create-extension",
+              "api/integrations/toggle-extension",
+              "api/integrations/delete-extension"
             ]
           },
           {
@@ -716,7 +917,30 @@
               "api/finance/update-manual-payment",
               "api/finance/delete-manual-payment",
               "api/finance/update-gift-card",
-              "api/finance/get-payment-worker"
+              "api/finance/get-payment-worker",
+              "api/finance/list-payment-links",
+              "api/finance/create-payment-link",
+              "api/finance/list-payment-link-products",
+              "api/finance/update-payment-link",
+              "api/finance/create-gift-card",
+              "api/finance/edit-gift-card",
+              "api/finance/delete-gift-card",
+              "api/finance/list-payment-methods",
+              "api/finance/update-payment-method",
+              "api/finance/list-payment-providers",
+              "api/finance/set-payment-provider",
+              "api/finance/disconnect-payment-provider",
+              "api/finance/test-payment-provider",
+              "api/finance/get-wallet-settings",
+              "api/finance/provision-store-wallets",
+              "api/finance/sync-store-wallets",
+              "api/finance/set-wallet-destination",
+              "api/finance/set-crypto-settlement",
+              "api/finance/list-crypto-receipts",
+              "api/finance/get-crypto-methods",
+              "api/finance/get-crypto-prices",
+              "api/finance/get-worker-settings",
+              "api/finance/set-worker-settings"
             ]
           },
           {
@@ -731,7 +955,27 @@
               "api/resellers/list-reseller-accounts",
               "api/resellers/update-wholesale-price",
               "api/resellers/get-supplier-catalog",
-              "api/resellers/import-supplier-product"
+              "api/resellers/import-supplier-product",
+              "api/resellers/get-reseller-program",
+              "api/resellers/set-reseller-program",
+              "api/resellers/set-reseller-product",
+              "api/resellers/invite-reseller",
+              "api/resellers/update-reseller-link",
+              "api/resellers/adjust-reseller-balance",
+              "api/resellers/list-reseller-ledger",
+              "api/resellers/get-supplier-activity",
+              "api/resellers/connect-supplier",
+              "api/resellers/lookup-supplier",
+              "api/resellers/disconnect-supplier",
+              "api/resellers/get-supplier-products",
+              "api/resellers/import-reseller-product",
+              "api/resellers/retry-reseller-delivery",
+              "api/resellers/get-reseller-marketplace",
+              "api/resellers/submit-reseller-listing",
+              "api/resellers/withdraw-reseller-listing",
+              "api/resellers/import-marketplace-product",
+              "api/resellers/list-reseller-reviews",
+              "api/resellers/submit-reseller-review"
             ]
           },
           {
@@ -746,7 +990,22 @@
               "api/team/disable-access-grant",
               "api/team/list-editor-access",
               "api/team/restrict-editor-access",
-              "api/team/cancel-team-invite"
+              "api/team/cancel-team-invite",
+              "api/team/list-team-access",
+              "api/team/invite-team-member",
+              "api/team/invite-theme-editor",
+              "api/team/resend-team-invite",
+              "api/team/set-team-payment-access",
+              "api/team/remove-team-member",
+              "api/team/search-audit-events",
+              "api/team/get-team-activity-stats",
+              "api/team/list-managed-keys",
+              "api/team/create-managed-key",
+              "api/team/update-managed-key",
+              "api/team/delete-managed-key",
+              "api/team/rotate-managed-key",
+              "api/team/list-app-connections",
+              "api/team/disconnect-app"
             ]
           },
           {
@@ -757,7 +1016,15 @@
               "api/account/list-mobile-devices",
               "api/account/update-mobile-sound",
               "api/account/list-import-history",
-              "api/account/update-owner-display-name"
+              "api/account/update-owner-display-name",
+              "api/account/list-owned-stores",
+              "api/account/create-store",
+              "api/account/list-developer-apps",
+              "api/account/create-developer-app",
+              "api/account/update-developer-app",
+              "api/account/delete-developer-app",
+              "api/account/rotate-developer-app-secret",
+              "api/account/list-premium-invoices"
             ]
           }
         ]

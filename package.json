@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build:previews": "node scripts/build-previews.mjs",
+    "build:owner": "node scripts/owner-reference.mjs",
     "build:directory": "node scripts/store-directory.mjs",
     "build:search": "esbuild scripts/docs-search.mjs --bundle --minify --target=es2021 --legal-comments=inline --outfile=docs-search.js",
     "build:icons": "node scripts/brand-icons.mjs",
