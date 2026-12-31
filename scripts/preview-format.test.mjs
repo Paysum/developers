@@ -81,7 +81,11 @@ test('published endpoint pages have native copyable requests and JSON status exa
     assert.ok(requests.includes('https://api.paysum.io/v1/'),file)
     assert.ok(!requests.includes('/v1/v1/'),file)
     assert.match(requests,/```bash cURL\ncurl -X /,file)
-    assert.match(requests,/```javascript JavaScript\nconst response = await fetch\(/,file)
+    const adjustment = /^customer-balance\/(add|deduct)-balance\.mdx$/.test(file)
+    const start = adjustment
+      ? /```javascript JavaScript\nconst adjustmentId = process\.env\.PAYSUM_ADJUSTMENT_ID\nif \(!adjustmentId\) throw new Error\("Set PAYSUM_ADJUSTMENT_ID"\)\nconst response = await fetch\(/
+      : /```javascript JavaScript\nconst response = await fetch\(/
+    assert.match(requests,start,file)
     assert.match(requests,/```python Python\n[\s\S]*?response\.raise_for_status\(\)/,file)
     assert.doesNotMatch(requests, /json=json\.loads\(/,file)
     if (['categories/add-category-product.mdx','categories/remove-category-product.mdx'].includes(file))
@@ -102,5 +106,28 @@ test('published endpoint pages have native copyable requests and JSON status exa
     for (const [,body] of responses.matchAll(/```json \d{3}\n([\s\S]*?)\n```/g)) {
       assert.equal(typeof JSON.parse(body),'object',file)
     }
+  }
+})
+
+test('balance examples keep the operation key in a header in each client', () => {
+  for (const [action, key] of [['add','credit-12345'], ['deduct','debit-12345']]) {
+    const path = '/v1/customer-balance/customers/'+action+'-balance'
+    const op = {method:'POST', path, auth:true, sample:{headers:{'Idempotency-Key':''},body:{}}}
+    const input = {headers:{'Idempotency-Key':key},body:{email:'demo@example.invalid',amount:3}}
+    const header = "-H 'Idempotency-Key: "+key+"'"
+    const curl = request(op,input)
+    assert.ok(curl.includes(header))
+    assert.equal(curl.split(key).length,2)
+    assert.equal(requestUrl(op,input),'https://api.paysum.io'+path)
+    const page = new URL('../api/customer-balance/'+action+'-balance.mdx',import.meta.url)
+    const md = readFileSync(page,'utf8')
+    const examples = md.match(/<RequestExample>([\s\S]+?)<\/RequestExample>/)[1]
+    assert.ok(examples.includes('-H "Idempotency-Key: ${PAYSUM_ADJUSTMENT_ID:?Set PAYSUM_ADJUSTMENT_ID}"'))
+    assert.ok(examples.includes('"Idempotency-Key": adjustmentId'))
+    assert.ok(examples.includes('"Idempotency-Key": os.environ["PAYSUM_ADJUSTMENT_ID"]'))
+    assert.equal(examples.split('Idempotency-Key').length,4)
+    assert.ok(!examples.includes(key))
+    assert.match(md,/"error": "idempotency_conflict"/)
+    assert.match(md,/"error": "update_failed"/)
   }
 })

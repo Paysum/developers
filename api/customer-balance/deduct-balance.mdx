@@ -6,6 +6,10 @@ icon: "wallet"
 
 `POST /v1/customer-balance/customers/deduct-balance`
 
+Choose a unique `Idempotency-Key` before each adjustment. Set `PAYSUM_ADJUSTMENT_ID` for the examples below or enter a key in the request editor. Use 1 to 128 ASCII letters, digits, periods, underscores, colons or hyphens. To retry a lost response, use the same API key, operation key and request body. A replay returns the current balance with `Idempotency-Replayed: true`. Changing the adjustment while reusing its key returns HTTP 409.
+
+Each request without a key counts as a new adjustment. Check the transaction history before retrying a request that had no key.
+
 <Accordion title="Edit JSON" icon="pen-to-square">
   <div id="paysum-preview-editor" />
 </Accordion>
@@ -107,6 +111,7 @@ Permission: `customer_balance_api`
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| `Idempotency-Key` | header | string | no | Keep the same key and payload when retrying one adjustment. |
 | `email` | body | string | yes | Customer email address. |
 | `amount` | body | number | yes | Positive amount to deduct. |
 | `reason` | body | string | no | Shown in the customer’s transaction history. |
