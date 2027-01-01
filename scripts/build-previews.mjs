@@ -1,6 +1,7 @@
 // npm run build:previews -- /path/to/verified/openapi.json
 import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { apiOrigin, json, request, requestUrl } from './preview-format.mjs'
+import { sampleLines } from './sample-lines.mjs'
 import { build } from 'esbuild'
 import assert from 'node:assert/strict'
 
@@ -135,13 +136,16 @@ const webhook = await readFile('webhooks.mdx','utf8')
 const payloads = Object.entries(events).map(([name,value])=>block('json',name,json(value)))
 updates.set('webhooks.mdx',webhook.replace(/<RequestExample>[\s\S]*?<\/RequestExample>/,
   ()=>panel('RequestExample',payloads)))
+const examples = {}
 for (const [file,md] of updates) {
   assert.equal(md.match(/<RequestExample[ >]/g)?.length,1,file)
   if (file !== 'webhooks.mdx') assert.equal(md.match(/<ResponseExample>/g)?.length,1,file)
+  const lines = sampleLines(md)
+  if (lines.length) examples['/'+file.slice(0,-4)] = lines
   if (await readFile(file,'utf8') !== md) await writeFile(file,md)
 }
 await build({
   entryPoints:['scripts/request-preview.mjs'],bundle:true,minify:true,target:'es2021',
-  outfile:'request-preview.js',define:{PREVIEW_DATA:JSON.stringify({routes,operations,events})},
+  outfile:'request-preview.js',define:{PREVIEW_DATA:JSON.stringify({routes,operations,events,examples})},
 })
 console.log(Object.keys(operations).length,'operations,',Object.keys(routes).length,'reference pages,',Object.keys(events).length,'webhooks')

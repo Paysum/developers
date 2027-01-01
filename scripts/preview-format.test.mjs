@@ -2,6 +2,32 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
 import { markup, request, requestUrl } from './preview-format.mjs'
+import { sampleLines, sampleReplacement } from './sample-lines.mjs'
+
+test('sample addresses come only from the matching published code line or table cell', () => {
+  const buyer = readFileSync(new URL('../api/customers/search-buyers.mdx',import.meta.url),'utf8')
+  const lines = sampleLines(buyer)
+  const token = '[email\u00a0protected]'
+  assert.deepEqual(sampleReplacement('    "email": "'+token+'",',lines), {token,value:'buyer@example.com'})
+  assert.equal(sampleReplacement('"email": "buyer@example.com",',lines), undefined)
+  assert.equal(sampleReplacement('"note": "'+token+'",',lines), undefined)
+  assert.equal(sampleReplacement(token,['a@example.org','b@example.org']), undefined)
+  assert.equal(sampleReplacement(token,['user@example.org.invalid']), undefined)
+  assert.equal(sampleReplacement(token,['owner@invalid.test']), undefined)
+  assert.deepEqual(sampleLines('Text buyer@example.com\n| email | `test@example.org` |\n'), ['test@example.org'])
+})
+
+test('import examples preserve the escaped CSV newline if a placeholder consumes its n', () => {
+  const md = readFileSync(new URL('../api/marketing/import-marketing-contacts.mdx',import.meta.url),'utf8')
+  const lines = sampleLines(md)
+  for (const source of ['"text": "email,name\\nbuyer@example.com,Alex"','"email,name\\nbuyer@example.com,Alex"']) {
+    for (const original of ['nbuyer@example.com', 'buyer@example.com']) {
+      const displayed = source.replace(original,'[email protected]')
+      const match = sampleReplacement(displayed,lines)
+      assert.equal(displayed.replace(match.token, match.value), source)
+    }
+  }
+})
 
 test('merchant input stays in a quoted cURL argument and never changes the origin', () => {
   const op = {method:'POST', path:'/v1/orders/{order_id}/events', auth:true, sample:{body:{}}}

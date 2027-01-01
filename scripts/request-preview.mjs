@@ -1,8 +1,9 @@
 import { origin, json, plain, request, markup } from './preview-format.mjs'
+import { sampleReplacement } from './sample-lines.mjs'
 
 // Render sample data only. Do not evaluate user markup, request credentials,
 // or call merchant endpoints. The only frame is the first-party demo checkout.
-const { routes, operations, events } = PREVIEW_DATA
+const { routes, operations, events, examples } = PREVIEW_DATA
 const mountId = 'paysum-request-preview'
 const checkout = 'POST /v1/checkout/sessions'
 const t = key => window.paysumLanguage?.text(key) || key
@@ -64,6 +65,21 @@ function displayDemo(sample, owner, signal) {
   dialog.showModal()
   close.focus()
 }
+function renderSamples(path) {
+  const lines = examples[path]
+  if (!lines) return
+  for (const el of document.querySelectorAll('#content-container .code-group pre.shiki .line, #content td code')) {
+    const match = sampleReplacement(el.textContent, lines)
+    if (!match || el.querySelector('a')) continue
+    // Keep syntax highlighting and the native Copy button. Never edit user input.
+    const nodes = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    for (let text; (text = nodes.nextNode());) {
+      if (!text.data.includes(match.token)) continue
+      text.data = text.data.replace(match.token, match.value)
+      break
+    }
+  }
+}
 let mounted
 function sync() {
   const locale=window.paysumLanguage?.code||'en'
@@ -71,6 +87,8 @@ function sync() {
   const article=document.querySelector('#content #paysum-preview-editor')
   const embed=path==='/embed', webhook=path==='/webhooks', all=path==='/api'
   const initial=routes[path] || (all || path==='/quickstart' ? checkout : null)
+  document.getElementById('content')?.toggleAttribute('data-paysum-reference',!!routes[path])
+  renderSamples(path)
   if (mounted?.path===path && article?.contains(mounted.root)) {
     if (mounted.locale!==locale) {
       mounted.locale=locale

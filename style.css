@@ -469,6 +469,30 @@ body:has(#page-context-menu [aria-expanded="true"]) #paysum-copy-notice {
   border-radius: 8px;
 }
 
+/* Let short values like "query" share space with longer field names.
+   The native table scroller remains available in narrow viewports. */
+#content[data-paysum-reference] table :is(td, th) {
+  min-width: 0;
+  padding-inline: 8px;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+#content[data-paysum-reference] table td:nth-last-child(3) {
+  min-width: 6.25rem;
+}
+#content[data-paysum-reference] table :is(td, th):first-child {
+  padding-inline-start: 0;
+  min-width: 8.5rem;
+}
+#content[data-paysum-reference] table :is(td, th):last-child {
+  padding-inline-end: 0;
+  min-width: 6rem;
+}
+#content[data-paysum-reference] table td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* Editable examples use plain text and the same controls on every reference page. */
 #paysum-request-preview, .ps-try-modal {
   --ps-edge: color-mix(in srgb, currentColor 16%, transparent);
