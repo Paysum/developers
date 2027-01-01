@@ -186,6 +186,7 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 | `client_reference_id` | body | string | no | Your own identifier for this checkout, echoed back in webhooks. |
 | `hide_navbar` | body | boolean | no | Hide the store navbar on the checkout page. |
 | `hide_footer` | body | boolean | no | Hide the store footer on the checkout page. |
+| `coupon_code` | body | string | no | Up to 50 characters. Inline checkout applies the code immediately. Hosted checkout prefills and validates it on the payment page. |
 | `disable_coupons` | body | boolean | no | Prevent coupon codes for this session. |
 | `disable_gift_cards` | body | boolean | no | Prevent gift card redemption for this session. |
 

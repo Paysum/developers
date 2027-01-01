@@ -10,18 +10,28 @@ const base = new URL(spec.servers[0].url)
 assert.equal(base.href, apiOrigin+'/v1', 'Use the public v1 OpenAPI specification')
 const routes = {}
 const operations = {}
+const balanceWrites = new Set([
+  'POST /v1/customer-balance/customers/add-balance',
+  'POST /v1/customer-balance/customers/deduct-balance',
+])
 const example = media => media?.content?.['application/json']?.example
 const resolve = part => part.$ref ? spec.components.responses[part.$ref.split('/').at(-1)] : part
 for (const [suffix, methods] of Object.entries(spec.paths)) {
   const path = base.pathname + suffix
   for (const [verb, operation] of Object.entries(methods)) {
     const method = verb.toUpperCase()
+    const id = method + ' ' + path
+    const requiresIdempotencyKey = balanceWrites.has(id)
+    if (requiresIdempotencyKey) {
+      const key = operation.parameters?.find(p => p.in === 'header' && p.name === 'Idempotency-Key')
+      assert.equal(key?.required, true, id + ' requires Idempotency-Key in the input specification')
+    }
     const sample = {}
     for (const p of operation.parameters || []) {
       if (p.in === 'header' && p.name === 'Idempotency-Key') {
         // Let the reader supply a unique key. A fixed example could replay
         // an earlier creation when the snippet is copied a second time.
-        sample.headers = { 'Idempotency-Key': '' }
+        if (!requiresIdempotencyKey) sample.headers = { 'Idempotency-Key': '' }
         continue
       }
       if (!['query','path'].includes(p.in)) continue
@@ -45,7 +55,8 @@ for (const [suffix, methods] of Object.entries(spec.paths)) {
       if (value) responses[code] = value
     }
     assert.ok(Object.keys(responses).some(code => code.startsWith('4')), method + ' ' + path)
-    operations[method + ' ' + path] = {
+    operations[id] = {
+      ...(requiresIdempotencyKey ? {requiresIdempotencyKey} : {}),
       method,path,auth:!!operation.security?.length,sample,responses,
       reference: new URL(operation.externalDocs.url).pathname,
       editable: operation['x-required-permission'] !== 'store:delete' &&
@@ -67,19 +78,38 @@ function javascript(op) {
   const options = ['  method: '+JSON.stringify(op.method)]
   const headers = []
   if (op.auth) headers.push('    Authorization: "Bearer " + process.env.PAYSUM_API_KEY')
+  if (op.requiresIdempotencyKey) headers.push('    "Idempotency-Key": operationId')
   if (op.sample.body) headers.push('    "Content-Type": "application/json"')
   if (headers.length) options.push('  headers: {\n'+headers.join(',\n')+'\n  }')
   if (op.sample.body) options.push('  body: JSON.stringify('+json(op.sample.body).replaceAll('\n', '\n  ')+')')
-  return 'const response = await fetch('+JSON.stringify(requestUrl(op,op.sample))+', {\n'+
+  const setup = op.requiresIdempotencyKey ? [
+    'const operationId = process.env.PAYSUM_IDEMPOTENCY_KEY',
+    'if (!operationId || !/^[a-zA-Z0-9_.:-]{1,128}$/.test(operationId)) {',
+    '  throw new Error("Set the saved adjustment ID in PAYSUM_IDEMPOTENCY_KEY")',
+    '}',
+    '',
+  ].join('\n') : ''
+  return setup+'const response = await fetch('+JSON.stringify(requestUrl(op,op.sample))+', {\n'+
     options.join(',\n')+'\n})\nconst data = await response.json()\n'+
     'if (!response.ok) throw new Error(data.message || data.error || String(response.status))'
 }
 function python(op) {
   const lines = []
   if (op.auth) lines.push('import os')
-  lines.push('import requests', '', 'response = requests.' + op.method.toLowerCase() + '(',
+  if (op.requiresIdempotencyKey) lines.push('import re')
+  lines.push('import requests', '')
+  if (op.requiresIdempotencyKey) lines.push(
+    'operation_id = os.environ["PAYSUM_IDEMPOTENCY_KEY"]',
+    'if not re.fullmatch(r"[a-zA-Z0-9_.:-]{1,128}", operation_id):',
+    '    raise ValueError("Set the saved adjustment ID in PAYSUM_IDEMPOTENCY_KEY")',
+    '',
+  )
+  lines.push('response = requests.' + op.method.toLowerCase() + '(',
     '    ' + JSON.stringify(requestUrl(op,op.sample)) + ',')
-  if (op.auth) lines.push('    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},')
+  if (op.auth) {
+    const key = op.requiresIdempotencyKey ? ', "Idempotency-Key": operation_id' : ''
+    lines.push('    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]'+key+'},')
+  }
   if (op.sample.body) {
     // Translate literals outside strings so the sample stays editable as a Python dictionary.
     const body = json(op.sample.body).replace(/"(?:\\.|[^"\\])*"|true|false|null/g, token => {

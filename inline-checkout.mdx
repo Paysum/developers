@@ -36,6 +36,9 @@ The response has no hosted URL. Save `id` against order 4821. Show only the retu
   "currency": "USD",
   "expires_at": "2027-01-02T10:00:00.000Z",
   "line_items": 1,
+  "coupons_enabled": true,
+  "coupon_code": null,
+  "coupon_discount": 0,
   "payment_methods": [{ "id": "stripe", "total_amount": 24 }],
   "questions": [],
   "requirements": { "billing": false, "terms": null, "immediate": false }
@@ -45,6 +48,33 @@ The response has no hosted URL. Save `id` against order 4821. Show only the retu
 Render each question's `label` and `hint` as text. Respect `required`. For `text` and `link` fields, send the response string in `answers[question.id]`. For a checked `agreement` or `confirmation`, send `JSON.stringify([question.label, question.hint])`. Leave unchecked optional answers out. Links must start with HTTPS.
 
 If `requirements.billing` is true, collect `billing_address`. If `terms` is present, display the terms and collect `store_terms_accepted`. If `immediate` is true, collect `immediate_delivery_requested`. Send each boolean only after the buyer agrees.
+
+### Coupons
+
+Apply a code at creation or edit the same pending session. Coupons are enabled by default. To disable them, set `disable_coupons: true`.
+
+```http
+POST /v1/checkout/sessions
+Idempotency-Key: order-4822-attempt-1
+
+{"ui_mode":"inline","client_reference_id":"4822",
+ "customer_email":"buyer@example.com","coupon_code":"SAVE10",
+ "line_items":[{"name":"Tide Atlas","price":24,"quantity":1}]}
+
+POST /v1/checkout/sessions/{session_id}/coupon
+
+{"coupon_code":"SAVE20"}
+
+POST /v1/checkout/sessions/{session_id}/coupon
+
+{"coupon_code":null,"quote_id":"<latest quote_id>"}
+
+POST /v1/checkout/sessions/{session_id}/payment
+
+{"payment_method":"stripe","quote_id":"<latest quote_id>"}
+```
+
+Each edit returns the updated session. Show the buyer the new totals and methods, including free checkout. Send the latest quote ID with every subsequent edit and payment, even after removal. On HTTP 409, retrieve the session again.
 
 ## 2. Start or resume payment
 
@@ -120,7 +150,7 @@ Resend delivery emails through your own email service. The manual resend endpoin
 
 ## Supported orders
 
-Inline checkout supports one-time digital products and custom items. Use up to 100 lines, with up to 10,000 units per line. Use a store currency with at most two decimal places. Redirect-only methods, shipped products, subscriptions, required Discord connections, coupons and gift cards are unavailable. A store with no compatible method gets `inline_unavailable` instead of a hosted link.
+Inline checkout supports one-time digital products and custom items. Use up to 100 lines, with up to 10,000 units per line. Use a store currency with at most two decimal places. Redirect-only methods, shipped products, subscriptions, required Discord connections and gift cards are unavailable. A store with no compatible method gets `inline_unavailable` instead of a hosted link.
 
 Cards require a connected Stripe account with a webhook secret. Automatic tax, business detail collection and paid invoice generation must be off for this integration. Leave at least 31 minutes on the session to start card payment. Card payments have up to one hour to complete. Crypto quotes last up to 15 minutes. A shorter session deadline always wins. No checkout redirect URLs are accepted.
 
