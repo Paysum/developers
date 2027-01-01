@@ -1,0 +1,119 @@
+---
+title: "Preview public listing"
+description: "Preview public product or store details without saving them. Supply your own Browserbase key for this request. Browserbase receives the URL and may charge for extraction. Review prices in the source currency."
+icon: "package"
+---
+
+`POST /v1/imports/preview`
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://api.paysum.io/v1/imports/preview' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "url": "https://shop.example.com/products/notebook",
+    "target": "editor",
+    "browserbase_key": "replace_with_your_browserbase_key",
+    "confirm": true
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/imports/preview", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "url": "https://shop.example.com/products/notebook",
+    "target": "editor",
+    "browserbase_key": "replace_with_your_browserbase_key",
+    "confirm": true
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/imports/preview",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "url": "https://shop.example.com/products/notebook",
+      "target": "editor",
+      "browserbase_key": "replace_with_your_browserbase_key",
+      "confirm": True
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "listing": {
+    "title": "Notebook",
+    "description": "A printable notebook.",
+    "price": 15,
+    "currency": "USD"
+  }
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `listing_preview:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `30` / `1h` · `1000` / `1h`
+
+Use a secret from your server environment. Keep real credentials out of examples, logs and client code.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `url` | body | `uri (≤ 2048)` | yes | `"https://shop.example.com/products/notebook"` |
+| `target` | body | `editor, first-product, store` | yes | `"editor"` |
+| `browserbase_key` | body | `string (≤ 512)` | yes | `writeOnly` |
+| `confirm` | body | `true` | yes | `true` |
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

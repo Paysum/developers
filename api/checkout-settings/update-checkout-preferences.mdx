@@ -94,13 +94,22 @@ data = response.json()
 
 ```json 200
 {
-  "updated_at": "2027-01-18T12:00:00Z",
+  "updated_at": "2027-01-18T12:01:00Z",
   "preferences": {
-    "questions": [],
+    "questions": [
+      {
+        "id": "license",
+        "kind": "agreement",
+        "label": "I accept the license terms.",
+        "hint": "",
+        "required": true,
+        "product": ""
+      }
+    ],
     "cashbackPercent": 0,
     "cashbackBadge": true,
     "scheme": "system",
-    "switchable": false,
+    "switchable": true,
     "radius": 10,
     "spacing": "Regular",
     "borders": "Regular",

@@ -15,7 +15,7 @@ curl -X PATCH 'https://api.paysum.io/v1/store/notifications' \
   --data '{
     "events": [
       {
-        "event": "out_of_stock",
+        "event": "purchase",
         "email": true
       }
     ]
@@ -32,7 +32,7 @@ const response = await fetch("https://api.paysum.io/v1/store/notifications", {
   body: JSON.stringify({
     "events": [
       {
-        "event": "out_of_stock",
+        "event": "purchase",
         "email": true
       }
     ]
@@ -52,7 +52,7 @@ response = requests.patch(
     json={
       "events": [
         {
-          "event": "out_of_stock",
+          "event": "purchase",
           "email": True
         }
       ]
@@ -128,7 +128,7 @@ Read the latest version before editing. On a conflict, read it again and reconci
 | Name | In | Type | Required | Example |
 | --- | --- | --- | --- | --- |
 | `events` | body | `object[] (1–5)` | no | — |
-| `events[].event` | body | `purchase, out_of_stock, restocked, viewers_100, first_100_revenue` | yes | `"out_of_stock"` |
+| `events[].event` | body | `purchase, out_of_stock, restocked, viewers_100, first_100_revenue` | yes | `"purchase"` |
 | `events[].pwa` | body | `boolean` | no | — |
 | `events[].push` | body | `boolean` | no | — |
 | `events[].email` | body | `boolean` | no | `true` |

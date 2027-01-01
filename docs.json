@@ -446,7 +446,8 @@
               "api/catalog/import-store-data",
               "api/catalog/replace-imported-catalog",
               "api/catalog/get-shopify-sync",
-              "api/catalog/set-shopify-sync"
+              "api/catalog/set-shopify-sync",
+              "api/catalog/preview-public-listing"
             ]
           },
           {
