@@ -469,6 +469,17 @@ body:has(#page-context-menu [aria-expanded="true"]) #paysum-copy-notice {
   border-radius: 8px;
 }
 
+/* Start wide examples at the first character, including in RTL guides.
+   Isolate inline paths and field names from the surrounding punctuation. */
+html[dir="rtl"] :is(.code-group, .code-block, pre, #paysum-copy-manual textarea) {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="rtl"] code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 /* Let short values like "query" share space with longer field names.
    The native table scroller remains available in narrow viewports. */
 #content[data-paysum-reference] table :is(td, th) {
