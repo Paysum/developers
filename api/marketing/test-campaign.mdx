@@ -1,0 +1,115 @@
+---
+title: "Test campaign"
+description: "Send a real test email to up to three addresses. The store limit is 15 tests an hour."
+icon: "mail"
+---
+
+`POST /v1/marketing/campaigns/{campaign_id}/test`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://api.paysum.io/v1/marketing/campaigns/c61e0dba-d006-4ca6-933c-11455e4677a4/test' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "to": [
+      "buyer@example.com"
+    ]
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/marketing/campaigns/c61e0dba-d006-4ca6-933c-11455e4677a4/test", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "to": [
+      "buyer@example.com"
+    ]
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/marketing/campaigns/c61e0dba-d006-4ca6-933c-11455e4677a4/test",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "to": [
+        "buyer@example.com"
+      ]
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "sent": [
+    "buyer@example.com"
+  ]
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `campaign_delivery:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `campaign_id` | path | `UUID` | yes | `"c61e0dba-d006-4ca6-933c-11455e4677a4"` |
+| `to` | body | `email (≤ 254)[] (1–3)` | yes | — |
+
+[Get campaign results](/api/marketing/get-campaign-results)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

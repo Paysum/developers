@@ -28,7 +28,7 @@ for (const [suffix, methods] of Object.entries(spec.paths)) {
       // not literal parameter names (e.g. created_at[gte]).
       // Do not constrain a list to a sample ID or require a second grant
       // just because a matching resource has a detail example.
-      const value = p.example ?? (operation['x-mcp-tool'] ? undefined : ({ limit: 10, offset: 0 })[p.name])
+      const value = p.example ?? (operation['x-mcp-tool'] || operation['x-store-operation'] ? undefined : ({ limit: 10, offset: 0 })[p.name])
       if (value === undefined && !p.required) continue
       assert.notEqual(value, undefined, 'Missing sample for '+p.name)
       sample[p.in] ??= {}
@@ -47,7 +47,9 @@ for (const [suffix, methods] of Object.entries(spec.paths)) {
     operations[method + ' ' + path] = {
       method,path,auth:!!operation.security?.length,sample,responses,
       reference: new URL(operation.externalDocs.url).pathname,
-      editable: operation['x-required-permission'] !== 'store:delete',
+      editable: operation['x-required-permission'] !== 'store:delete' &&
+        !JSON.stringify(operation.requestBody ?? {}).includes('"writeOnly":true') &&
+        !operation['x-required-permission']?.startsWith('stock_items:'),
     }
   }
 }
@@ -109,7 +111,7 @@ for (const file of await readdir('api',{recursive:true})) {
   const operation = md.match(/^`((?:GET|POST|DELETE|PUT|PATCH) [^\s`]+)`/m)?.[1] ||
     (path==='/api/theme/port' && 'POST /v1/theme/port')
   if (!operation) {
-    assert.ok(['/api/errors','/api/rate-limits','/api/migration','/api/operations','/api/group-quickstart'].includes(path),path)
+    assert.ok(['/api/errors','/api/rate-limits','/api/migration','/api/operations','/api/group-quickstart','/api/dashboard'].includes(path),path)
     continue
   }
   assert.ok(operations[operation],operation)

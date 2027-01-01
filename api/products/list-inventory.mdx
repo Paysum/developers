@@ -1,0 +1,118 @@
+---
+title: "List inventory"
+description: "Read effective stock and warning thresholds for 200 products and their variants. Null stock means unlimited."
+icon: "package"
+---
+
+`GET /v1/inventory`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET 'https://api.paysum.io/v1/inventory?offset=0' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/inventory?offset=0", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.paysum.io/v1/inventory?offset=0",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "products": [
+    {
+      "id": "448a2454-5f8e-4fc2-8e88-80bb8014a27e",
+      "name": "Winter collection",
+      "stock": 10,
+      "hasBaseOption": true,
+      "baseName": "Standard",
+      "rules": {
+        "low": 10,
+        "critical": 3,
+        "lowColor": "#065cff",
+        "criticalColor": "#065cff",
+        "emptyColor": "#065cff"
+      },
+      "variants": [
+        {
+          "id": "pro",
+          "name": "Pro",
+          "stock": 10
+        }
+      ]
+    }
+  ],
+  "nextOffset": null
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `inventory:read`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `1000` / `1h`
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `offset` | query | `integer [0, 1000000]` | no | `0` |
+
+[Get product activity](/api/products/get-product-activity) · [Get product key count](/api/products/get-product-key-count) · [Get product settings](/api/products/get-product-settings) · [Get product delivery](/api/products/get-product-delivery)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)

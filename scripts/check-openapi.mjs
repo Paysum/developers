@@ -25,9 +25,15 @@ export async function fullOpenApi(store, reference) {
     const target = doc.paths[path] ??= {}
     for (const [method, operation] of Object.entries(methods)) {
       const page = target[method]
-      operation['x-mcp-tool'] = operation.operationId
+      const field = operation['x-owner-only'] ? 'x-store-operation' : 'x-mcp-tool'
+      const other = operation['x-owner-only'] ? 'x-mcp-tool' : 'x-store-operation'
+      assert.equal(operation[other], undefined)
+      if (operation[field]) assert.equal(operation[field], operation.operationId)
+      operation[field] = operation.operationId
       if (page) {
-        assert.equal(page['x-mcp-tool'], operation.operationId)
+        assert.equal(page[field], operation.operationId)
+        assert.equal(page[other], undefined)
+        assert.equal(page['x-owner-only'], operation['x-owner-only'])
         for (const field of ['operationId', 'tags', 'summary', 'description', 'externalDocs'])
           if (page[field] !== undefined) operation[field] = page[field]
         if (page.parameters) {
@@ -141,10 +147,12 @@ export async function checkOpenApi(store, reference) {
   const published = examples
   for (const [path, methods] of Object.entries(pages.paths)) {
     for (const [method, page] of Object.entries(methods)) {
-      const name = page['x-mcp-tool']
+      const name = page['x-mcp-tool'] ?? page['x-store-operation']
       if (!name) continue
       const operation = api.paths[path]?.[method]
       assert.equal(operation?.operationId, name)
+      assert.equal(page['x-owner-only'], operation['x-owner-only'], name)
+      assert.equal(page['x-owner-only'] ? page['x-mcp-tool'] : page['x-store-operation'], undefined, name)
       const body = json(page.requestBody)?.example
       if (body !== undefined) check(name + ' request', json(operation.requestBody), body)
       for (const [status, response] of Object.entries(page.responses)) {

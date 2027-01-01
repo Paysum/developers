@@ -6,7 +6,8 @@ const quote = value => "'" + value.replaceAll("'", "'\"'\"'") + "'"
 export const plain = value => !!value && typeof value === 'object' && !Array.isArray(value)
 export function requestUrl(op, input) {
   const path = op.path.replace(/{(\w+)}/g, (_, key) => {
-    const value = input.path?.[key]
+    const raw = input.path?.[key]
+    const value = Number.isSafeInteger(raw) && raw >= 0 ? String(raw) : raw
     if (typeof value !== 'string' || !value || value==='.' || value==='..') throw Error()
     return encodeURIComponent(value)
   })

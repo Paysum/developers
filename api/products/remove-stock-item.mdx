@@ -1,0 +1,98 @@
+---
+title: "Remove stock item"
+description: "Remove one unsold delivery key by its zero-based index. Supply the version from the inventory list."
+icon: "package"
+---
+
+`DELETE /v1/products/{product_id}/stock-items/{index}`
+
+<RequestExample>
+
+```bash cURL
+curl -X DELETE 'https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e/stock-items/0?expected_updated_at=2027-01-18T12%3A00%3A00Z' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e/stock-items/0?expected_updated_at=2027-01-18T12%3A00%3A00Z", {
+  method: "DELETE",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY
+  }
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.delete(
+    "https://api.paysum.io/v1/products/448a2454-5f8e-4fc2-8e88-80bb8014a27e/stock-items/0?expected_updated_at=2027-01-18T12%3A00%3A00Z",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "count": 1,
+  "enabled": true,
+  "updated_at": "2027-01-18T12:01:00Z"
+}
+```
+
+```json 401
+{
+  "error": "invalid_api_key",
+  "message": "Invalid API key"
+}
+```
+
+```json 403
+{
+  "error": "permission_denied",
+  "message": "API key does not have any Store API permission. Create a new key with this permission."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 1000 requests per hour.",
+  "retry_after": 60
+}
+```
+
+```json 500
+{
+  "error": "internal_error",
+  "message": "The Store API request failed"
+}
+```
+
+</ResponseExample>
+
+Requires `stock_items:write`. Only the current store owner can grant this permission. Full access, OAuth and MCP exclude it.
+
+[Rate limits](/api/rate-limits) · `30` / `1h` · `1000` / `1h`
+
+Read the latest version before editing. On a conflict, read it again and reconcile the change before retrying.
+
+| Name | In | Type | Required | Example |
+| --- | --- | --- | --- | --- |
+| `product_id` | path | `UUID` | yes | `"448a2454-5f8e-4fc2-8e88-80bb8014a27e"` |
+| `index` | path | `integer [0, 10000000]` | yes | `0` |
+| `variant_id` | query | `string (≤ 100)` | no | — |
+| `expected_updated_at` | query | `date-time` | yes | `"2027-01-18T12:00:00Z"` |
+
+[List stock items](/api/products/list-stock-items) · [Get product](/api/products/get-product) · [List products](/api/products/list-products) · [Add stock items](/api/products/add-stock-items)
+
+[Dashboard actions in v1](/api/dashboard) · [Store API directory](/api/operations) · [Authentication](/authentication) · [Errors](/api/errors)
