@@ -20,6 +20,7 @@ Store and Payments API errors include a machine-readable `error` code and a huma
 | Code | Status | Meaning |
 | --- | --- | --- |
 | `invalid_request` | 400 | A required field is missing or has the wrong type. |
+| `invalid_coupon` | 400 | The coupon cannot be used for this checkout. Let the buyer change or remove the code. |
 | `product_not_found` | 400 | A product in `product_ids` does not exist in this store. |
 | `insufficient_stock` | 400 | Not enough stock for the requested quantity. |
 | `insufficient_balance` | 400 | The wallet or customer balance is too low. |
@@ -32,6 +33,7 @@ Store and Payments API errors include a machine-readable `error` code and a huma
 | `not_found` | 404 | The resource does not exist in this store. |
 | `session_not_found` | 404 | No such checkout session in this store. |
 | `method_not_allowed` | 405 | The path exists but not with this HTTP method. |
+| `checkout_changed` | 409 | Check the inline session status. If it is pending, refresh the quote and ask the buyer to review the total. |
 | `conflict` | 409 | A coupon code is taken, or the resource changed. Retry the latter. |
 | `build_failed` | 422 | The theme did not compile. The message lists the first errors. |
 | `rate_limit_exceeded` | 429 | The hourly limit for this key was reached. |

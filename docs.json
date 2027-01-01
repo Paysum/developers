@@ -466,6 +466,7 @@
               "api/checkout/list-sessions",
               "api/checkout/get-session",
               "api/checkout/cancel-session",
+              "api/checkout/inline-quote",
               "api/checkout/inline-payment",
               "api/checkout/refund-session",
               "api/checkout/public-session",

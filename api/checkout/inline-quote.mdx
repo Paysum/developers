@@ -1,0 +1,129 @@
+---
+title: "Quote inline checkout"
+description: "Check a discount code and get payment totals for a pending inline session."
+icon: "ticket"
+---
+
+`POST /v1/checkout/sessions/{session_id}/quote`
+
+<Accordion title="Edit JSON" icon="pen-to-square">
+  <div id="paysum-preview-editor" />
+</Accordion>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST 'https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6/quote' \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "coupon_code": "SAVE10"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6/quote", {
+  method: "POST",
+  headers: {
+    Authorization: "Bearer " + process.env.PAYSUM_API_KEY,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    "coupon_code": "SAVE10"
+  })
+})
+const data = await response.json()
+if (!response.ok) throw new Error(data.message || data.error || String(response.status))
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6/quote",
+    headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
+    json={
+      "coupon_code": "SAVE10"
+    },
+    timeout=30,
+)
+response.raise_for_status()
+data = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "id": "cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6",
+  "currency": "USD",
+  "total_amount": 19.99,
+  "coupon_code": "SAVE10",
+  "coupon_discount": 10,
+  "payment_methods": [
+    {
+      "id": "stripe",
+      "total_amount": 19.99
+    }
+  ]
+}
+```
+
+```json 400
+{
+  "error": "invalid_coupon",
+  "message": "This discount code cannot be applied."
+}
+```
+
+```json 401
+{
+  "error": "unauthorized",
+  "message": "Missing or invalid Authorization header. Use: Bearer sk_..."
+}
+```
+
+```json 404
+{
+  "error": "session_not_found",
+  "message": "Checkout session not found"
+}
+```
+
+```json 409
+{
+  "error": "checkout_changed",
+  "message": "The checkout changed. Review it before paying."
+}
+```
+
+```json 429
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Maximum 300 requests per hour.",
+  "retry_after": 1260
+}
+```
+
+</ResponseExample>
+
+Requires `checkout_api`.
+
+[Rate limits](/api/rate-limits) · `300` / `1h`
+
+Request a quote from your server. It leaves the session unchanged and reserves neither stock nor coupon usage. Send `{}` to see prices without a coupon.
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `session_id` | path | `string` | yes | ID returned by Create session. |
+| `coupon_code` | body | `string` | no | Code entered by the buyer. Only available when the session allows coupons. |
+| `customer_email` | body | `string` | no | Buyer email for this quote. If you supplied an email at creation, use the same address. |
+
+The response includes the savings in `coupon_discount` and the discounted subtotal in `total_amount`. Show the buyer the selected method's `total_amount` from `payment_methods` and save it on your server. It includes any payment method fees or discounts.
+
+To [start payment](/api/checkout/inline-payment) with the discount, send the returned `coupon_code` and the selected method's amount as `expected_total_amount`. Paysum checks the coupon again at payment.
+
+[Inline checkout](/inline-checkout) · [Create session](/api/checkout/create-session) · [Errors](/api/errors)

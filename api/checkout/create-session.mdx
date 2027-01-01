@@ -163,18 +163,18 @@ data = response.json()
 
 </ResponseExample>
 
-Creates a hosted checkout session and returns the URL to redirect your customer to. Pass either `line_items` (custom priced items) or `product_ids` (products from your store, delivered automatically) - not both.
+Create a hosted or inline session. Choose either `line_items` for custom prices or `product_ids` for products from your store.
 
 Permission: `checkout_api`
 
-Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse the same key and body after a timeout. Paysum returns `200` with `Idempotency-Replayed: true` when it returns an existing session, or `409` if the body changed. The key is scoped to the API key.
+`Idempotency-Key` is a required header for inline checkout and an optional one for hosted checkout. Use 1–128 letters, numbers, or `._:-`. Reuse the same key and body after a timeout. Paysum returns `200` with `Idempotency-Replayed: true` when it returns an existing session, or `409` if the body changed. The key is scoped to the API key.
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `line_items` | body | object[] | no | Custom items with their own name and price. Required unless `product_ids` is set. |
 | `product_ids` | body | object[] | no | Products from your store. Stock is checked and delivery is handled for you. Required unless `line_items` is set. |
-| `ui_mode` | body | string | no | Defaults to `hosted`. For [inline checkout](/inline-checkout), send `inline` with a scoped key, buyer email and Idempotency-Key header. Omit redirect URLs. |
-| `customer_email` | body | string | no | Required for inline checkout. Prefills the email field on hosted checkout. |
+| `ui_mode` | body | string | no | Defaults to `hosted`. For [inline checkout](/inline-checkout), send `inline` with a scoped key and omit redirect URLs. |
+| `customer_email` | body | string or null | no | Prefills the email field on hosted checkout. For inline checkout, provide the buyer's email now to bind it to the session, or omit it or send `null` and supply it at payment. |
 | `customer_name` | body | string | no | Prefills the customer name. |
 | `success_url` | body | string | no | Where the customer lands after paying. |
 | `cancel_url` | body | string | no | Where the customer lands if they abandon checkout. |
@@ -197,7 +197,7 @@ Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **H
 
 ## Use the response
 
-For [inline checkout](/inline-checkout), render the returned options and start payment on your server with `POST /v1/checkout/sessions/{session_id}/payment`. For hosted checkout, redirect the buyer to `url`. Save the session `id` with your order so your server can [look up the session](/api/checkout/get-session) later. A new session has `status: "pending"`; creating it does not confirm payment.
+For [inline checkout](/inline-checkout), render the returned options. If the buyer enters a discount code, send it to the [quote endpoint](/api/checkout/inline-quote) before you [start payment](/api/checkout/inline-payment). For hosted checkout, redirect the buyer to `url`. Save the session `id` with your order so your server can [look up the session](/api/checkout/get-session) later. A new session has `status: "pending"`. Confirm payment before delivery.
 
 For custom `line_items`, fulfill the order only after you receive and verify the `checkout.session.completed` [webhook](/webhooks). For `product_ids`, Paysum uses the catalog prices and delivery settings.
 

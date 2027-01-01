@@ -18,6 +18,9 @@ curl -X POST 'https://api.paysum.io/v1/checkout/sessions/cs_9f2c4e1a7b3d4c5e8f90
   -H 'Content-Type: application/json' \
   --data '{
     "payment_method": "stripe",
+    "customer_email": "jane@example.com",
+    "coupon_code": "SAVE10",
+    "expected_total_amount": 19.99,
     "answers": {}
   }'
 ```
@@ -31,6 +34,9 @@ const response = await fetch("https://api.paysum.io/v1/checkout/sessions/cs_9f2c
   },
   body: JSON.stringify({
     "payment_method": "stripe",
+    "customer_email": "jane@example.com",
+    "coupon_code": "SAVE10",
+    "expected_total_amount": 19.99,
     "answers": {}
   })
 })
@@ -47,6 +53,9 @@ response = requests.post(
     headers={"Authorization": "Bearer " + os.environ["PAYSUM_API_KEY"]},
     json={
       "payment_method": "stripe",
+      "customer_email": "jane@example.com",
+      "coupon_code": "SAVE10",
+      "expected_total_amount": 19.99,
       "answers": {}
     },
     timeout=30,
@@ -63,7 +72,7 @@ data = response.json()
 {
   "id": "cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6",
   "status": "processing",
-  "total_amount": 29.99,
+  "total_amount": 19.99,
   "currency": "USD",
   "expires_at": "2026-03-04T20:20:00.000Z",
   "payment": {
@@ -94,6 +103,13 @@ data = response.json()
 }
 ```
 
+```json 409
+{
+  "error": "checkout_changed",
+  "message": "The checkout changed. Review it before paying."
+}
+```
+
 ```json 429
 {
   "error": "rate_limit_exceeded",
@@ -121,10 +137,15 @@ Send the client secret only to the intended buyer. Never store it in logs or URL
 | --- | --- | --- | --- | --- |
 | `session_id` | path | `string` | yes | ID returned by Create session. |
 | `payment_method` | body | `string` | yes | Use one of the returned payment method IDs. |
+| `customer_email` | body | `string` | no | Required to start payment if the session has no buyer email. |
+| `coupon_code` | body | `string` | no | Use the code from the buyer's [quote](/api/checkout/inline-quote). |
+| `expected_total_amount` | body | `number` | no | Required with a coupon. Use the quoted total for the selected payment method, including fees and discounts. |
 | `answers` | body | `object` | no | Map question IDs to the answers the buyer supplied. |
 | `billing_address` | body | `string (≤ 500)` | no | Required when billing is requested. |
 | `store_terms_accepted` | body | `boolean` | no | Send true only after the buyer has accepted the terms. |
 | `immediate_delivery_requested` | body | `boolean` | no | Send true only after the buyer requests immediate delivery. |
+
+To resume a processing payment, send the same `payment_method`. If the result is uncertain, [retrieve the session](/api/checkout/get-session) before retrying.
 
 [Inline checkout](/inline-checkout)
 

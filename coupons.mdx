@@ -40,7 +40,7 @@ Under **Product eligibility**, choose **Exclude specific products**, then search
 
 Use **Product discounts** to set different values under the same code. Leave a field blank to use the default. A fixed override applies once per product, including across variants. The default fixed amount applies once to the remaining eligible items.
 
-The creator of a hosted checkout session can disable coupons for that session. In that case, a store coupon does not override the session configuration.
+For [inline checkout](/inline-checkout), [quote the code](/api/checkout/inline-quote) and submit it with the selected payment total on the same session. Setting `disable_coupons` at creation prevents coupon use on either a hosted or an inline session.
 
 ## If something does not work
 

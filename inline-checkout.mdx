@@ -10,7 +10,9 @@ Your server calls the Checkout API. Keep the store key, session ID and order ID 
 
 ## 1. Create a session on your server
 
-Use a key with `checkout_api`, a unique order reference, the buyer's email and a stable `Idempotency-Key`. Reuse the same key and body after a timeout. Set prices from your own server records or pass [catalog product IDs](/api/checkout/create-session). Never accept the price or a provider reference from the browser.
+Use a key with `checkout_api`, a unique order reference and a stable `Idempotency-Key`. Reuse the same key and body after a timeout. Set prices from your own server records or pass [catalog product IDs](/api/checkout/create-session). Never accept the price or a provider reference from the browser.
+
+To show payment methods and questions before asking for an email address, omit `customer_email` or send `null`. Collect it before payment. If you send an email address at creation, Paysum validates it and ties it to this session.
 
 ```bash
 curl https://api.paysum.io/v1/checkout/sessions \
@@ -20,7 +22,6 @@ curl https://api.paysum.io/v1/checkout/sessions \
   -d '{
     "ui_mode": "inline",
     "client_reference_id": "4821",
-    "customer_email": "buyer@example.com",
     "line_items": [{"name": "Tide Atlas", "price": 24, "quantity": 1}]
   }'
 ```
@@ -46,16 +47,50 @@ Render each question's `label` and `hint` as text. Respect `required`. For `text
 
 If `requirements.billing` is true, collect `billing_address`. If `terms` is present, display the terms and collect `store_terms_accepted`. If `immediate` is true, collect `immediate_delivery_requested`. Send each boolean only after the buyer agrees.
 
+### Apply a discount code
+
+When the buyer enters a code, [request a quote](/api/checkout/inline-quote) for the same pending session. Skip this step if you set `disable_coupons` at creation.
+
+```bash
+curl "https://api.paysum.io/v1/checkout/sessions/$SESSION_ID/quote" \
+  -H "Authorization: Bearer $PAYSUM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"coupon_code": "SAVE10", "customer_email": "buyer@example.com"}'
+```
+
+Show the savings and replace the payment options with the quoted methods. To remove the code, request a new quote with `{}`. Neither request changes the session or reserves the discount.
+
+```json
+{
+  "id": "cs_9f2c4e1a7b3d4c5e8f90a1b2c3d4e5f6",
+  "currency": "USD",
+  "total_amount": 14,
+  "coupon_code": "SAVE10",
+  "coupon_discount": 10,
+  "payment_methods": [{ "id": "stripe", "total_amount": 14 }]
+}
+```
+
 ## 2. Start or resume payment
 
-`POST /v1/checkout/sessions/{session_id}/payment` uses the same server credential. Submit the selected method and the buyer's answers. For a card, the response contains a short-lived Stripe Checkout client secret. Send it only to that buyer over HTTPS. Keep it out of URLs, logs and persistent browser storage.
+Submit the selected method and the buyer's answers. Include `customer_email` if you left it out at creation, even if you sent it for a quote. For a discounted payment, send the quoted `coupon_code` and set `expected_total_amount` to the selected method's `total_amount`, including any fees. Omit both coupon fields for a purchase without a code.
 
 ```bash
 curl "https://api.paysum.io/v1/checkout/sessions/$SESSION_ID/payment" \
   -H "Authorization: Bearer $PAYSUM_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"payment_method": "stripe", "answers": {}}'
+  -d '{
+    "payment_method": "stripe",
+    "customer_email": "buyer@example.com",
+    "coupon_code": "SAVE10",
+    "expected_total_amount": 14,
+    "answers": {}
+  }'
 ```
+
+If you receive `invalid_coupon`, let the buyer change or remove the code. On `checkout_changed`, check the session status. If it is still pending, refresh the quote and let the buyer review the new total before paying.
+
+For a card, the response contains a short-lived Stripe Checkout client secret. Send it only to that buyer over HTTPS. Keep it out of URLs, logs and persistent browser storage.
 
 | Method | What to render |
 | --- | --- |
@@ -120,7 +155,7 @@ Resend delivery emails through your own email service. The manual resend endpoin
 
 ## Supported orders
 
-Inline checkout supports one-time digital products and custom items. Use up to 100 lines, with up to 10,000 units per line. Use a store currency with at most two decimal places. Redirect-only methods, shipped products, subscriptions, required Discord connections, coupons and gift cards are unavailable. A store with no compatible method gets `inline_unavailable` instead of a hosted link.
+Inline checkout supports one-time digital products and custom items. Use up to 100 lines, with up to 10,000 units per line. Use a store currency with at most two decimal places. Redirect-only methods, shipped products, subscriptions, required Discord connections and gift cards are unavailable. A store with no compatible method gets `inline_unavailable` instead of a hosted link.
 
 Cards require a connected Stripe account with a webhook secret. Automatic tax, business detail collection and paid invoice generation must be off for this integration. Leave at least 31 minutes on the session to start card payment. Card payments have up to one hour to complete. Crypto quotes last up to 15 minutes. A shorter session deadline always wins. No checkout redirect URLs are accepted.
 
