@@ -1,0 +1,60 @@
+---
+title: "Slack access"
+description: "Give buyers who already belong to your Slack workspace access to a private channel after payment."
+icon: "https://docs.paysum.io/images/brands/slack.svg"
+---
+
+Buyers need a workspace account with their purchase email. If the buyer does not have a workspace account, invite them to the workspace first.
+
+## Create a Slack app
+
+1. Open [Your Apps](https://api.slack.com/apps) in Slack and choose **Create an App → Paste a manifest**. Select the workspace that owns the channel.
+2. Choose **JSON** and replace the example with this [app manifest](https://docs.slack.dev/app-manifests/). Review the workspace and permissions, then create the app.
+
+```json
+{
+  "display_information": { "name": "Paysum Access" },
+  "features": {
+    "bot_user": {
+      "display_name": "Paysum Access",
+      "always_online": false
+    }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": [
+        "groups:read",
+        "groups:write.invites",
+        "users:read",
+        "users:read.email"
+      ]
+    }
+  }
+}
+```
+
+These bot permissions let Paysum [check the private channel](https://docs.slack.dev/reference/methods/conversations.info/), [look up the buyer by email](https://docs.slack.dev/reference/methods/users.lookupByEmail/) and [invite the matching member](https://docs.slack.dev/reference/methods/conversations.invite/). The app requests no message history or posting permissions.
+
+## Install the bot
+
+1. In the app’s **Install App** or **OAuth & Permissions** settings, install the app to the workspace. Follow your workspace’s approval process if Slack prompts you. Copy the **Bot User OAuth Token** beginning with `xoxb-`. Keep it private.
+2. Choose an active **private** channel that is not shared with another workspace. Open the channel details and add **Paysum Access** under **Agents & apps → Add agents and apps**.
+3. Click the channel name and copy **Channel ID** from the channel details. Use the ID beginning with `C` or `G`. A channel name or link will not work.
+
+## Connect the product
+
+1. As the store owner, open [Integrations → App store](https://dashboard.paysum.io/external-services) and choose **Slack → Connect**. For an additional connection, choose **Manage → Add community**.
+2. Select the product, enter **Channel ID** and **Bot token**, then choose **Connect community**.
+3. Open **Manage** and check the workspace, channel and product. Eligible buyers of that product can now claim access, including those who bought it earlier.
+
+## How buyers join
+
+Select **Open community access** on the receipt or find the paid order in [Orders](https://customers.paysum.io/orders). Sign in with the checkout email. Choose **Join Slack channel** and confirm **Join channel** to allow the email lookup. Paysum checks membership before and after the invitation.
+
+## If joining fails
+
+- **No matching account.** Confirm the buyer has joined this workspace and their active Slack account uses the checkout email.
+- **Permission error.** Check all four bot scopes and reinstall the Slack app after changing permissions. Make sure the bot belongs to the channel.
+- **Workspace or channel renamed.** Disconnect and reconnect in Paysum to update the saved name.
+
+Existing members keep access after a refund, cancellation or disconnect. Remove them in Slack when needed. See [Manage a connection](https://docs.paysum.io/community-access#manage-a-connection).

@@ -1,37 +1,29 @@
 ---
 title: "Discord bots and roles"
 description: "Connect a bot and configure the Discord access buyers receive."
-icon: "messages-square"
+icon: "https://docs.paysum.io/images/sidebar/brand-discord.png"
 ---
+
+## Set it up
+
+1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). Copy the **Application ID** and get the **Bot token** from the Bot page. In Discord, enable Developer Mode under **User Settings → Advanced**, then right-click your server and choose **Copy Server ID**.
+2. Under [Installation](https://docs.discord.com/developers/quick-start/getting-started), use **Guild Install** with `bot` and `applications.commands`. Grant **Manage Roles**. Add **Create Instant Invite** if buyers can [join from an order](https://docs.discord.com/developers/resources/guild#add-guild-member). Leave Administrator off and use the install link to add the bot to your server.
+3. Open **Server Settings → Roles**, create the buyer role and give it access to the intended channels. Move the bot’s role above the roles it grants and below staff roles.
+4. Open [Discord → Bots](https://dashboard.paysum.io/discord-bots), select **Add bot**. Enter the bot token, bot name, application ID and server ID. Select a dedicated [store API key](https://dashboard.paysum.io/api-keys) with only the permissions you need. Select **Connect your bot**.
+5. Open [Discord → Product roles](https://dashboard.paysum.io/discord/integration), select **Choose server** and pick that server. Under **Role mappings**, select the product and Discord role, then **Add mapping**. Each product maps to one role. If a role is missing, create it in Discord first, then click **Refresh roles**.
+
+## Checkout sign-in
+
+1. Open [Discord → Checkout](https://dashboard.paysum.io/discord/integration?tab=checkout). Under **Checkout sign-in**, choose **Set up** or **Edit**, then **Copy URL**.
+2. In the **same Discord application** as the bot, add that exact URL under **OAuth2 → Redirects** and save.
+3. Enter the **Client ID** and **Client secret** in Paysum. Use the OAuth2 secret here and the bot token only under Bots. Choose **Save checkout sign-in** and look for **Credentials saved**.
+
+Keep both secrets private. If exposed, reset them in Discord and update Paysum.
 
 <Frame caption="Discord role setup in the dashboard (sample store).">
   <img className="block dark:hidden" src="/images/guides/growth/discord-roles.webp" alt="Discord role setup in the dashboard" width="2400" height="1538" loading="eager" />
   <img className="hidden dark:block" src="/images/guides/growth/discord-roles.dark.webp" alt="Discord role setup in the dashboard" width="2400" height="1538" loading="lazy" />
 </Frame>
-
-## Set it up
-
-<Steps>
-  <Step title="Connect a bot">
-    Open **Discord → Bots**, add your own bot, and invite it to the server with **Manage Roles**. Under **Server Settings → Roles**, move the bot above each role it should grant. Keep the bot token private.
-  </Step>
-  <Step title="Configure the integration">
-    Open **Discord → Roles**, select the server and map each product or variant to a role.
-  </Step>
-  <Step title="Attach the right role">
-    Configure the product’s Discord role delivery settings and select the role intended for that purchase.
-  </Step>
-  <Step title="Enable server joining">
-    For automatic joining from a paid order, give the bot **Create Instant Invite**. Under **Checkout → Checkout sign-in**, use the same Discord application as the bot. Register the exact redirect shown in the dashboard under **OAuth2 → Redirects** in the Discord Developer Portal. Save the application ID and secret in Paysum.
-  </Step>
-  <Step title="Test permissions">
-    Make sure the bot is in the server, can manage the role, and sits above the role it must assign in Discord’s hierarchy.
-  </Step>
-</Steps>
-
-## Buyer identity
-
-A role-delivery product may require the buyer to connect Discord during checkout. The connected Discord account should be the one that needs access, not the seller’s test account by default.
 
 ## Claim access after payment
 
@@ -43,17 +35,20 @@ Linking a Discord account at checkout identifies the buyer. Existing server memb
 
 ## Required server access
 
-Review the integration’s join or connection requirements. A successful payment cannot compensate for a bot that is missing permissions or cannot find the relevant member.
+Under **Discord → Checkout**, choose how buyers link their accounts and what happens after a refund. Click **Save changes**.
 
-## Token handling
+| Setting | Options |
+| --- | --- |
+| **Discord connection** | **Required** links an account before payment. **Optional** lets buyers choose. **Disabled** hides linking at checkout. Only a separate confirmation on a paid order lets Paysum join the server for a buyer. |
+| **On refund or chargeback** | **Revoke role only** keeps the buyer in the server. **Revoke and remove** also kicks them and requires **Kick Members**. **Do nothing** keeps the role. |
 
-Never put a bot token in a storefront theme, browser script, product message, or API example. If a token is exposed, rotate it in Discord and update the connection.
+**Required role for purchases** checks a role buyers already have. Keep **No role required** unless you want to restrict who can pay. Do not select a role that buyers only receive after payment. Anyone who opens checkout can see the optional **Server invite link**. Direct gift card purchases are not available while the restriction is on.
 
 ## If something does not work
 
-<Note title="What to check">
-  For a missing role, check the completed order, buyer’s Discord ID, server membership, role ID, bot permissions, and role hierarchy.
-</Note>
+Check **Discord → Activity → Role history** for grants and revocations. For a missing role, check the completed order, buyer’s Discord ID, server membership, role ID, bot permissions, and role hierarchy.
+
+Open **Discord → Bots → Slash command reference** or run `/help` in Discord to see the available commands. The default customer role for redemption is separate from product mappings. For channel notifications, see [Discord webhooks](https://docs.paysum.io/discord-webhooks).
 
 Still stuck? [Contact support](https://docs.paysum.io/support) with the store, the page, and any order or request reference.
 

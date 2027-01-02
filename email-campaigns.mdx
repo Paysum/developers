@@ -10,7 +10,7 @@ Send campaigns to customers who agreed to hear from you. Open **Email** → **Ca
 
 ## Set up sending
 
-Open **Email** → **Settings** first:
+Open [Email settings](https://dashboard.paysum.io/email/settings) first.
 
 | Section | What to set |
 | --- | --- |
@@ -23,14 +23,14 @@ Open **Email** → **Settings** first:
 
 ### Use your own sending address
 
-The store owner can change the **Sending address** for marketing campaigns.
+The store owner can change the **Sending address** for marketing campaigns. Use a domain whose DNS you control. A connected storefront alone does not verify email ownership. Paysum subdomains such as `yourstore.mypaysum.io` cannot be used.
 
 1. Choose **Use my domain**, enter an address such as `news@yourdomain.com` and select **Get DNS records**.
-2. Add the TXT record at your DNS provider. Select **Check ownership**.
-3. Add all three CNAME records shown for DKIM, with DNS proxying disabled. Some DNS providers add your domain automatically, so check the final hostnames.
-4. Choose **Check DNS** after the updates propagate. Once verified, send a test campaign to yourself and check the From and Reply-To fields.
+2. Copy the TXT **Host** and **Value** to your DNS provider. For `news@example.com`, the host is `_paysum-mail.example.com`. Select **Check ownership** to see the DKIM records.
+3. Add all three CNAME records shown for DKIM, with DNS proxying disabled. On Cloudflare, choose [DNS only](https://developers.cloudflare.com/dns/proxy-status/). Some DNS providers add your domain automatically, so check the final hostnames. Leave unrelated MX, TXT and CNAME records in place.
+4. Choose **Check DNS** after the updates propagate. Look for **Verified for campaigns** and confirm the sender address. For delays, review [Amazon SES verification](https://docs.aws.amazon.com/ses/latest/dg/troubleshoot-verification.html).
 
-Keep all four records in place. Paysum checks domain ownership and Amazon SES verification again before sending. Campaigns use the managed Paysum address until setup finishes. If an active sender loses verification, fix the records or choose **Disconnect** to return to the managed address. Order receipts and sign-in emails keep their platform senders.
+Keep all four records in place. Paysum checks domain ownership and Amazon SES verification again before sending. Campaigns use the managed Paysum address until setup finishes. If verification later fails, queued campaigns pause. Fix the records or choose **Disconnect → Disconnect sender** to return to the managed address. Disconnecting leaves your DNS records unchanged. Order receipts and sign-in emails keep their platform senders.
 
 ## Build your audience
 
@@ -49,6 +49,6 @@ Each campaign shows its activity: opens, clicks and the revenue it brought in.
 ## Rules
 
 - Only email people who agreed to it. Paysum adds an unsubscribe link to every campaign.
-- A real **Business address** in the footer is required by anti-spam laws in many countries.
+- Include your **Business address** and the unsubscribe link in the footer.
 
 Checkout opt-ins become subscribers after payment. If the recipient count fails, use **Retry count** in the campaign editor.

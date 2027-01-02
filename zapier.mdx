@@ -1,13 +1,17 @@
 ---
 title: "Zapier"
 description: "Connect a scoped store key to the private Paysum Zapier app."
-icon: "webhook"
+icon: "https://docs.paysum.io/images/brands/zapier.svg"
 ---
 
-This guide applies to the **private Paysum app** in your Zapier workspace. If your workspace has no access to the app, ask its administrator for the private invitation before creating credentials.
+## Get access
 
-1. **Paysum** → **Developers → API keys**. Create a dedicated key for the store with `store:read` and only the extra permissions your Zap needs.
-2. In Zapier, add a Paysum connection and paste the secret key into **Store API Key**. Check the store name and slug in the connection label.
+Finish Zapier onboarding, then accept the owner’s invitation to the **private Paysum app** while signed in to the correct Zapier account. Onboarding alone does not connect your store. If Paysum is missing in the Zap editor, ask the integration owner to [share the private version](https://docs.zapier.com/integrations/manage/sharing) before creating a key.
+
+## Connect your store
+
+1. Open [Developers → API keys](https://dashboard.paysum.io/api-keys). Create a dedicated key for the store with `store:read` and only the extra permissions your Zap needs.
+2. In the Zap editor, choose **Paysum**, add a connection and paste the secret key into **Store API Key**. Check the store name and slug in the connection label.
 3. Choose a trigger or action, map its fields and run a test with a test store. Testing a write action changes that store.
 
 | Step | Extra permission | Result |
@@ -19,11 +23,17 @@ This guide applies to the **private Paysum app** in your Zapier workspace. If yo
 | Create Hosted Checkout | `checkout_api` | A checkout URL for one product, optional variant and quantity. No charge is made. |
 | Add Product to Group | `groups:write` | A product assignment that preserves the group’s other products. |
 
+## Example
+
+To add new products to a product group, choose **New Product** as the trigger and **Add Product to Group** as the action. Map the trigger’s product ID to **Product ID** and enter the destination **Group ID**. This Zap needs `store:read`, `products:read` and `groups:write`.
+
 ## Triggers and retries
 
-The app polls the newest 100 records in creation order. Zapier uses the record ID to ignore duplicates. It does not detect later changes to an existing record. A busy store can exceed the polling window. For higher volumes or payment completion, use [signed webhooks](https://docs.paysum.io/webhooks) and reconcile events against the Store API.
+The app polls the 100 most recent records in reverse creation order. Zapier uses the record ID to ignore duplicates. It does not detect later changes to an existing record. A busy store can exceed the polling window. For higher volumes or payment completion, use [signed webhooks](https://docs.paysum.io/webhooks) and reconcile events against the Store API.
 
-For hosted checkout, map **Source Event ID** to a unique identifier from your trigger and prefix it with the Zap name. Repeating the same request with the same key returns the existing session. A conflicting request fails. To create another session, use a new event ID. Adding a product to the same group again leaves one membership.
+For hosted checkout, map **Source Event ID** to a unique identifier from your trigger and prefix it with the Zap name. Keep the whole value within 200 characters. Repeating the same request with the same key returns the existing session. A conflicting request fails. To create another session, use a new event ID. Adding a product to the same group again leaves one membership.
+
+If a step reports a missing permission, check the table above. For an expired or disabled key, reconnect the store with a new dedicated key. Keep keys out of Zap fields and shared examples.
 
 ## Disconnect
 

@@ -185,6 +185,15 @@
               "storefront-integrations",
               "zapier",
               {
+                "group": "Community access",
+                "pages": [
+                  "community-access",
+                  "telegram",
+                  "slack",
+                  "discord-roles"
+                ]
+              },
+              {
                 "group": "Chat and support",
                 "expanded": false,
                 "pages": [
@@ -199,8 +208,6 @@
                   "apps/hubspot",
                   "apps/whatsapp-button",
                   "apps/telegram-button",
-                  "community-access",
-                  "discord-roles",
                   "discord-webhooks"
                 ]
               },

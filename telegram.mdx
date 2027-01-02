@@ -1,0 +1,42 @@
+---
+title: "Telegram access"
+description: "Connect a product to a private Telegram group or channel and approve join requests from paid buyers."
+icon: "https://docs.paysum.io/images/brands/telegram_chat.svg"
+---
+
+Use **Telegram** in the [Paysum App store](https://dashboard.paysum.io/external-services) to sell access. The separate **Telegram button** simply opens a chat on your storefront.
+
+## Prepare a private chat
+
+1. Open [@BotFather](https://t.me/BotFather) in Telegram, send `/newbot` and follow the prompts. Save the [bot token](https://core.telegram.org/bots/tutorial#obtain-your-bot-token) privately. Use a dedicated bot for this connection.
+2. Add the bot to your private group, supergroup or channel. Keep the chat private without a public username.
+3. Make the bot an administrator. Enable **Add Users** or **Invite Users** so it can [approve join requests](https://core.telegram.org/bots/api#approvechatjoinrequest). Leave unrelated permissions off.
+
+## Find the chat ID
+
+Get the ID **after** promoting the bot. Telegram can convert a group into a supergroup, which changes its ID.
+
+- On [Telegram Web](https://web.telegram.org/a/), open the chat. If the address ends with a negative number such as `#-1001234567890`, copy `-1001234567890` including the minus sign.
+- For a private supergroup or channel, copy a message link. In `t.me/c/1234567890/42` the first number is the channel ID. Add `1000000000000` to that number and make the result negative. This gives `-1001234567890`. Leave out the message number. See [Telegram’s ID formats](https://core.telegram.org/api/bots/ids).
+- If neither is available, a developer can read `my_chat_member.chat.id` from the bot’s [getUpdates](https://core.telegram.org/bots/api#getupdates) response before connecting it. Never send a token to a chat ID lookup site.
+
+## Connect the product
+
+1. As the store owner, go to **Integrations → App store → Telegram → Connect**. For an additional connection, choose **Manage → Add community**.
+2. Select the product. Enter **Chat ID** and **Bot token**, then confirm the bot is only for Paysum. **Connect community** registers a webhook for pairing and join requests.
+3. Open **Manage** and check the chat name and product. Eligible buyers of that product can now claim access, including those who bought it earlier.
+
+## How buyers join
+
+1. Select **Open community access** on the receipt or find the paid order in [Orders](https://customers.paysum.io/orders). Sign in with the checkout email.
+2. Choose **Link Telegram → Open Telegram** and press **Start** in the bot within 15 minutes. The bot uses this private command to link the Telegram account. No chat reply is needed.
+3. Return to the order and choose **Get invite**, then **Request to join**. The private link expires after 10 minutes. Paysum checks the order again and approves only the paired account. Use **Check access** to confirm.
+
+## If joining fails
+
+- **Bot already has a webhook.** Create a separate bot. Paysum leaves the existing webhook in place.
+- Keep both links private. A missing or expired invite can be requested again from the order. The same Telegram account is required.
+- **Chat changed.** Reconnect if the chat name or ID changed. Check the bot’s administrator status and invitation permission.
+- **Token was reset.** Select **Manage → Disconnect**. If prompted, provide the current token for that same bot and choose **Finish disconnecting**. Reconnect using the new token.
+
+Existing members keep access after a refund, cancellation or disconnect. Remove them in Telegram when needed. See [Manage a connection](https://docs.paysum.io/community-access#manage-a-connection).

@@ -32,13 +32,21 @@ An enabled toggle does not override an invalid key, a restricted provider accoun
 
 Paysum sets up Stripe events when you save.
 
-If your key cannot manage webhooks, configure the endpoint manually in [Stripe](https://dashboard.stripe.com/webhooks).
+If your key cannot manage webhooks, open **Webhook setup** in Paysum. Copy the endpoint URL, add it in [Stripe](https://dashboard.stripe.com/webhooks) and subscribe to the listed events. Save the signing secret in Paysum. Premium VAT requires a working webhook.
 
 [Webhooks](/webhooks)
 
 ## Test and live payments
 
 Use the environment supported by your configured integration. The onboarding and embed documentation demos are demonstrations and do not validate your Stripe credentials or send a charge.
+
+## Premium VAT
+
+Open **Payments → Payment methods → Stripe → Manage → Billing and invoices**. Choose **Included in prices** or **Added at checkout** under **Automatic tax**. Keep your EU VAT registrations and default product tax code current in [Stripe Tax](https://docs.stripe.com/tax/checkout).
+
+When the panel shows **Premium VAT**, Paysum covers Stripe Tax calculation fees for approved one-time digital sales on the enrolled account. Stripe bills you separately for optional PDF invoices. Leave **Create invoices for one-time payments** off to use tax without buying invoices.
+
+Coverage requires separate approval. It excludes gifts, subscriptions and physical goods. Covered orders use your store currency. If coverage pauses, check your plan and approval before taking more orders. Affected checkouts stay closed until you resolve the issue.
 
 ## Charge in the buyer’s currency
 
