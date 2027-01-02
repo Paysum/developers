@@ -46,6 +46,10 @@ Set `success_url` and `cancel_url` to control where the buyer returns. A browser
 
 ## Customize checkout
 
+Set `"show_all_fields": true` to show product questions, checkboxes and email together when the page opens. Buyers still need to complete all required fields. Set it to `false` for the step-by-step flow or omit it to inherit **Show all checkout fields at once** from the store’s checkout settings.
+
+Session creation allows 100 requests per API key per hour. Limit requests per shopper on your server before calling Paysum. Reuse an existing pending session for the same cart. Keep API keys on your server.
+
 Set `hide_navbar` and `hide_footer` to hide parts of the page. Set `disable_coupons` or `disable_gift_cards` to stop buyers from applying those codes. See [Create a checkout session](/api/checkout/create-session) for the full request options.
 
 ## MoneyMotion

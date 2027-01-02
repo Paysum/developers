@@ -61,8 +61,7 @@ data = response.json()
       "quantity": 1
     }
   ],
-  "customer_email": null,
-  "customer_name": null,
+  "show_all_fields": true,
   "success_url": "https://example.com/success",
   "cancel_url": "https://example.com/cancel",
   "expired_url": null,
@@ -96,7 +95,7 @@ data = response.json()
 
 No API key is required. Omit the Authorization header.
 
-Treat the session link as private. It can contain buyer details. Inline sessions are unavailable here.
+Treat the session link as private. The public response omits buyer email and name. Inline sessions are unavailable here.
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |

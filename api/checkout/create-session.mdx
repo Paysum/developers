@@ -174,12 +174,12 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 | `line_items` | body | object[] | no | Custom items with their own name and price. Required unless `product_ids` is set. |
 | `product_ids` | body | object[] | no | Products from your store. Stock is checked and delivery is handled for you. Required unless `line_items` is set. |
 | `ui_mode` | body | string | no | Defaults to `hosted`. For [inline checkout](/inline-checkout), send `inline` with a scoped key, buyer email and Idempotency-Key header. Omit redirect URLs. |
-| `customer_email` | body | string | no | Required for inline checkout. Prefills the email field on hosted checkout. |
-| `customer_name` | body | string | no | Prefills the customer name. |
+| `customer_email` | body | string | no | Required for inline checkout. Hosted checkout asks buyers for their email privately. |
+| `customer_name` | body | string | no | Stored for the merchant. Omitted from public checkout details. |
 | `success_url` | body | string | no | Hosted payment return link. See the supported variables below. |
 | `cancel_url` | body | string | no | Where the customer lands if they abandon checkout. |
 | `expired_url` | body | string | no | Where the customer is sent if the session has expired. |
-| `webhook_url` | body | string | no | Optional callback for this session. Omit it when using store webhooks. |
+| `webhook_url` | body | string | no | Optional HTTPS callback. Its hostname must resolve only to public addresses at creation and delivery. Omit it when using store webhooks. |
 | `expires_in_seconds` | body | number | no | Session lifetime in seconds. Takes precedence over `expires_in_hours`. |
 | `expires_in_hours` | body | number | no | Session lifetime in hours. |
 | `metadata` | body | object | no | Key/value pairs echoed back in webhooks. |
@@ -187,6 +187,7 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 | `hide_navbar` | body | boolean | no | Hide the store navbar on the checkout page. |
 | `hide_footer` | body | boolean | no | Hide the store footer on the checkout page. |
 | `coupon_code` | body | string | no | Up to 50 characters. Inline checkout applies the code immediately. Hosted checkout prefills and validates it on the payment page. |
+| `show_all_fields` | body | boolean | no | Hosted only. Show questions and agreements alongside email. Omit to use the store setting. |
 | `disable_coupons` | body | boolean | no | Prevent coupon codes for this session. |
 | `disable_gift_cards` | body | boolean | no | Prevent gift card redemption for this session. |
 
