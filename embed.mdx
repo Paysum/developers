@@ -71,6 +71,35 @@ Use `openBundle(bundleId, options)` for a bundle and `close()` to dismiss an ope
 
 Use `preload(productId, options)` to load checkout early, `retry(productId)` to reload a failed checkout, and `clearCache()` to remove inactive frames. Use `configure(options)` to set defaults and `destroy()` to remove the integration.
 
+## Prefill checkout fields
+
+Use embed.js 3.3 or later on the checkout origin or a domain verified for this store. Pass the store slug and optional suggestions when you open a product or bundle. The SDK sends them directly to a new checkout frame and discards it on close. It keeps these values out of the checkout URL.
+
+```js
+window.Paysum.open('PRODUCT_ID', {
+  store: 'your-store',
+  prefill: {
+    email: 'buyer@example.com',
+    coupon: 'WELCOME',
+    answers: {
+      account: 'Studio',
+      'PRODUCT_ID:portfolio': 'https://example.com/work',
+    },
+  },
+})
+```
+
+For a button, add the following attributes to the copied embed.
+
+```html
+<button type="button" data-product="PRODUCT_ID" data-store="your-store"
+  data-paysum-email="buyer@example.com" data-paysum-coupon="WELCOME">Buy now</button>
+```
+
+Use a valid email address up to 320 characters and a coupon up to 50. The buyer can change both and must apply the coupon for the store to validate it. Use a store question ID or a product ID and field ID separated by a colon. Text and HTTPS links can contain up to 500 characters.
+
+Saved checkout details, signed-in accounts, applied discounts and buyer edits take precedence. Invalid values and unknown fields are ignored. Suggestions cannot set prices, consent, payment details, permissions or store identity. This feature does not apply to separate popups, API sessions or Elements.
+
 ## Events
 
 Listen on `window`. Use browser events for interface feedback, not as proof of payment.

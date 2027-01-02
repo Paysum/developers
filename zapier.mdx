@@ -1,0 +1,30 @@
+---
+title: "Zapier"
+description: "Connect a scoped store key to the private Paysum Zapier app."
+icon: "webhook"
+---
+
+This guide applies to the **private Paysum app** in your Zapier workspace. If your workspace has no access to the app, ask its administrator for the private invitation before creating credentials.
+
+1. **Paysum** → **Developers → API keys**. Create a dedicated key for the store with `store:read` and only the extra permissions your Zap needs.
+2. In Zapier, add a Paysum connection and paste the secret key into **Store API Key**. Check the store name and slug in the connection label.
+3. Choose a trigger or action, map its fields and run a test with a test store. Testing a write action changes that store.
+
+| Step | Extra permission | Result |
+| --- | --- | --- |
+| New Order | `orders:read` | A new order, including pending orders. Filter by status before acting. |
+| New Customer | `customers:read` | A new customer record with name and email. |
+| New Product | `products:read` | A new product with title, price and active status. |
+| Find Product | `products:read` | A matching product by ID. |
+| Create Hosted Checkout | `checkout_api` | A checkout URL for one product, optional variant and quantity. No charge is made. |
+| Add Product to Group | `groups:write` | A product assignment that preserves the group’s other products. |
+
+## Triggers and retries
+
+The app polls the newest 100 records in creation order. Zapier uses the record ID to ignore duplicates. It does not detect later changes to an existing record. A busy store can exceed the polling window. For higher volumes or payment completion, use [signed webhooks](https://docs.paysum.io/webhooks) and reconcile events against the Store API.
+
+For hosted checkout, map **Source Event ID** to a unique identifier from your trigger and prefix it with the Zap name. Repeating the same request with the same key returns the existing session. A conflicting request fails. To create another session, use a new event ID. Adding a product to the same group again leaves one membership.
+
+## Disconnect
+
+Turn off the affected Zaps and remove the connection in Zapier. Disable the dedicated key in Paysum to block further requests. Polling creates no webhook subscription to remove.

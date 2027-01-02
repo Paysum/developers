@@ -13,13 +13,16 @@ icon: "messages-square"
 
 <Steps>
   <Step title="Connect a bot">
-    Open Discord → Discord bots and follow the setup instructions. Keep the bot token private.
+    Open **Discord → Bots**, add your own bot, and invite it to the server with **Manage Roles**. Under **Server Settings → Roles**, move the bot above each role it should grant. Keep the bot token private.
   </Step>
   <Step title="Configure the integration">
-    Open Discord → Discord roles. Choose your server and configure the integration.
+    Open **Discord → Roles**, select the server and map each product or variant to a role.
   </Step>
   <Step title="Attach the right role">
     Configure the product’s Discord role delivery settings and select the role intended for that purchase.
+  </Step>
+  <Step title="Enable server joining">
+    For automatic joining from a paid order, give the bot **Create Instant Invite**. Under **Checkout → Checkout sign-in**, use the same Discord application as the bot. Register the exact redirect shown in the dashboard under **OAuth2 → Redirects** in the Discord Developer Portal. Save the application ID and secret in Paysum.
   </Step>
   <Step title="Test permissions">
     Make sure the bot is in the server, can manage the role, and sits above the role it must assign in Discord’s hierarchy.
@@ -29,6 +32,14 @@ icon: "messages-square"
 ## Buyer identity
 
 A role-delivery product may require the buyer to connect Discord during checkout. The connected Discord account should be the one that needs access, not the seller’s test account by default.
+
+## Claim access after payment
+
+Linking a Discord account at checkout identifies the buyer. Existing server members receive mapped roles when payment completes. Buyers who skipped linking or need to join can select **Open community access** on their receipt or the store account’s order page. They sign in to Paysum with the purchase email. They can also open the paid order directly in [Orders](https://customers.paysum.io/orders).
+
+- **Join Discord server** shows the server name. The buyer confirms and authorizes Discord to add them to that server. After Discord confirms membership, Paysum applies the purchase roles.
+- **Claim role only** or **Claim Discord access** verifies the buyer’s Discord account and applies roles for existing members.
+- If the server requires screening, accept its rules in Discord, then claim the role again. An order already linked to a Discord account must use that same account.
 
 ## Required server access
 

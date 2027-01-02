@@ -176,7 +176,7 @@ Optional header: `Idempotency-Key` (1–128 letters, numbers, or `._:-`). Reuse 
 | `ui_mode` | body | string | no | Defaults to `hosted`. For [inline checkout](/inline-checkout), send `inline` with a scoped key, buyer email and Idempotency-Key header. Omit redirect URLs. |
 | `customer_email` | body | string | no | Required for inline checkout. Prefills the email field on hosted checkout. |
 | `customer_name` | body | string | no | Prefills the customer name. |
-| `success_url` | body | string | no | Where the customer lands after paying. |
+| `success_url` | body | string | no | Hosted payment return link. See the supported variables below. |
 | `cancel_url` | body | string | no | Where the customer lands if they abandon checkout. |
 | `expired_url` | body | string | no | Where the customer is sent if the session has expired. |
 | `webhook_url` | body | string | no | Optional callback for this session. Omit it when using store webhooks. |
@@ -196,6 +196,21 @@ Legacy keys without permissions can create hosted sessions only.
 
 Open [Developers → Webhooks](https://dashboard.paysum.io/webhooks). Select **HTTPS endpoints** → **New webhook**. Enter a public HTTPS URL, select events and save. This applies to every checkout in this store.
 
+## Return buyers to your site
+
+Set a fixed HTTPS destination. For a hosted checkout, use any of the first four variables below in the path or query values. A direct session purchase uses the session ID as the order ID. The last variable is only available in query values when you supply a public reference of up to 200 characters.
+
+```json
+{
+  "success_url": "https://shop.example/receipt/{{order_id}}?session={{session_id}}&store={{store_id}}&currency={{currency}}&ref={{client_reference_id}}",
+  "client_reference_id": "summer & fall"
+}
+```
+
+Write the braces literally. Paysum encodes each value after checkout completes. The reference in this example becomes `summer%20%26%20fall`.
+
+Variables are unavailable in hosts, query keys, fragments, cancellation links or expiry links. Anyone can visit your return page. Confirm payment through the API or a signed webhook before fulfilling an order.
+
 ## Use the response
 
 For [inline checkout](/inline-checkout), render the returned options and start payment on your server with `POST /v1/checkout/sessions/{session_id}/payment`. For hosted checkout, redirect the buyer to `url`. Save the session `id` with your order so your server can [look up the session](/api/checkout/get-session) later. A new session has `status: "pending"`; creating it does not confirm payment.
@@ -203,5 +218,9 @@ For [inline checkout](/inline-checkout), render the returned options and start p
 For custom `line_items`, fulfill the order only after you receive and verify the `checkout.session.completed` [webhook](/webhooks). For `product_ids`, Paysum uses the catalog prices and delivery settings.
 
 Digital subscriptions require Stripe and one catalog item with quantity 1. The variant interval overrides the product interval. Stripe Tax, coupons and gift cards are unavailable. Custom items are one-time purchases.
+
+Leave at least 31 minutes on the link when the buyer starts a subscription checkout. The Stripe payment page expires no later than the link.
+
+A product can offer a free trial of 1 to 365 days. The hosted session shows zero due today and keeps the recurring price on the catalog line. Stripe collects a payment method and starts billing after the trial unless the buyer cancels. Check the subscription status before granting continued access.
 
 [Start inline payment](/api/checkout/inline-payment) · [Check hosted checkout status](/api/checkout/session-status) · [Refund a checkout session](/api/checkout/refund-session)

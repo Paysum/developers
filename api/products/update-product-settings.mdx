@@ -130,6 +130,7 @@ data = response.json()
   "is_digital": true,
   "is_subscription": false,
   "subscription_interval": "month",
+  "subscription_trial_days": 0,
   "included_features": [
     "Updates for a year"
   ],
@@ -245,6 +246,7 @@ Read the latest version before editing. On a conflict, read it again and reconci
 | `is_digital` | body | `boolean` | no | — |
 | `is_subscription` | body | `boolean` | no | — |
 | `subscription_interval` | body | `month, day, week, quarter, year` | no | — |
+| `subscription_trial_days` | body | `integer [0, 365]` | no | — |
 | `included_features` | body | `string (≤ 500)[] (0–100)` | no | — |
 | `default_variant_name` | body | `string (≤ 120)` | no | — |
 | `show_default_variant` | body | `boolean` | no | — |

@@ -21,6 +21,17 @@ Open **Email** → **Settings** first:
 
 ![The Email page on the Settings tab with Sender and the setup checklist](https://paysum.io/docs-assets/growth/email-settings.webp)
 
+### Use your own sending address
+
+The store owner can change the **Sending address** for marketing campaigns.
+
+1. Choose **Use my domain**, enter an address such as `news@yourdomain.com` and select **Get DNS records**.
+2. Add the TXT record at your DNS provider. Select **Check ownership**.
+3. Add all three CNAME records shown for DKIM, with DNS proxying disabled. Some DNS providers add your domain automatically, so check the final hostnames.
+4. Choose **Check DNS** after the updates propagate. Once verified, send a test campaign to yourself and check the From and Reply-To fields.
+
+Keep all four records in place. Paysum checks domain ownership and Amazon SES verification again before sending. Campaigns use the managed Paysum address until setup finishes. If an active sender loses verification, fix the records or choose **Disconnect** to return to the managed address. Order receipts and sign-in emails keep their platform senders.
+
 ## Build your audience
 
 **Email** → **Audience** lists your contacts and their consent. Add buyers who opted in, or import a list of contacts who gave you permission.

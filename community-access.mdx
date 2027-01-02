@@ -1,0 +1,37 @@
+---
+title: "Telegram and Slack access"
+description: "Connect a product to a private Telegram chat or a Slack channel and let buyers claim access from a paid order."
+icon: "users"
+---
+
+Open **App store** as the store owner and search for **Telegram** or **Slack**. Each connection links one product to a community. New access requires a completed, eligible purchase. A refunded order or an ended subscription cannot be used to claim access.
+
+Buyers can choose **Open community access** on the receipt or the store account’s order page. They sign in to Paysum with their checkout email and select the community on that order. The link expires after 30 minutes. Reopen the receipt for a fresh link or find the purchase directly in [Orders](https://customers.paysum.io/orders).
+
+## Telegram
+
+1. Create a dedicated bot with [BotFather](https://t.me/BotFather). Give it administrator access to a private group, supergroup or channel with permission to invite users.
+2. Before connecting, get the numeric chat ID including the minus sign. Telegram’s [getUpdates](https://core.telegram.org/bots/api#getupdates) response includes the chat ID when you add the bot. Keep your token private.
+3. In Paysum, choose **Telegram → Connect**, select the product and enter the chat ID and bot token. Confirm this bot is dedicated to Paysum. Connecting registers a webhook for pairing and join requests. A bot with another webhook cannot be connected.
+4. Ask a buyer with a paid order to choose **Link Telegram → Open Telegram** and press **Start** in the bot within 15 minutes. The bot uses this private command to link the Telegram account. No chat reply is needed.
+5. The buyer returns to the order, chooses **Get invite**, then **Request to join**. The private link expires after 10 minutes. Paysum checks the order again and approves only the paired account. Use **Check access** to confirm.
+
+Keep both links private. A missing or expired invite can be requested again from the order. The same Telegram account is required. Avoid approving unrelated join requests in the group.
+
+## Slack
+
+1. Install a bot in the workspace with `groups:read`, `groups:write.invites`, `users:read` and `users:read.email`. Invite the bot to a private channel that is not shared with other workspaces.
+2. Choose **Slack → Connect**, select the product and enter the channel ID and bot token.
+3. A buyer selects **Join Slack channel** on the paid order and confirms permission to look up their purchase email in Slack. Paysum adds the matching active workspace member and checks channel membership.
+
+Workspace invitations are separate. If the buyer does not have a workspace account, invite them to the workspace first. See Slack’s [private channel invitations](https://docs.slack.dev/reference/methods/conversations.invite/) and [workspace invitations](https://docs.slack.dev/reference/methods/admin.users.invite/).
+
+## Manage a connection
+
+Choose **Manage** to review product assignments, retry an interrupted setup or disconnect. A disconnect stops new grants and removes the saved credentials. For Telegram it also removes the Paysum webhook. Wait one minute before retrying an interrupted operation. Disconnect before deleting a product, store or bot. To change the target or rotate a token, disconnect and reconnect.
+
+Existing Telegram and Slack members keep their membership after a refund, cancellation or disconnect. Remove them in the provider if needed. [Discord roles](https://docs.paysum.io/discord-roles) have separate refund settings.
+
+## WhatsApp Communities
+
+[WhatsApp Groups API](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/) supports invitation-based access to eligible API-created groups. It does not expose automatic enrollment into an existing WhatsApp Community. A chat link or a message does not verify paid membership.
