@@ -41,5 +41,5 @@ export function markup(data) {
   const kind = data.bundle ? 'bundle' : 'product'
   for (const v of [data[kind],data.store]) if (typeof v!=='string' || !/^[a-zA-Z0-9_-]{1,120}$/.test(v)) throw Error()
   const label = String(data.label || 'Buy now').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-  return '<script src="'+origin+'/embed.js" defer></script>\n<button type="button" data-'+kind+'="'+data[kind]+'" data-store="'+data.store+'">'+label+'</button>'
+  return '<script src="'+origin+'/embed.js?v=3.3.0" defer></script>\n<button type="button" data-'+kind+'="'+data[kind]+'" data-store="'+data.store+'">'+label+'</button>'
 }

@@ -68,6 +68,7 @@ test('the group creation editor only adds a user-supplied retry key', () => {
 test('embed examples escape content and validate product and store identifiers', () => {
   const data = {store:'demo',product:'example',label:'<Offer> & more'}
   assert.ok(markup(data).includes('&lt;Offer&gt; &amp; more'))
+  assert.ok(markup(data).includes('/embed.js?v=3.3.0" defer'))
   assert.ok(markup({...data,bundle:'bundle-1'}).includes('data-bundle="bundle-1"'))
   assert.throws(() => markup({...data,store:'invalid store'}))
 })
